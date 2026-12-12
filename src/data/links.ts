@@ -1,0 +1,6 @@
+// Addresses outside this site that more than one component uses.
+
+export const libraryRepo = 'https://github.com/okTurtles/strings-js'
+export const extractorRepo = 'https://github.com/okTurtles/strings'
+export const siteRepo = 'https://github.com/okTurtles/strings.okturtles.org'
+export const foundationSite = 'https://okturtles.org/'

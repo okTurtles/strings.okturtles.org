@@ -1,3 +1,14 @@
 {
+  "Compare": "Compare",
+  "Examples": "Examples",
+  "Get started": "Get started",
+  "Improve this translation": "Improve this translation",
+  "Language": "Language",
+  "Skip to content": "Skip to content",
+  "Source of this website": "Source of this website",
+  "Strings is free software from the {a_}okTurtles Foundation{_a}.": "Strings is free software from the {a_}okTurtles Foundation{_a}.",
+  "The {a_}extractor{_a} has the MPL 2.0 license.": "The {a_}extractor{_a} has the MPL 2.0 license.",
+  "The {a_}library{_a} has the MIT license.": "The {a_}library{_a} has the MIT license.",
+  "Why": "Why",
   "Write your UI text right where it shows up. Translate it later in simple text files.": "Write your UI text right where it shows up. Translate it later in simple text files."
 }

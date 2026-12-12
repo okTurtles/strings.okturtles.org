@@ -23,8 +23,10 @@ $key: #e6e7e8;
 $key-edge: #85888c;
 
 // The light comes from above. A raised surface has a light top edge and a dark bottom
-// edge. An inset surface has the opposite.
+// edge. An inset surface has the opposite. These edges are for the panel. Graphite shows
+// less light, so a light edge on it is weaker.
 $edge-light: rgba(#fff, 0.6);
+$edge-light-on-graphite: rgba(#fff, 0.14);
 $edge-dark: rgba(#000, 0.3);
 
 // System fonts only: the page downloads no font file. These are the fonts of a Mac page of

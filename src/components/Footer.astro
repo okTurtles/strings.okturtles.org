@@ -1,0 +1,62 @@
+---
+import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import { extractorRepo, foundationSite, libraryRepo, siteRepo } from '@/data/links'
+import { getLocale } from '@/i18n/locales'
+
+const L = useTranslation(Astro.locals.locale)
+const { stringsFile } = getLocale(Astro.locals.locale)
+const linkTo = (address: string) => ({ ...LTags('a'), a_: `<a href="${address}">` })
+---
+
+<footer class="footer">
+  <hr />
+  <div class="footer__rows">
+    <p>
+      <I18n is:raw args={linkTo(foundationSite)}>Strings is free software from the {a_}okTurtles Foundation{_a}.</I18n>
+      <I18n is:raw args={linkTo(libraryRepo)}>The {a_}library{_a} has the MIT license.</I18n>
+      <I18n is:raw args={linkTo(extractorRepo)}>The {a_}extractor{_a} has the MPL 2.0 license.</I18n>
+    </p>
+    <ul>
+      <li><a href={siteRepo}>{L('Source of this website')}</a></li>
+      {/* The source language has no file to translate. `HEAD` is the default branch. */}
+      {stringsFile && (
+        <li><a href={`${siteRepo}/blob/HEAD/strings/${stringsFile}.strings`}>{L('Improve this translation')}</a></li>
+      )}
+    </ul>
+  </div>
+</footer>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  .footer {
+    @include column;
+    @include letterpress;
+    padding-block: 0 40px;
+    color: $ink-soft;
+    font-size: 0.875rem;
+  }
+
+  .footer__rows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block-start: 20px;
+
+    p,
+    ul {
+      margin: 0;
+    }
+
+    p {
+      max-width: 34em;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+  }
+</style>

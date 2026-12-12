@@ -1,0 +1,50 @@
+---
+// The flag of a country, as a small raster image.
+//
+// The flag files of the `flag-icons` package are SVG, and some are large: the flag of
+// Spain is 81 KB, because of its coat of arms. At this size a raster copy is smaller than
+// 1 KB. The build makes one copy for each pixel density (see `image` in
+// `astro.config.mjs`).
+import { Image } from 'astro:assets'
+import br from 'flag-icons/flags/4x3/br.svg'
+import cn from 'flag-icons/flags/4x3/cn.svg'
+import de from 'flag-icons/flags/4x3/de.svg'
+import es from 'flag-icons/flags/4x3/es.svg'
+import fr from 'flag-icons/flags/4x3/fr.svg'
+import gb from 'flag-icons/flags/4x3/gb.svg'
+import il from 'flag-icons/flags/4x3/il.svg'
+import jp from 'flag-icons/flags/4x3/jp.svg'
+import kr from 'flag-icons/flags/4x3/kr.svg'
+import pt from 'flag-icons/flags/4x3/pt.svg'
+import ru from 'flag-icons/flags/4x3/ru.svg'
+import sa from 'flag-icons/flags/4x3/sa.svg'
+
+interface Props {
+  /** ISO 3166-1 alpha-2 code: the `flag` of a locale in `src/i18n/locales.ts`. */
+  country: string
+  /** Use `eager` only for a flag that shows when the page opens. */
+  loading?: 'lazy' | 'eager'
+}
+
+const flags: Record<string, ImageMetadata | undefined> = { br, cn, de, es, fr, gb, il, jp, kr, pt, ru, sa }
+const { country, loading = 'lazy' } = Astro.props
+const flag = flags[country]
+
+if (!flag) {
+  throw new Error(`There is no flag for the country "${country}". Import it in src/components/Flag.astro.`)
+}
+---
+
+{/* The name of the language is always next to the flag, so the flag has no text. */}
+<Image class="flag" src={flag} width={20} height={15} densities={[1, 2, 3]} format="webp" alt="" loading={loading} />
+
+<style lang="scss">
+  .flag {
+    display: block;
+    flex: none;
+    border-radius: 1px;
+    // A flag with a white field (Japan) has no visible edge on a light surface without
+    // this line.
+    box-shadow: 0 0 0 1px rgba(#000, 0.35);
+  }
+</style>

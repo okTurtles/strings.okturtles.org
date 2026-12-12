@@ -35,12 +35,19 @@
     0 1px 2px $edge-dark;
 }
 
-// A raised surface while the pointer pushes it down. Use it with `raised`.
-@mixin pressed($face) {
+// A raised surface while the pointer pushes it down. Use it with `raised`. The line below
+// it is the edge of the hole, which the surface around the key shows. `$surface` is the
+// lightness of that surface: `light` or `dark`.
+@mixin pressed($face, $surface: light) {
+  $hole-edge: $edge-light;
+  @if $surface == dark {
+    $hole-edge: $edge-light-on-graphite;
+  }
+
   background: color.scale($face, $lightness: -14%);
   box-shadow:
     inset 0 1px 3px rgba(#000, 0.4),
-    0 1px 0 $edge-light;
+    0 1px 0 $hole-edge;
 }
 
 // A surface below the panel: a code display, a field, a table body.
@@ -67,8 +74,9 @@
   outline-offset: 2px;
 }
 
-// A control that is a raised key. The pressed state goes into the panel.
-@mixin key($face, $edge, $text) {
+// A control that is a raised key. The pressed state goes into the surface around the key
+// (`$surface`, see `pressed`).
+@mixin key($face, $edge, $text, $surface: light) {
   @include raised($face, $edge);
   color: $text;
 
@@ -80,7 +88,7 @@
   }
 
   &:active {
-    @include pressed($face);
+    @include pressed($face, $surface);
   }
 }
 

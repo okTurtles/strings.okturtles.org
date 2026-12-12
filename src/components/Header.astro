@@ -1,0 +1,205 @@
+---
+import { useTranslation } from '@okturtles/strings/astro'
+import Flag from '@/components/Flag.astro'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+import Mark from '@/components/Mark.astro'
+import { libraryRepo } from '@/data/links'
+import { getLocale, localePath, locales } from '@/i18n/locales'
+
+const L = useTranslation(Astro.locals.locale)
+const current = getLocale(Astro.locals.locale)
+
+// Each `id` is the `id` attribute of a section of the page.
+const sections = [
+  { id: 'why', label: L('Why') },
+  { id: 'compare', label: L('Compare') },
+  { id: 'examples', label: L('Examples') },
+  { id: 'get-started', label: L('Get started') }
+]
+---
+
+<header class="bar">
+  <a class="skip button" href="#content">{L('Skip to content')}</a>
+  <div class="bar__column">
+    <a class="bar__mark" href={localePath(current.code)}><Mark /></a>
+    <nav class="bar__nav">
+      <ul>
+        {sections.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
+        <li><a href={libraryRepo}>GitHub</a></li>
+      </ul>
+    </nav>
+    {/* The island gets the menu as HTML through its slots. With props, each page would
+        have the list of languages two times. */}
+    <LanguageSwitcher client:idle>
+      <Fragment slot="current">
+        <span class="visually-hidden">{L('Language')}</span>
+        <Flag country={current.flag} loading="eager" />
+        <span>{current.name}</span>
+      </Fragment>
+      <ul class="languages">
+        {locales.map(({ code, name, flag, dir }) => (
+          <li>
+            <a href={localePath(code)} hreflang={code} lang={code} aria-current={code === current.code ? 'true' : undefined}>
+              <Flag country={flag} />
+              {/* Each name has the direction of its language. If not, a right-to-left
+                  page shows "Português (BR)" as "(Português (BR". */}
+              <span dir={dir}>{name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </LanguageSwitcher>
+  </div>
+</header>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  // The first stop of the Tab key. It shows only while it has the focus.
+  .skip {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-start: 8px;
+    z-index: 1;
+
+    &:not(:focus) {
+      @include visually-hidden;
+    }
+  }
+
+  .bar {
+    // The menu of the language switcher opens above the content of the page.
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid #000;
+    background: $graphite;
+    box-shadow: 0 1px 3px rgba(#000, 0.4);
+    color: $on-graphite;
+    font: 0.875rem/1.2 $font-ui;
+
+    :focus-visible {
+      @include focus-ring($gold);
+    }
+  }
+
+  .bar__column {
+    @include column;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 32px;
+    min-height: 56px;
+  }
+
+  .bar__mark {
+    @include letterpress(dark);
+    // As an inline box, the link would add the space below a text line to its height.
+    display: flex;
+    padding-block: 14px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .bar__nav {
+    flex: 1;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      @include letterpress(dark);
+      display: block;
+      padding-block: 10px;
+      color: $on-graphite;
+      font-weight: bold;
+      text-decoration: none;
+
+      // A touch screen keeps the hover state after a tap.
+      @media (hover: hover) {
+        &:hover {
+          color: $gold;
+        }
+      }
+    }
+  }
+
+  // Too narrow for one row: the section links go to a second row. They are smaller and
+  // nearer there, so that the five English labels stay on one line of a 375px screen.
+  @media (max-width: 719px) {
+    .bar__column {
+      column-gap: 16px;
+    }
+
+    .bar__mark {
+      margin-inline-end: auto;
+    }
+
+    .bar__nav {
+      flex-basis: 100%;
+      order: 1;
+      padding-block-end: 6px;
+      font-size: 0.8125rem;
+
+      ul {
+        column-gap: 16px;
+      }
+    }
+  }
+
+  .languages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: $ink-strong;
+    font: 0.875rem/1.2 $font-ui;
+    white-space: nowrap;
+
+    a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-block: 6px;
+      padding-inline: 30px 16px;
+      color: inherit;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        background: $gold;
+        color: $on-gold;
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+        outline-offset: -2px;
+      }
+
+      // A larger target for a finger.
+      @media (pointer: coarse) {
+        padding-block: 11px;
+      }
+    }
+
+    // The check mark of the current language. It does not mirror on a right-to-left page.
+    [aria-current]::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 12px;
+      width: 5px;
+      height: 10px;
+      margin-block-start: -7px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+</style>

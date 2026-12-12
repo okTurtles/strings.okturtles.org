@@ -1,6 +1,8 @@
 ---
 import '@/styles/global.scss'
 import emblem from '@/assets/mark.svg'
+import Footer from '@/components/Footer.astro'
+import Header from '@/components/Header.astro'
 import { locales, localePath } from '@/i18n/locales'
 
 interface Props {
@@ -38,6 +40,8 @@ const siteUrl = (path: string) => new URL(path, Astro.site).href
     <link rel="alternate" hreflang="x-default" href={siteUrl('/')} />
   </head>
   <body>
-    <slot />
+    <Header />
+    <main id="content"><slot /></main>
+    <Footer />
   </body>
 </html>
