@@ -45,6 +45,27 @@ body {
     round(down, calc(50% + #{$block * 0.5}), 1px) 0;
 }
 
+// A section of the page: the column, and a groove between two sections. The first section
+// is below the header bar, so it has no groove. The groove is a block above the content:
+// put a grid inside a section, not on it.
+$section-gap: clamp(40px, 7vw, 64px);
+
+main > section {
+  @include column;
+  padding-block: $section-gap;
+
+  & + section {
+    padding-block-start: 0;
+
+    &::before {
+      @include engraved-rule;
+      content: '';
+      display: block;
+      margin-block-end: $section-gap;
+    }
+  }
+}
+
 h1,
 h2,
 h3 {
@@ -59,7 +80,7 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2rem, 1.25rem + 3.2vw, 3rem);
+  font-size: clamp(2rem, 1.25rem + 3.2vw, 2.75rem);
 }
 
 h2 {

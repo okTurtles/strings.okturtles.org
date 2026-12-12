@@ -1,6 +1,6 @@
 ---
 import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
-import { extractorRepo, foundationSite, libraryRepo, siteRepo } from '@/data/links'
+import { extractorRepo, foundationSite, libraryRepo, siteRepo, stringsFileUrl } from '@/data/links'
 import { getLocale } from '@/i18n/locales'
 
 const L = useTranslation(Astro.locals.locale)
@@ -18,10 +18,8 @@ const linkTo = (address: string) => ({ ...LTags('a'), a_: `<a href="${address}">
     </p>
     <ul>
       <li><a href={siteRepo}>{L('Source of this website')}</a></li>
-      {/* The source language has no file to translate. `HEAD` is the default branch. */}
-      {stringsFile && (
-        <li><a href={`${siteRepo}/blob/HEAD/strings/${stringsFile}.strings`}>{L('Improve this translation')}</a></li>
-      )}
+      {/* The source language has no file to translate. */}
+      {stringsFile && <li><a href={stringsFileUrl(stringsFile)}>{L('Improve this translation')}</a></li>}
     </ul>
   </div>
 </footer>

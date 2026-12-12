@@ -67,6 +67,18 @@
   border-bottom: 1px solid $edge-light;
 }
 
+// A round recess in the panel, as the dimples of the background. It is the bullet of a
+// list, or it holds the number of a step.
+@mixin dimple($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: rgba(#000, 0.1);
+  box-shadow:
+    inset 0 1px 2px rgba(#000, 0.45),
+    0 1px 0 $edge-light;
+}
+
 // `$color` must have 3:1 or more on the surface around the control. `$gold-ink` has that
 // on the panel. On graphite, use `$gold`.
 @mixin focus-ring($color: $gold-ink) {

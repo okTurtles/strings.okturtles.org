@@ -13,6 +13,10 @@ $ink-soft: #4a4d51; // 5.2:1 on $panel
 $graphite: #2c2e31;
 $on-graphite: #e9eaeb; // 11.3:1 on $graphite
 $on-graphite-soft: #a9acb0; // 6.0:1 on $graphite
+// The face of a code display. It is darker than `$graphite`, because the pink and the
+// comment grey of the Monokai theme have only 3.6:1 on `$graphite`. On this face each color
+// of the theme has 4.5:1 or more.
+$display: #191a1c;
 
 $gold: #e0b230; // 6.9:1 on $graphite, but only 1.2:1 on $panel
 $gold-ink: #5c4200; // The gold for text on $panel: 5.8:1

@@ -1,0 +1,67 @@
+---
+// A code display: a dark surface set into the panel, with the name of the file above the
+// code. The build highlights the code with the Monokai theme, so the page sends no
+// highlighter to the browser.
+//
+// The extractor reads each `<i18n>` element in the markup of an `.astro` file, also in an
+// attribute. Thus make the `code` text in the frontmatter of the parent, or import it from
+// a file outside `src/`.
+import { Code } from 'astro:components'
+import type { ComponentProps } from 'astro/types'
+import { stringsGrammar } from '@/data/stringsGrammar'
+
+type CodeLanguage = NonNullable<ComponentProps<typeof Code>['lang']>
+
+interface Props {
+  /** The name of the file that has this code. */
+  file: string
+  code: string
+  /** A language of Shiki, or `strings` for a `strings/<language>.strings` file. */
+  lang: CodeLanguage | 'strings'
+}
+
+const { file, code, lang } = Astro.props
+---
+
+{/* Code is left-to-right, also on a right-to-left page. */}
+<figure class="display" dir="ltr">
+  <figcaption>{file}</figcaption>
+  <Code code={code} lang={lang === 'strings' ? stringsGrammar : lang} theme="monokai" />
+</figure>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  .display {
+    @include inset($display, #000);
+    margin: 0;
+    border-radius: $radius;
+    // The strip of the file name has no round corners of its own.
+    overflow: hidden;
+
+    figcaption {
+      padding: 6px 14px;
+      border-bottom: 1px solid #000;
+      background: $graphite;
+      color: $on-graphite-soft;
+      font: 0.75rem/1.3 $font-ui;
+    }
+
+    :global(pre) {
+      margin: 0;
+      padding: 12px 14px;
+      // Shiki puts the background of the theme in a `style` attribute. The display has its
+      // own face, and only `!important` is stronger than that attribute.
+      background-color: transparent !important;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+
+    // Shiki makes the code a tab stop, because a long line makes it scroll.
+    :global(pre:focus-visible) {
+      @include focus-ring($gold);
+      outline-offset: -2px;
+    }
+  }
+</style>

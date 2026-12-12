@@ -1,0 +1,163 @@
+---
+// The "Why Strings" section. First it shows one button in two ways: with a usual i18n
+// library, and with Strings. Then it lists the claims. Each claim is a fact from the
+// README of the library.
+import { useTranslation } from '@okturtles/strings/astro'
+import CodePanel from '@/components/CodePanel.astro'
+import { demoKey, getDemo } from '@/i18n/demo'
+
+const L = useTranslation(Astro.locals.locale)
+const demo = await getDemo(Astro.locals.locale)
+
+// The extractor reads each `<i18n>` element in the markup below, also in an attribute. It
+// does not read the frontmatter, so the sample texts are here.
+const templateFile = 'components/NavBar.vue'
+const usualTemplate = "<button>{{ t('nav.logout') }}</button>"
+const usualTable = (text: string) => JSON.stringify({ nav: { logout: text } }, null, 2)
+const stringsTemplate = `<button><i18n>${demoKey}</i18n></button>`
+const stringsEntry = `/* ${templateFile} */\n${demo.pair}`
+
+// Code in a sentence is a placeholder, so a translator cannot change it. The translation
+// goes into the page as HTML.
+const code = (text: string) => `<code>${text}</code>`
+const callWithText = code("L('...')")
+const call = code('L()')
+const element = code('&lt;i18n&gt;...&lt;/i18n&gt;')
+const missingMark = code('MISSING TRANSLATION')
+
+const claims = [
+  {
+    title: L('Readable source code'),
+    text: L('The text stays where it is shown. You only mark it with {L} or {i18n}. That one habit is all.', { L: callWithText, i18n: element })
+  },
+  {
+    title: L('No keys'),
+    text: L('No keys to invent, name, or keep in sync. The English text is the key.')
+  },
+  {
+    title: L('No build plugin'),
+    text: L('No compiler, macro, or bundler plugin. Strings works with each build system, or with none.')
+  },
+  {
+    title: L('Less than 1 KB'),
+    text: L('The library is less than 1 KB minified and gzipped. It has zero runtime dependencies.')
+  },
+  {
+    title: L('One extractor'),
+    text: L('One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro.')
+  },
+  {
+    title: L('Language files that stay current'),
+    text: L('Each run of the extractor updates the file of each language. It marks new strings as {mark}, and it reports the strings that are not used.', { mark: missingMark })
+  },
+  {
+    title: L('No special software for translators'),
+    text: L('Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it.')
+  },
+  {
+    title: L('Safe to ship before it is complete'),
+    text: L('A string without a translation shows the English text.')
+  },
+  {
+    title: L('Vue 3, Vue 2, and Astro'),
+    text: L('Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server.', { L: call })
+  }
+]
+---
+
+<section id="why">
+  <h2>{L('Why Strings')}</h2>
+  <p class="why__lead">{L('Here is one button, translated in two ways.')}</p>
+
+  <div class="ways">
+    <div class="way">
+      <h3>{L('The usual way')}</h3>
+      <p>{L('You invent a key and put the text in a file for each language. Every string lives in two places, and your templates show keys instead of words.')}</p>
+      <CodePanel file={templateFile} lang="vue-html" code={usualTemplate} />
+      <CodePanel file="locales/en.json" lang="json" code={usualTable(demoKey)} />
+      <CodePanel file={`locales/${demo.locale.code}.json`} lang="json" code={usualTable(demo.translation)} />
+    </div>
+    <div class="way">
+      <h3>{L('With Strings')}</h3>
+      <p>{L('You write the text where it normally goes. The extractor writes one line for each language, and the translator fills in the right side.')}</p>
+      <CodePanel file={templateFile} lang="vue-html" code={stringsTemplate} />
+      <CodePanel file={`strings/${demo.stringsFile}.strings`} lang="strings" code={stringsEntry} />
+    </div>
+  </div>
+
+  <dl class="claims">
+    {claims.map(({ title, text }) => (
+      <div class="claim">
+        <dt>{title}</dt>
+        <dd set:html={text} />
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  .why__lead {
+    font-size: 1.125rem;
+  }
+
+  .ways {
+    display: grid;
+    gap: 32px 48px;
+    // `minmax(0, ...)`: a column does not get wider than its share for a long code line.
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 24px 48px;
+
+    @media (min-width: 720px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .way {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+
+    h3,
+    p {
+      margin: 0;
+    }
+  }
+
+  .claims {
+    margin: 0;
+  }
+
+  // A groove above each claim: a dark line, and a light line below it.
+  .claim {
+    padding-block: 14px;
+    border-top: 1px solid $edge-dark;
+    box-shadow: inset 0 1px 0 $edge-light;
+
+    @media (min-width: 720px) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: 48px;
+    }
+
+    dt {
+      @include letterpress;
+      color: $ink-strong;
+      font-weight: bold;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    // The translation is HTML from the library, so it has no scope attribute of this file.
+    :global(code) {
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(#000, 0.08);
+      white-space: nowrap;
+    }
+  }
+</style>

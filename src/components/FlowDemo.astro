@@ -1,0 +1,140 @@
+---
+// The example of the hero: one string of this site, in three steps. Step 1 is the source
+// line. Step 2 is the entry that the extractor wrote for it in the file of one language.
+// Step 3 is a key with the translation.
+//
+// Steps 2 and 3 are not copies. The `<I18n>` element of step 3 is the real use of the
+// string, so the comment line in step 2 has the path of this file.
+import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import CodePanel from '@/components/CodePanel.astro'
+import Flag from '@/components/Flag.astro'
+import { stringsFileUrl } from '@/data/links'
+import { demoKey, getDemo } from '@/i18n/demo'
+
+const L = useTranslation(Astro.locals.locale)
+const demo = await getDemo(Astro.locals.locale)
+const { locale } = demo
+
+// The path of this file, as the extractor writes it: without `src/`.
+const sourceFile = 'components/FlowDemo.astro'
+if (!demo.comment.includes(sourceFile)) {
+  throw new Error(`The entry of "${demoKey}" does not name ${sourceFile}: ${demo.comment}`)
+}
+
+// The extractor reads each `<I18n>` element in the markup below, also in an attribute. It
+// does not read the frontmatter, so the sample text is here.
+const sourceLine = `<button><I18n>${demoKey}</I18n></button>`
+const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFile)}">` }
+---
+
+<div class="flow">
+  {/* Safari does not tell a list without bullets as a list, if it has no `role`. */}
+  <ol role="list">
+    <li>
+      <p class="flow__step">{L('You write the text where it is shown.')}</p>
+      <CodePanel file={sourceFile} lang="astro" code={sourceLine} />
+    </li>
+    <li>
+      <p class="flow__step">{L('The extractor puts it in a text file. A translator fills in the right side.')}</p>
+      <CodePanel file={`strings/${demo.stringsFile}.strings`} lang="strings" code={`${demo.comment}\n${demo.pair}`} />
+    </li>
+    <li>
+      <p class="flow__step">{L('Your users see the translation.')}</p>
+      <div class="screen">
+        <p class="screen__language">
+          <Flag country={locale.flag} loading="eager" />
+          <span lang={locale.code} dir={locale.dir}>{locale.name}</span>
+        </p>
+        {/* A picture of a key, not a control: it has no function on this page. */}
+        <p class="screen__body" lang={locale.code} dir={locale.dir}>
+          <I18n class="screen__key" locale={locale.code}>Logout</I18n>
+        </p>
+      </div>
+    </li>
+  </ol>
+  <I18n tag="p" class="flow__note" is:raw args={fileLink}>This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.</I18n>
+</div>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  $number: 1.5rem;
+
+  ol {
+    display: grid;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  li {
+    // A grid item does not get narrower than its content without this. A long code line
+    // must scroll in its display.
+    min-width: 0;
+    counter-increment: step;
+  }
+
+  .flow__step {
+    @include letterpress;
+    display: flex;
+    gap: 10px;
+    margin: 0 0 8px;
+    color: $ink-strong;
+    // The height of one line is the height of the number, so the number is on the center
+    // line of the first text line.
+    font: bold 0.9375rem/#{$number} $font-text;
+
+    &::before {
+      @include dimple($number);
+      content: counter(step);
+      flex: none;
+      font-size: 0.8125rem;
+      text-align: center;
+    }
+  }
+
+  // What the user of an app sees: a light surface with a key.
+  .screen {
+    @include inset($key, $key-edge);
+    border-radius: $radius;
+    overflow: hidden;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .screen__language {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-bottom: 1px solid rgba(#000, 0.16);
+    color: $ink-soft;
+    font: 0.75rem/1.3 $font-ui;
+  }
+
+  .screen__body {
+    display: flex;
+    justify-content: center;
+    padding: 18px 14px;
+  }
+
+  .screen__key {
+    @include letterpress;
+    @include raised($key, $key-edge);
+    padding: 0.45em 1.25em;
+    border-radius: $radius;
+    color: $ink-strong;
+    font: bold 0.875rem/1.3 $font-ui;
+  }
+
+  .flow__note {
+    margin: 14px 0 0;
+    color: $ink-soft;
+    font-size: 0.8125rem;
+  }
+</style>

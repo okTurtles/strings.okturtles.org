@@ -1,5 +1,7 @@
 ---
 import { useTranslation } from '@okturtles/strings/astro'
+import Hero from '@/components/Hero.astro'
+import Why from '@/components/Why.astro'
 import { locales } from '@/i18n/locales'
 import Base from '@/layouts/Base.astro'
 
@@ -8,9 +10,13 @@ export function getStaticPaths () {
 }
 
 const L = useTranslation(Astro.locals.locale)
+const headline = L('The Best Localization For JavaScript')
 ---
 
 <Base
-  title="Strings"
+  title={`Strings – ${headline}`}
   description={L('Write your UI text right where it shows up. Translate it later in simple text files.')}
-/>
+>
+  <Hero />
+  <Why />
+</Base>

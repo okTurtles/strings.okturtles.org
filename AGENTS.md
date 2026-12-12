@@ -15,21 +15,28 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `astro.config.mjs` | Site URL, Vue integration, the `@` alias for Sass, raster copies of SVG images |
 | `tsconfig.json` | Strict TypeScript, the `@/*` alias for module imports |
 | `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
+| `src/i18n/demo.ts` | The example of the page: one real string of this site and its entry in a `.strings` file |
 | `src/middleware.ts` | Translation loaders. Loads the table of the page. Sets `Astro.locals.locale` and `langDir` |
 | `src/env.d.ts` | Types of `Astro.locals` |
 | `src/pages/index.astro` | `/`: redirect to the locale of the browser |
 | `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page: head, header, `<main id="content">`, footer |
-| `src/styles/_tokens.scss` | Colors (grey, graphite, gold), fonts, sizes |
-| `src/styles/_mixins.scss` | Surfaces (raised, inset, key), letterpress text, the page column |
-| `src/styles/global.scss` | The panel background, base type, `.button` |
+| `src/styles/_tokens.scss` | Colors (grey, graphite, gold), the face of a code display, fonts, sizes |
+| `src/styles/_mixins.scss` | Surfaces (raised, inset, key, dimple), letterpress text, the page column |
+| `src/styles/global.scss` | The panel background, base type, `.button`, the space and the groove between sections |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
 | `src/components/Header.astro` | The header bar: the mark, the section links, the language menu |
 | `src/components/LanguageSwitcher.vue` | Island for the language menu: keyboard use, close on outside press |
 | `src/components/Flag.astro` | The flag of a locale: a small raster copy of a `flag-icons` SVG |
 | `src/components/Footer.astro` | The footer: licenses, links to the source and to the translation file |
-| `src/data/links.ts` | External URLs: the repositories and the foundation |
+| `src/components/Hero.astro` | The hero: headline, facts, install command, links, and the flow demo |
+| `src/components/FlowDemo.astro` | The three steps of the hero: source line, `.strings` entry, translated key |
+| `src/components/Why.astro` | `#why`: one button in two ways, then the list of claims |
+| `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai) |
+| `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
+| `src/data/links.ts` | External URLs: the repositories, the foundation, a translation file on GitHub |
+| `src/data/stringsGrammar.ts` | The syntax of a `.strings` file for the highlighter |
 | `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the background tile, the noise |
 | `public/` | Raster copies of the emblem for the site icon |
 
@@ -59,6 +66,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Take colors, fonts, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page has three color families: grey, graphite, and gold. Do not add a fourth.
 - Do not put comments in the SVG files of `src/assets/`. The visitor downloads them as they are.
 - Run the extractor after each change of user-visible text, and commit `strings/`. Do not edit the `.json` files.
+- The extractor reads each `<i18n>` and `<I18n>` element in the markup of an `.astro` file, also in an attribute. Make sample code in the frontmatter, or import it from a file outside `src/`.
+- `strings/french.strings` has the translation of "Logout" for the demo on `/en/`. `src/i18n/demo.ts` stops the build if the entry is missing.
+- Show code with `src/components/CodePanel.astro`. Do not add a second highlighter or theme.
 - The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. Divide the expression into steps.
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.
 - A new locale needs its flag import in `src/components/Flag.astro`. The build stops if it is missing.

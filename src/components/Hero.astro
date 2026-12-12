@@ -1,0 +1,127 @@
+---
+import { useTranslation } from '@okturtles/strings/astro'
+import CopyButton from '@/components/CopyButton.vue'
+import FlowDemo from '@/components/FlowDemo.astro'
+import { extractorRepo, libraryRepo } from '@/data/links'
+
+const L = useTranslation(Astro.locals.locale)
+const installCommand = 'npm install @okturtles/strings'
+const facts = [L('No keys to invent'), L('No build plugin'), L('Less than 1 KB minified and gzipped')]
+---
+
+<section>
+  <div class="hero">
+    <div>
+      <h1>{L('The Best Localization For JavaScript')}</h1>
+      <p class="hero__lead">{L('Write your UI text right where it shows up. Translate it later in simple text files.')}</p>
+      <ul class="hero__facts" role="list">
+        {facts.map(fact => <li>{fact}</li>)}
+      </ul>
+      {/* A command is left-to-right, also on a right-to-left page. */}
+      <div class="install" dir="ltr">
+        <code>{installCommand}</code>
+        <CopyButton client:idle text={installCommand}>
+          {L('Copy')}
+          <Fragment slot="done">{L('Copied')}</Fragment>
+        </CopyButton>
+      </div>
+      <p class="hero__actions">
+        <a class="button button--main" href="#get-started">{L('Get started')}</a>
+        {/* The two links go to the next line together on a narrow screen. */}
+        <span class="hero__links">
+          <a href={libraryRepo}>{L('Library on GitHub')}</a>
+          <a href={extractorRepo}>{L('Extractor on GitHub')}</a>
+        </span>
+      </p>
+    </div>
+    <FlowDemo />
+  </div>
+</section>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  $bullet: 8px;
+  $facts-line: 1.5;
+
+  .hero {
+    display: grid;
+    gap: 40px 48px;
+    align-items: start;
+
+    // `minmax(0, ...)`: a column does not get wider than its share for a long code line.
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 860px) {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+  }
+
+  .hero__lead {
+    max-width: 24em;
+    margin-block-end: 20px;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  .hero__facts {
+    @include letterpress;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+    color: $ink-strong;
+    font-weight: bold;
+    line-height: $facts-line;
+
+    li {
+      position: relative;
+      padding-inline-start: 20px;
+    }
+
+    // The bullet is on the center line of the first text line, also when the text has
+    // two lines.
+    li::before {
+      @include dimple($bullet);
+      content: '';
+      position: absolute;
+      inset-block-start: calc(#{$facts-line * 0.5em} - #{$bullet * 0.5});
+      inset-inline-start: 2px;
+    }
+  }
+
+  .install {
+    @include inset($display, #000);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 27rem;
+    margin-block-end: 20px;
+    padding: 6px 6px 6px 14px;
+    border-radius: $radius;
+    color: $on-graphite;
+
+    code {
+      flex: 1;
+      // A narrow screen: the command scrolls, and the copy key stays in view.
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      // One press selects the full command. This is the way to copy it without JavaScript.
+      user-select: all;
+    }
+  }
+
+  .hero__actions,
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .hero__actions {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+</style>
