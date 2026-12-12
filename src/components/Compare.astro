@@ -1,0 +1,227 @@
+---
+// The comparison table: Strings and six other libraries, feature by feature. The data is
+// a copy of the table in the README of the library (`src/data/comparison.ts`).
+//
+// A mark is a lamp in the surface: on for "Yes", an empty recess for "No". The Strings
+// column is a graphite strip, so that its lamps are the brightest of the table.
+import { useTranslation } from '@okturtles/strings/astro'
+import { checkedOn, features, libraries, totals, type Library } from '@/data/comparison'
+
+const L = useTranslation(Astro.locals.locale)
+const columns: readonly Library[] = libraries
+const rows = features(L)
+const counts = totals(rows).map(count => L('{count} of {total}', { count, total: rows.length }))
+const yes = L('Yes')
+const no = L('No')
+
+// `checkedOn` has no time, so it is midnight in UTC. Without `timeZone`, a build on a
+// machine to the west of UTC shows the day before.
+const dateFormat = new Intl.DateTimeFormat(Astro.locals.locale, { dateStyle: 'long', timeZone: 'UTC' })
+const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checkedOn))}</time>`
+---
+
+<section id="compare">
+  <h2 id="compare-title">{L('How it compares')}</h2>
+  {/* A narrow screen scrolls the table sideways in this box. The box is a tab stop, so
+      that the arrow keys can scroll it. */}
+  <div class="scroll" role="region" aria-labelledby="compare-title" tabindex="0">
+    <table aria-labelledby="compare-title" style={`--libraries: ${columns.length}`}>
+      <thead>
+        <tr>
+          <td></td>
+          {columns.map(({ name, url }) => <th scope="col">{url ? <a href={url}>{name}</a> : name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {/* Keep this expression flat: no parentheses around the two arrow function
+            bodies, no parameter patterns, few elements. The extractor (v2.3.2) stops with
+            exit code 139 and no message when an expression has too many levels, and it
+            counts each of these. */}
+        {rows.map(row =>
+          <tr>
+            <th scope="row">{row.label}</th>
+            {row.support.map(has =>
+              <td><span class={has ? 'mark mark--yes' : 'mark'}><span class="visually-hidden">{has ? yes : no}</span></span></td>
+            )}
+          </tr>
+        )}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{L('Total')}</th>
+          {counts.map(count => <td>{count}</td>)}
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="checked" set:html={L('Checked on {date}', { date })} />
+</section>
+
+<style lang="scss">
+  @use 'sass:color';
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  $mark: 20px;
+  // With these two widths, the table has no scroll on a screen of 768px.
+  $library-column: 5rem;
+  $label-column-min: 9rem;
+
+  // The faces of the cells. Each one is opaque: the columns of the libraries go below the
+  // column of the labels when the table scrolls sideways.
+  $row: $key;
+  $row-alternate: color.scale($key, $lightness: -5%);
+  $strip: color.scale($key, $lightness: -10%);
+  $own: $graphite;
+  $own-alternate: color.scale($graphite, $lightness: 5%);
+  $line: rgba(#000, 0.16);
+
+  .scroll {
+    @include inset($row, $key-edge);
+    // The hidden text of a mark is `position: absolute`. This keeps it in the box. If not,
+    // it is in the page at the place of its cell, and a narrow page scrolls sideways.
+    position: relative;
+    overflow-x: auto;
+    border-radius: $radius;
+  }
+
+  table {
+    width: 100%;
+    // Not narrower than this: then the box scrolls.
+    min-width: calc(#{$label-column-min} + var(--libraries) * #{$library-column});
+    // Borders that are not collapsed stay with a `sticky` cell.
+    border-spacing: 0;
+    // The first row gives the width of each column: the libraries get the same width, and
+    // the labels get the remainder.
+    table-layout: fixed;
+    font: 0.875rem/1.35 $font-ui;
+  }
+
+  th,
+  td {
+    padding: 9px 6px;
+    text-align: center;
+  }
+
+  // The column of the labels stays in view.
+  thead td,
+  th[scope='row'] {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    // The edge that the other columns go below.
+    border-inline-end: 1px solid $line;
+  }
+
+  th[scope='row'] {
+    padding-inline: 14px 10px;
+    text-align: start;
+  }
+
+  thead > tr > * {
+    border-bottom: 1px solid $line;
+    background: $strip;
+    // The shadow below the top edge of the box. The cells cover the shadow of the box
+    // itself, so each cell of the first row draws its part. The negative spread keeps the
+    // shadow off the sides of a cell.
+    box-shadow: inset 0 4px 3px -3px rgba(#000, 0.35);
+  }
+
+  thead th {
+    width: $library-column;
+    color: $ink-strong;
+    overflow-wrap: break-word;
+  }
+
+  tbody > tr > * {
+    background: $row;
+  }
+
+  tbody > tr:nth-child(even) > * {
+    background: $row-alternate;
+  }
+
+  tbody th {
+    font-weight: normal;
+  }
+
+  tfoot > tr > * {
+    border-top: 1px solid $line;
+    background: $strip;
+    color: $ink-strong;
+    font-weight: bold;
+  }
+
+  // The Strings column: one graphite strip from the top of the table to the bottom.
+  // Strings is the first library of the data, so its cell is the second one of each row.
+  thead > tr > th:nth-child(2),
+  tbody > tr > td:nth-child(2),
+  tfoot > tr > td:nth-child(2) {
+    @include letterpress(dark);
+    border-inline: 1px solid #000;
+    background: $own;
+    color: #fff;
+  }
+
+  tbody > tr:nth-child(even) > td:nth-child(2) {
+    background: $own-alternate;
+  }
+
+  // "No": an empty recess with a dash.
+  .mark {
+    @include dimple($mark);
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    color: $ink-soft;
+
+    // The signs are borders: a display with forced colors does not draw a background.
+    &::after {
+      content: '';
+      width: 8px;
+      border-top: 2px solid currentColor;
+    }
+  }
+
+  // "Yes": a lamp that is on. Gold and the grey of a row are near in brightness, so the
+  // dark edge and the check mark show the state also.
+  .mark--yes {
+    @include key-face($gold);
+    border: 1px solid $gold-edge;
+    box-shadow:
+      inset 0 1px 0 rgba(#fff, 0.5),
+      0 1px 0 $edge-light;
+    color: $on-gold;
+
+    // A check mark: two edges of a box, turned. It is the same on a right-to-left page.
+    &::after {
+      width: 6px;
+      height: 10px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      // The corner of the two edges is below the center of the box.
+      transform: translateY(-1px) rotate(45deg);
+    }
+  }
+
+  // Graphite shows less light below a recess.
+  td:nth-child(2) .mark {
+    box-shadow:
+      inset 0 1px 2px rgba(#000, 0.45),
+      0 1px 0 $edge-light-on-graphite;
+    color: $on-graphite-soft;
+  }
+
+  td:nth-child(2) .mark--yes {
+    box-shadow:
+      inset 0 1px 0 rgba(#fff, 0.5),
+      0 1px 0 $edge-light-on-graphite;
+    color: $on-gold;
+  }
+
+  .checked {
+    margin: 12px 0 0;
+    color: $ink-soft;
+    font-size: 0.8125rem;
+  }
+</style>

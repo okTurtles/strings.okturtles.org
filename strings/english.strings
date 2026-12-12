@@ -3,6 +3,9 @@
 /* components/Why.astro */
 "A string without a translation shows the English text." = "A string without a translation shows the English text.";
 
+/* components/Compare.astro */
+"Checked on {date}" = "Checked on {date}";
+
 /* components/Header.astro */
 "Compare" = "Compare";
 
@@ -21,11 +24,35 @@
 /* components/Hero.astro */
 "Extractor on GitHub" = "Extractor on GitHub";
 
+/* data/comparison.ts */
+"Extractor updates every language's file" = "Extractor updates every language's file";
+
+/* data/comparison.ts */
+"Extracts from Astro files" = "Extracts from Astro files";
+
+/* data/comparison.ts */
+"Extracts from Flow" = "Extracts from Flow";
+
+/* data/comparison.ts */
+"Extracts from TypeScript" = "Extracts from TypeScript";
+
+/* data/comparison.ts */
+"Extracts from Vue HTML templates" = "Extracts from Vue HTML templates";
+
+/* data/comparison.ts */
+"Extracts from Vue Pug templates" = "Extracts from Vue Pug templates";
+
+/* data/comparison.ts */
+"Extracts from plain HTML and Pug files" = "Extracts from plain HTML and Pug files";
+
 /* components/Header.astro, components/Hero.astro */
 "Get started" = "Get started";
 
 /* components/Why.astro */
 "Here is one button, translated in two ways." = "Here is one button, translated in two ways.";
+
+/* components/Compare.astro */
+"How it compares" = "How it compares";
 
 /* components/Footer.astro */
 "Improve this translation" = "Improve this translation";
@@ -48,14 +75,23 @@
 /* components/FlowDemo.astro */
 "Logout" = "Logout";
 
+/* components/Compare.astro */
+"No" = "No";
+
 /* components/Hero.astro, components/Why.astro */
 "No build plugin" = "No build plugin";
+
+/* data/comparison.ts */
+"No compiler, macro, or bundler plugin" = "No compiler, macro, or bundler plugin";
 
 /* components/Why.astro */
 "No compiler, macro, or bundler plugin. Strings works with each build system, or with none." = "No compiler, macro, or bundler plugin. Strings works with each build system, or with none.";
 
 /* components/Why.astro */
 "No keys" = "No keys";
+
+/* data/comparison.ts */
+"No keys or IDs to invent" = "No keys or IDs to invent";
 
 /* components/Hero.astro */
 "No keys to invent" = "No keys to invent";
@@ -65,6 +101,15 @@
 
 /* components/Why.astro */
 "No special software for translators" = "No special software for translators";
+
+/* data/comparison.ts */
+"Official Astro support" = "Official Astro support";
+
+/* data/comparison.ts */
+"Official Vue 2 support" = "Official Vue 2 support";
+
+/* data/comparison.ts */
+"Official Vue 3 support" = "Official Vue 3 support";
 
 /* components/Why.astro */
 "Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server.";
@@ -114,6 +159,12 @@
 /* components/FlowDemo.astro */
 "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}." = "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.";
 
+/* components/Compare.astro */
+"Total" = "Total";
+
+/* data/comparison.ts */
+"Translation files show where each string is used" = "Translation files show where each string is used";
+
 /* components/Why.astro */
 "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it." = "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it.";
 
@@ -129,8 +180,14 @@
 /* components/Why.astro */
 "With Strings" = "With Strings";
 
+/* data/comparison.ts */
+"Write UI text where it is shown" = "Write UI text where it is shown";
+
 /* components/Hero.astro, pages/[locale]/index.astro */
 "Write your UI text right where it shows up. Translate it later in simple text files." = "Write your UI text right where it shows up. Translate it later in simple text files.";
+
+/* components/Compare.astro */
+"Yes" = "Yes";
 
 /* components/Why.astro */
 "You invent a key and put the text in a file for each language. Every string lives in two places, and your templates show keys instead of words." = "You invent a key and put the text in a file for each language. Every string lives in two places, and your templates show keys instead of words.";
@@ -143,4 +200,10 @@
 
 /* components/FlowDemo.astro */
 "Your users see the translation." = "Your users see the translation.";
+
+/* data/comparison.ts */
+"Zero runtime dependencies" = "Zero runtime dependencies";
+
+/* components/Compare.astro */
+"{count} of {total}" = "{count} of {total}";
 

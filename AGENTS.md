@@ -33,10 +33,12 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/components/Hero.astro` | The hero: headline, facts, install command, links, and the flow demo |
 | `src/components/FlowDemo.astro` | The three steps of the hero: source line, `.strings` entry, translated key |
 | `src/components/Why.astro` | `#why`: one button in two ways, then the list of claims |
+| `src/components/Compare.astro` | `#compare`: the comparison table, with a mark in each cell and a row of totals |
 | `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai) |
 | `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
 | `src/data/links.ts` | External URLs: the repositories, the foundation, a translation file on GitHub |
 | `src/data/stringsGrammar.ts` | The syntax of a `.strings` file for the highlighter |
+| `src/data/comparison.ts` | The data of the comparison table: a copy of the table in the README of the library |
 | `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the background tile, the noise |
 | `public/` | Raster copies of the emblem for the site icon |
 
@@ -69,7 +71,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - The extractor reads each `<i18n>` and `<I18n>` element in the markup of an `.astro` file, also in an attribute. Make sample code in the frontmatter, or import it from a file outside `src/`.
 - `strings/french.strings` has the translation of "Logout" for the demo on `/en/`. `src/i18n/demo.ts` stops the build if the entry is missing.
 - Show code with `src/components/CodePanel.astro`. Do not add a second highlighter or theme.
-- The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. Divide the expression into steps.
+- The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. In `.astro` markup, each element in an expression is one more level. Divide the expression into steps, and keep a loop in a loop flat (see `src/components/Compare.astro`).
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.
 - A new locale needs its flag import in `src/components/Flag.astro`. The build stops if it is missing.
 - Take external URLs from `src/data/links.ts`. Do not write them in components.
