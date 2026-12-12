@@ -12,6 +12,7 @@ npm-debug.log*
 .env.production
 
 # translations
+strings.linux
 strings.mac
 
 # macOS-specific files
