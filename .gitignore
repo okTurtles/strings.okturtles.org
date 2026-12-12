@@ -1,0 +1,24 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# translations
+strings.mac
+
+# macOS-specific files
+.DS_Store
+
+# Astro
+.astro/
+.claude/
+/.omp/
+.agents/
