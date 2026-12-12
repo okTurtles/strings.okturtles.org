@@ -1,0 +1,26 @@
+---
+// The Strings mark: the emblem and the name.
+//
+// The emblem is a gold key cap with an opening quotation mark stamped into it. Before the
+// name it reads as the start of a string. It is also the icon of the site (see
+// `src/layouts/Base.astro`), so it must stay clear at 16 pixels.
+//
+// The name is a brand name, so it has no translation. The text color and the letterpress
+// shadow come from the parent, because they depend on the surface.
+import Emblem from '@/assets/mark.svg'
+---
+
+<span class="mark"><Emblem width={28} height={28} aria-hidden="true" /><span>Strings</span></span>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    // The mark is one unit. A right-to-left page must not put the emblem after the name.
+    direction: ltr;
+    font: bold 1.375rem/1 $font-text;
+  }
+</style>

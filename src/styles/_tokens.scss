@@ -1,0 +1,42 @@
+// The page has three color families, and each family has one meaning. Grey is the panel.
+// Graphite is a bar or a display in the panel. Gold is the one accent: it shows what the
+// visitor can operate. Do not add a fourth family.
+//
+// Each ratio in a comment is the WCAG contrast of that color on its surface. Text needs
+// 4.5:1 or more, so measure again when you change one of these colors.
+
+$panel: #c9cbcd;
+$ink: #25272a; // 9.2:1 on $panel
+$ink-strong: #17181a;
+$ink-soft: #4a4d51; // 5.2:1 on $panel
+
+$graphite: #2c2e31;
+$on-graphite: #e9eaeb; // 11.3:1 on $graphite
+$on-graphite-soft: #a9acb0; // 6.0:1 on $graphite
+
+$gold: #e0b230; // 6.9:1 on $graphite, but only 1.2:1 on $panel
+$gold-ink: #5c4200; // The gold for text on $panel: 5.8:1
+$gold-edge: #8a6508;
+$on-gold: #2a1e00; // 8.2:1 on $gold
+
+$key: #e6e7e8;
+$key-edge: #85888c;
+
+// The light comes from above. A raised surface has a light top edge and a dark bottom
+// edge. An inset surface has the opposite.
+$edge-light: rgba(#fff, 0.6);
+$edge-dark: rgba(#000, 0.3);
+
+// System fonts only: the page downloads no font file. These are the fonts of a Mac page of
+// 2011. Text in a script that they do not have (Korean, Arabic) gets the system font.
+$font-text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-ui: 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-code: Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+$column: 960px;
+$gutter: clamp(16px, 4vw, 24px);
+$radius: 5px;
+
+// Width and height of one block of the background. Keep it the same as the size of
+// `src/assets/panel-tile.svg`.
+$block: 120px;

@@ -21,7 +21,12 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page |
-| `src/styles/global.scss` | Global styles |
+| `src/styles/_tokens.scss` | Colors (grey, graphite, gold), fonts, sizes |
+| `src/styles/_mixins.scss` | Surfaces (raised, inset, key), letterpress text, the page column |
+| `src/styles/global.scss` | The panel background, base type, `.button` |
+| `src/components/Mark.astro` | The Strings mark: the emblem and the name |
+| `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the background tile, the noise |
+| `public/` | Raster copies of the emblem for the site icon |
 
 ## Commands
 
@@ -46,6 +51,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 - Mark each user-visible string with `L('...')` or `<I18n>...</I18n>` from `@okturtles/strings`. Do not mark text that is the same in all languages (brand names, package names).
 - In `.astro` files, get the translate function with `const L = useTranslation(Astro.locals.locale)`. The `L` export of the library gives English only on this site.
+- Take colors, fonts, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page has three color families: grey, graphite, and gold. Do not add a fourth.
+- Do not put comments in the SVG files of `src/assets/`. The visitor downloads them as they are.
 - Run the extractor after each change of user-visible text, and commit `strings/`. Do not edit the `.json` files.
 - The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. Divide the expression into steps.
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.

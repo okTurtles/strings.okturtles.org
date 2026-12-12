@@ -1,9 +1,132 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  // iOS makes the text larger in landscape without this.
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
+  color: $ink;
+  font: 100%/1.55 $font-text;
+
+  // The panel: fine noise above a tile of one block. The two are static images, so the
+  // browser draws each of them one time and does not paint again on scroll.
+  //
+  // `panel-tile.svg` is one block: 9 x 9 dimples, and a seam on its edges (light at the
+  // top and the left, dark at the bottom and the right). A dimple is a recess with a
+  // shadow below its upper rim and a light edge below its lower rim. All its fills are
+  // black or white with a low opacity, so the block takes the grey of `$panel`. Text sits
+  // on this surface: keep the contrast of the tile low.
+  //
+  // `noise.png` is 100 x 100 pixels. Each pixel is clear, or black at 2% opacity, or white
+  // at 7% opacity, at random. On `$panel` the two steps have the same size.
+  //
+  // The image files have no comments, because the visitor downloads them as they are.
+  background-color: $panel;
+  background-image: url('@/assets/noise.png'), url('@/assets/panel-tile.svg');
+  // The noise file has two pixels for each CSS pixel. That keeps it sharp on a 2x display.
+  background-size:
+    50px,
+    $block;
+  // A seam is on the center line of the page. The column is 8 blocks wide, so its two
+  // edges are on seams also. `round()` keeps the tile on a full pixel when the page has an
+  // odd width. On half a pixel, a 1x display shows each seam as a 2px blur.
+  background-position:
+    0 0,
+    round(down, calc(50% + #{$block * 0.5}), 1px) 0;
+}
+
+h1,
+h2,
+h3 {
+  @include letterpress;
+  margin: 0 0 0.5em;
+  color: $ink-strong;
+  font-weight: bold;
+  line-height: 1.2;
+  // A long word (German, Russian) must not make the page wider than a phone screen.
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.25rem + 3.2vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: $gold-ink;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  background: $gold;
+  color: $on-gold;
+  text-shadow: none;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: $font-code;
+  font-size: 0.875em;
+}
+
+hr {
+  @include engraved-rule;
+  margin: 0;
+}
+
+.button {
+  @include letterpress;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5em 1.25em;
+  border-radius: $radius;
+  font: bold 0.9375rem/1.2 $font-ui;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  @include key($key, $key-edge, $ink-strong);
+}
+
+// The one main action of a screen.
+.button--main {
+  @include key($gold, $gold-edge, $on-gold);
+}
+
+.visually-hidden {
+  @include visually-hidden;
 }
