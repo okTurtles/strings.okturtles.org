@@ -1,0 +1,18 @@
+---
+import { useTranslation } from '@okturtles/strings/astro'
+import { locales } from '@/i18n/locales'
+import Base from '@/layouts/Base.astro'
+
+export function getStaticPaths () {
+  return locales.map(({ code }) => ({ params: { locale: code } }))
+}
+
+const L = useTranslation(Astro.locals.locale)
+---
+
+<Base
+  title="Strings"
+  description={L('Write your UI text right where it shows up. Translate it later in simple text files.')}
+>
+  <main></main>
+</Base>

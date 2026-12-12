@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.scss'
+import { locales, localePath } from '@/i18n/locales'
 
 interface Props {
   title: string
@@ -7,15 +8,20 @@ interface Props {
 }
 
 const { title, description } = Astro.props
+const { locale, langDir } = Astro.locals
+const siteUrl = (path: string) => new URL(path, Astro.site).href
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang={locale} dir={langDir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={siteUrl(localePath(locale))} />
+    {locales.map(({ code }) => <link rel="alternate" hreflang={code} href={siteUrl(localePath(code))} />)}
+    <link rel="alternate" hreflang="x-default" href={siteUrl('/')} />
   </head>
   <body>
     <slot />

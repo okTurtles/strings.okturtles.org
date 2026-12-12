@@ -14,7 +14,12 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | :--- | :------ |
 | `astro.config.mjs` | Site URL, Vue integration, the `@` alias for Sass |
 | `tsconfig.json` | Strict TypeScript, the `@/*` alias for module imports |
-| `src/pages/` | Routes |
+| `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
+| `src/middleware.ts` | Translation loaders. Loads the table of the page. Sets `Astro.locals.locale` and `langDir` |
+| `src/env.d.ts` | Types of `Astro.locals` |
+| `src/pages/index.astro` | `/`: redirect to the locale of the browser |
+| `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
+| `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page |
 | `src/styles/global.scss` | Global styles |
 
@@ -25,6 +30,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `npm run build` | Build the site to `dist/` |
 | `npm run check` | Check the types: `astro check` for `.astro` files, `vue-tsc` for `.vue` files |
 | `npm run preview` | Serve the built site |
+| `strings.linux src/` (macOS: `./strings.mac src/`) | Extract the strings and update `strings/` |
 
 ## Development
 
@@ -39,6 +45,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 ## Rules and gotchas
 
 - Mark each user-visible string with `L('...')` or `<I18n>...</I18n>` from `@okturtles/strings`. Do not mark text that is the same in all languages (brand names, package names).
+- In `.astro` files, get the translate function with `const L = useTranslation(Astro.locals.locale)`. The `L` export of the library gives English only on this site.
+- Run the extractor after each change of user-visible text, and commit `strings/`. Do not edit the `.json` files.
+- The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. Divide the expression into steps.
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.
 - Import from `src/` with the `@/` alias. The alias is in `tsconfig.json` and in `astro.config.mjs`. Keep the two the same.
 - Run `npm run check` and `npm run build` after each change. The two must pass.

@@ -1,11 +1,24 @@
 ---
-import { L } from '@okturtles/strings'
-import Base from '@/layouts/Base.astro'
+// `/` has no content. It sends the visitor to the page in the language of the browser.
+// A static site cannot read the Accept-Language header, so a script makes the choice.
+// Without JavaScript, the <noscript> element sends the visitor to the default locale.
+import { defaultLocale, localePath } from '@/i18n/locales'
 ---
 
-<Base
-  title="Strings"
-  description={L('Write your UI text right where it shows up. Translate it later in simple text files.')}
->
-  <main></main>
-</Base>
+<!doctype html>
+<html lang={defaultLocale.code}>
+  <head>
+    <meta charset="utf-8" />
+    <title>Strings</title>
+    <script>
+      import { getRedirectLocale, localePath } from '@/i18n/locales'
+
+      const preferredTags = navigator.languages.length ? navigator.languages : [navigator.language]
+      location.replace(localePath(getRedirectLocale(preferredTags)) + location.search + location.hash)
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=${localePath(defaultLocale.code)}`} />
+    </noscript>
+  </head>
+  <body></body>
+</html>
