@@ -44,8 +44,8 @@ export async function getDemo (pageLocale: string): Promise<Demo> {
   // The middleware loads only the table of the page, and this can be a different language.
   await loadTranslationTable(locale.code)
 
-  // A blank line divides the entries of the file.
-  const entries = (await readFile()).split('\n\n')
+  // A blank line divides the entries of the file. A Windows checkout can have CRLF.
+  const entries = (await readFile()).replaceAll('\r\n', '\n').split('\n\n')
   const entry = entries.find(lines => lines.includes(`\n"${demoKey}" = "`))
   if (!entry) {
     throw new Error(`strings/${stringsFile}.strings has no entry for "${demoKey}". Run the extractor.`)
