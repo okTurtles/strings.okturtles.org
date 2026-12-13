@@ -2,21 +2,20 @@
 // The "Get started" section: the two parts of Strings with their links, then the four
 // steps from the install to a translation, then the main button of this screen. The
 // steps are the workflow in the README of the library.
-import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import I18n, { useTranslation } from '@okturtles/strings/astro'
 import CommandField from '@/components/CommandField.astro'
 import { extractorCommands, installCommand } from '@/data/commands'
 import { extractorReleases, extractorRepo, libraryReadme, libraryRepo } from '@/data/links'
 import { code } from '@/i18n/code'
+import { linkArgs } from '@/i18n/link'
 
 const L = useTranslation(Astro.locals.locale)
 
-const linkTo = (address: string) => `<a href="${address}">`
 // The sentence has two links, so each link has its own two placeholders.
-const parts = { lib_: linkTo(libraryRepo), _lib: '</a>', ext_: linkTo(extractorRepo), _ext: '</a>' }
+const parts = { ...linkArgs(libraryRepo, 'lib'), ...linkArgs(extractorRepo, 'ext') }
 
 const call = code("L('...')")
 const element = code('<i18n>...</i18n>')
-const download = { ...LTags('a'), a_: linkTo(extractorReleases) }
 const onLinux = code(extractorCommands.linux)
 const onMac = code(extractorCommands.mac)
 const english = code('strings/english.strings')
@@ -24,7 +23,7 @@ const french = code('strings/french.strings')
 const table = code('strings/french.json')
 
 const mark = L('Put each text of your interface in {L} or in {i18n}.', { L: call, i18n: element })
-const extract = L('Download {a_}the extractor{_a} for Linux or macOS. Run it on your source directory: {linux} or {mac}.', { ...download, linux: onLinux, mac: onMac })
+const extract = L('Download {a_}the extractor{_a} for Linux or macOS. Run it on your source directory: {linux} or {mac}.', { ...linkArgs(extractorReleases), linux: onLinux, mac: onMac })
 const translate = L('Copy {english} to a file for each language, for example {french}. Translate the right side of each line. The next run of the extractor writes {json}. Give the library a loader for that file.', { english, french, json: table })
 ---
 

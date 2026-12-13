@@ -9,10 +9,11 @@
 // The two logos are from the repositories of Group Income. `group-income.svg` is the logo
 // of the website with the letter colors of its light version: the source file has dark
 // letters. `group-income-app.svg` is the icon of the app, not changed.
-import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import I18n, { useTranslation } from '@okturtles/strings/astro'
 import groupIncomeAppIcon from '@/assets/group-income-app.svg'
 import groupIncomeLogo from '@/assets/group-income.svg'
 import { groupIncomeApp, groupIncomeSite, sitePulls } from '@/data/links'
+import { linkArgs } from '@/i18n/link'
 
 const L = useTranslation(Astro.locals.locale)
 
@@ -25,7 +26,7 @@ const projects = [
   { name: 'Group Income', logo: groupIncomeAppIcon, logoHeight: 64, address: groupIncomeApp, kind: L('A TypeScript app') }
 ]
 
-const pulls = { ...LTags('a'), a_: `<a href="${sitePulls}">` }
+const pulls = linkArgs(sitePulls)
 ---
 
 <section id="used-by">

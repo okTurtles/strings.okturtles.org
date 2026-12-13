@@ -1,17 +1,17 @@
 ---
-import { LTags, useTranslation } from '@okturtles/strings/astro'
+import { useTranslation } from '@okturtles/strings/astro'
 import Mark from '@/components/Mark.astro'
 import { extractorRepo, foundationSite, libraryRepo, siteRepo, stringsFileUrl } from '@/data/links'
+import { linkArgs } from '@/i18n/link'
 import { getLocale } from '@/i18n/locales'
 import { gapAfter } from '@/i18n/sentences'
 
 const L = useTranslation(Astro.locals.locale)
 const { stringsFile } = getLocale(Astro.locals.locale)
-const linkTo = (address: string) => ({ ...LTags('a'), a_: `<a href="${address}">` })
 const licenses = [
-  L('Strings is free software from the {a_}okTurtles Foundation{_a}.', linkTo(foundationSite)),
-  L('The {a_}library{_a} has the MIT license.', linkTo(libraryRepo)),
-  L('The {a_}extractor{_a} has the MPL 2.0 license.', linkTo(extractorRepo))
+  L('Strings is free software from the {a_}okTurtles Foundation{_a}.', linkArgs(foundationSite)),
+  L('The {a_}library{_a} has the MIT license.', linkArgs(libraryRepo)),
+  L('The {a_}extractor{_a} has the MPL 2.0 license.', linkArgs(extractorRepo))
 ]
 ---
 

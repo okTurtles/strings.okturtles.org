@@ -12,10 +12,11 @@
 // the first screen. Each step has its example in a well of the panel. On a narrow screen
 // the steps are rows of the page. A gold mark follows the string through the steps: the
 // English text in steps 1 and 2, and the translation in step 2.
-import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import I18n, { useTranslation } from '@okturtles/strings/astro'
 import CodePanel from '@/components/CodePanel.astro'
 import { stringsFileUrl } from '@/data/links'
 import { demoKey, getDemo } from '@/i18n/demo'
+import { linkArgs } from '@/i18n/link'
 
 const L = useTranslation(Astro.locals.locale)
 const demo = await getDemo(Astro.locals.locale)
@@ -36,7 +37,7 @@ const sourceLines = [
   `<!-- ${shorter} -->`,
   `<I18n tag="button">${demoKey}</I18n>`
 ].join('\n')
-const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFile)}">` }
+const fileLink = linkArgs(stringsFileUrl(demo.stringsFile))
 ---
 
 <div class="flow">

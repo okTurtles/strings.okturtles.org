@@ -18,6 +18,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
 | `src/i18n/demo.ts` | The example of the page: one real string of this site and its entry in a `.strings` file |
 | `src/i18n/code.ts` | Code in a translated sentence: the HTML for a placeholder, left-to-right in each language |
+| `src/i18n/link.ts` | A link in a translated sentence: `linkArgs()` gives its two placeholders (`{a_}`, `{_a}`) |
 | `src/i18n/sentences.ts` | Sentences side by side: the space after a sentence (none after a Chinese or Japanese full stop) |
 | `src/middleware.ts` | Translation loaders: each checks the placeholders of its translations. Loads the table of the page. Sets `Astro.locals.locale` and `langDir` |
 | `src/env.d.ts` | Types of `Astro.locals` |
