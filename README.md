@@ -12,7 +12,9 @@ Strings has two parts:
 ## Requirements
 
 - Node.js 22.23.4 or newer, and npm.
-- The extractor, if you change a text of the page. Download `strings.linux` or `strings.mac` from the [releases of the extractor](https://github.com/okTurtles/strings/releases). Put it in the root of this project (Git ignores it there) or in a directory of your `PATH`.
+- The extractor, if you change a text of the page. Get it from the [releases of the extractor](https://github.com/okTurtles/strings/releases), and put it in the root of this project (Git ignores it there) or in a directory of your `PATH`:
+  - Linux (x86_64 or aarch64): download `strings.linux-<arch>.tar.gz`. Then run `tar xzf strings.linux-$(uname -m).tar.gz`. It gives the file `strings.linux`.
+  - macOS: download `strings.mac`. Then run `chmod +x strings.mac`. If macOS stops the program ("cannot be verified"), run `xattr -d com.apple.quarantine strings.mac`.
 
 npm installs only package versions that are 14 days old or older (`.npmrc`).
 
