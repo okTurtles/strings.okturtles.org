@@ -12,6 +12,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 
 | Path | Purpose |
 | :--- | :------ |
+| `README.md` | The guide for contributors: commands, a text change, translation, a new language, a new project for "Projects that use Strings" |
 | `astro.config.mjs` | Site URL, Vue integration, the `@` alias for Sass, raster copies of SVG images |
 | `tsconfig.json` | Strict TypeScript, the `@/*` alias for module imports |
 | `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
@@ -86,6 +87,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Put code in a translated sentence with `code()` from `src/i18n/code.ts`, as a placeholder. Style it with the `sentence-code` mixin.
 - A translation must have each placeholder of its English text. The loaders in `src/middleware.ts` stop the build if one is missing.
 - Do not put direction marks or other invisible characters in a translation. Correct the direction in the markup: the `dir` attribute, or the `prose` prop of `CodePanel.astro`.
+- A translation that is the same as its English text ("Menu" in French) stays marked `MISSING TRANSLATION` in its `.strings` file. That is correct. Do not change the word to remove the mark.
+- The Hebrew page gets the non-breaking hyphen U+2011 after a prefix of one letter ("ב‑GitHub", `pageText` in `src/middleware.ts`). Keep the keyboard hyphen in `strings/hebrew.strings`.
 - Give a short text with balanced lines the `balanced` mixin, not `text-wrap: balance`. The mixin has the line break rule of Japanese.
 - The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. In `.astro` markup, each element in an expression is one more level. Divide the expression into steps, and keep a loop in a loop flat (see `src/components/Compare.astro`).
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.
@@ -93,7 +96,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Take external URLs from `src/data/links.ts`. Do not write them in components.
 - Import from `src/` with the `@/` alias. The alias is in `tsconfig.json` and in `astro.config.mjs`. Keep the two the same.
 - Run `npm run check` and `npm run build` after each change. The two must pass.
-- npm installs only package versions that are 14 days old or older (`.npmrc`). Do not change this rule.
+- npm installs only package versions that are 14 days old or older (`.npmrc`). Do not change this rule. The one exception: `@okturtles/strings` is trusted, and a new version of it can be installed with `--min-release-age=0`.
 
 ## Documentation
 
