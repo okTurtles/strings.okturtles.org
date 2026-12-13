@@ -149,7 +149,7 @@ export const samples = {
   language: {
     astro: {
       file: 'components/LanguageNote.astro',
-      code: '<I18n tag="a" href="/fr/" locale="fr">Read this page in French</I18n>'
+      code: '<I18n tag="a" href="/fr/" lang="fr" locale="fr">Read this page in French</I18n>'
     }
   }
 } satisfies Record<string, Samples>
