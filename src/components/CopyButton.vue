@@ -7,31 +7,55 @@
 // The key shows a sign, not a word, so it has the same size in each language. The parent
 // gives the two texts for a screen reader as translated HTML through the slots. The
 // default slot is the name of the key. The `done` slot is the status after a copy.
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+//
+// The browser can refuse the write (no permission in a frame, some Brave settings). The
+// key then selects the command of its field (`CommandField.astro`), so the visitor can
+// copy it by hand.
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 const props = defineProps<{ text: string }>()
 
+const root = useTemplateRef('root')
 const usable = ref(false)
 const copied = ref(false)
-let reset: ReturnType<typeof setTimeout> | undefined
+// It shows or hides the status. Only one is pending at a time.
+let timer: ReturnType<typeof setTimeout> | undefined
 
 onMounted(() => {
   // A page that does not come through HTTPS has no clipboard.
   usable.value = 'clipboard' in navigator
 })
 
-onBeforeUnmount(() => clearTimeout(reset))
+onBeforeUnmount(() => clearTimeout(timer))
 
 async function copy () {
-  await navigator.clipboard.writeText(props.text)
+  try {
+    await navigator.clipboard.writeText(props.text)
+  } catch {
+    const command = root.value!.closest('.command')?.querySelector('code')
+    if (command) getSelection()?.selectAllChildren(command)
+    return
+  }
+  clearTimeout(timer)
+  if (!copied.value) {
+    showCopied()
+    return
+  }
+  // A live region speaks only a change, and a change of the status and its return in one
+  // task can be lost. Thus a copy while the status shows clears it, and shows it again
+  // after a short time, so a screen reader speaks each copy.
+  copied.value = false
+  timer = setTimeout(showCopied, 100)
+}
+
+function showCopied () {
   copied.value = true
-  clearTimeout(reset)
-  reset = setTimeout(() => { copied.value = false }, 2000)
+  timer = setTimeout(() => { copied.value = false }, 2000)
 }
 </script>
 
 <template>
-  <span class="copy" :class="{ 'copy--usable': usable }">
+  <span ref="root" class="copy" :class="{ 'copy--usable': usable }">
     <button class="copy__key" type="button" @click="copy">
       <span class="copy__name"><slot /></span>
       <!-- Two sheets of paper. For two seconds after a copy: a check mark. -->
