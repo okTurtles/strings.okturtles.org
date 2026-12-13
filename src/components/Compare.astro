@@ -33,10 +33,6 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
       </tr>
     </thead>
     <tbody>
-      {/* Keep this expression flat: no parentheses around the two arrow function
-          bodies, no parameter patterns, few elements. The extractor (v2.3.2) stops with
-          exit code 139 and no message when an expression has too many levels, and it
-          counts each of these. Thus the look of a cell comes from CSS only. */}
       {rows.map(row =>
         <tr>
           <th scope="row">{row.label}</th>

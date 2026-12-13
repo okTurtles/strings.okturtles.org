@@ -19,8 +19,10 @@ export interface Locale {
 /** The language of the source text. `/` falls back to it. */
 export const defaultLocale: Locale = { code: 'en', name: 'English', flag: 'gb', dir: 'ltr' }
 
-// To add a language: add it here, import its flag in `src/components/Flag.astro`, create
-// an empty `strings/<stringsFile>.strings`, and run the extractor.
+// To add a language: add it here, import its flag in `src/components/Flag.astro`, add a
+// language in Latin or Cyrillic letters to the `latin-or-cyrillic` mixin in
+// `src/styles/_mixins.scss`, create an empty `strings/<stringsFile>.strings`, and run the
+// extractor.
 export const locales: readonly Locale[] = [
   defaultLocale,
   { code: 'ko', name: '한국어', flag: 'kr', dir: 'ltr', stringsFile: 'korean' },

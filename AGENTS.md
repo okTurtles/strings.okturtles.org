@@ -71,9 +71,12 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+The dev server keeps the translations that it loaded first. Restart it after a run of the extractor.
+
 ## Rules and gotchas
 
 - Mark each user-visible string with `L('...')` or `<I18n>...</I18n>` from `@okturtles/strings`. Do not mark text that is the same in all languages (brand names, package names).
+- In an `.astro` file, give `<I18n>` the attribute `is:raw` when its text has a placeholder (`{a_}`). Without it, Astro reads the placeholder as an expression, and the render fails.
 - In `.astro` files, get the translate function with `const L = useTranslation(Astro.locals.locale)`. The `L` export of the library gives English only on this site.
 - Take colors, fonts, sizes, spaces, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page is dark and has two color families: neutral grey and gold. Do not add a third. A flag and the logo of another project keep their colors.
 - Gold is the one accent. It shows the emblem, the main button of a screen, the focus ring, the text selection, the Strings column of the table, a marked text in code, the check mark of the current language, and the underline of a link below the pointer. Do not use it for decoration.
@@ -93,9 +96,10 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - A translation that is the same as its English text ("Menu" in French) stays marked `MISSING TRANSLATION` in its `.strings` file. That is correct. Do not change the word to remove the mark.
 - The Hebrew page gets the non-breaking hyphen U+2011 after a prefix of one letter ("ב‑GitHub", `pageText` in `src/middleware.ts`). Keep the keyboard hyphen in `strings/hebrew.strings`.
 - Give a short text with balanced lines the `balanced` mixin, not `text-wrap: balance`. The mixin has the line break rule of Japanese.
-- The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. In `.astro` markup, each element in an expression is one more level. Divide the expression into steps, and keep a loop in a loop flat (see `src/components/Compare.astro`).
+- Use the extractor v2.3.3 or newer. An older version can stop with exit code 139 and no message on deeply nested TypeScript.
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.
 - A new locale needs its flag import in `src/components/Flag.astro`. The build stops if it is missing.
+- A new locale that uses Latin or Cyrillic letters needs its code in the `latin-or-cyrillic` mixin of `src/styles/_mixins.scss`. Nothing reports it if it is missing.
 - Take external URLs from `src/data/links.ts`. Do not write them in components.
 - Import from `src/` with the `@/` alias. The alias is in `tsconfig.json` and in `astro.config.mjs`. Keep the two the same.
 - Run `npm run check` and `npm run build` after each change. The two must pass.

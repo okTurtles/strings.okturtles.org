@@ -12,7 +12,7 @@ Strings has two parts:
 ## Requirements
 
 - Node.js 22.23.4 or newer, and npm 11.10.0 or newer. An older npm does not know the 14-day rule below. Node.js 22 comes with npm 10, so update npm first: `npm install -g npm@11`.
-- The extractor, if you change a text of the page. Get it from the [releases of the extractor](https://github.com/okTurtles/strings/releases), and put it in the root of this project (Git ignores it there) or in a directory of your `PATH`:
+- The extractor v2.3.3 or newer, if you change a text of the page. Get it from the [releases of the extractor](https://github.com/okTurtles/strings/releases), and put it in the root of this project (Git ignores it there) or in a directory of your `PATH`:
   - Linux (x86_64 or aarch64): download `strings.linux-<arch>.tar.gz`. Then run `tar xzf strings.linux-$(uname -m).tar.gz`. It gives the file `strings.linux`.
   - macOS: download `strings.mac`. Then run `chmod +x strings.mac`. If macOS stops the program ("cannot be verified"), run `xattr -d com.apple.quarantine strings.mac`.
 
@@ -51,13 +51,15 @@ Before you send a change, run `npm run check` and `npm run build`. The two must 
 
 ## Change a text of the page
 
-1. Write the English text in the source, in `L('...')` or between `<I18n>` tags. In an `.astro` file, get `L` with `const L = useTranslation(Astro.locals.locale)`.
+1. Write the English text in the source, in `L('...')` or between `<I18n>` tags. Give `<I18n>` the attribute `is:raw` when the text has a placeholder such as `{a_}`. In an `.astro` file, get `L` with `const L = useTranslation(Astro.locals.locale)`.
 2. Run the extractor. It updates `strings/english.strings` and each `strings/<language>.strings`. Each new text is a new line in each file.
 3. Translate the new lines (see [Translate](#translate)).
 4. Run the extractor again. It writes the `.json` file of each language. The site loads these files.
 5. Commit the `.strings` files and the `.json` files. Do not edit a `.json` file.
 
-A good run of the extractor ends with `Completed.`, and shows `0 unused strings` for each language. If it stops with exit code 139 and no message, read the rule about the extractor in `AGENTS.md`.
+A good run of the extractor ends with `Completed.`, and shows `0 unused strings` for each language.
+
+The dev server keeps the translations that it loaded first. Restart `npm run dev` to see new translations.
 
 ## Translate
 
@@ -82,7 +84,8 @@ The translations are machine translations. No person who speaks each language ha
 1. Add the language to `locales` in `src/i18n/locales.ts`.
 2. Import its flag from `flag-icons` in `src/components/Flag.astro`, and add it to `flags`. The build stops when the flag is missing.
 3. Create the empty file `strings/<language>.strings`. Its name is the `stringsFile` of the language.
-4. Run the extractor, translate the new file, and run the extractor again.
+4. If the language uses Latin or Cyrillic letters, add it to the `latin-or-cyrillic` mixin in `src/styles/_mixins.scss`. This mixin gives the headings their line height and letter spacing. Nothing reports a missing language.
+5. Run the extractor, translate the new file, and run the extractor again.
 
 ## Add a project to "Projects that use Strings"
 
