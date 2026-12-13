@@ -18,6 +18,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
 | `src/i18n/demo.ts` | The example of the page: one real string of this site and its entry in a `.strings` file |
 | `src/i18n/code.ts` | Code in a translated sentence: the HTML for a placeholder, left-to-right in each language |
+| `src/i18n/sentences.ts` | Sentences side by side: the space after a sentence (none after a Chinese or Japanese full stop) |
 | `src/middleware.ts` | Translation loaders: each checks the placeholders of its translations. Loads the table of the page. Sets `Astro.locals.locale` and `langDir` |
 | `src/env.d.ts` | Types of `Astro.locals` |
 | `src/pages/index.astro` | `/`: redirect to the locale of the browser |
@@ -85,6 +86,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Show code with `src/components/CodePanel.astro`. Do not add a second highlighter or theme.
 - The tabs of the examples are radio buttons and CSS `:has()`. Keep `$file-types` in `src/components/Examples.astro` the same as `fileTypes` in `src/data/examples.ts`.
 - Put code in a translated sentence with `code()` from `src/i18n/code.ts`, as a placeholder. Style it with the `sentence-code` mixin.
+- Put translated sentences side by side in one paragraph with `gapAfter()` from `src/i18n/sentences.ts`, not with a space or a line break in the markup.
 - A translation must have each placeholder of its English text. The loaders in `src/middleware.ts` stop the build if one is missing.
 - Do not put direction marks or other invisible characters in a translation. Correct the direction in the markup: the `dir` attribute, or the `prose` prop of `CodePanel.astro`.
 - A translation that is the same as its English text ("Menu" in French) stays marked `MISSING TRANSLATION` in its `.strings` file. That is correct. Do not change the word to remove the mark.

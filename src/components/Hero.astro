@@ -9,6 +9,7 @@ import { useTranslation } from '@okturtles/strings/astro'
 import CommandField from '@/components/CommandField.astro'
 import FlowDemo from '@/components/FlowDemo.astro'
 import { installCommand } from '@/data/commands'
+import { gapAfter } from '@/i18n/sentences'
 
 const L = useTranslation(Astro.locals.locale)
 const facts = [L('No keys to invent.'), L('No build plugin.'), L('Less than 1 KB minified and gzipped.')]
@@ -19,10 +20,6 @@ const facts = [L('No keys to invent.'), L('No build plugin.'), L('Less than 1 KB
 const lead = L('Write your UI text right where it shows up. Translate it later in simple text files.')
 const sentenceParts = new Intl.Segmenter(Astro.locals.locale, { granularity: 'sentence' }).segment(lead)
 const sentences = Array.from(sentenceParts, part => part.segment.trim())
-
-// The space after a sentence. A full stop of Chinese or Japanese has its own space: its
-// glyph is as wide as a letter, and the mark is at the start of the glyph.
-const gapAfter = (sentence: string) => /[。！？]$/.test(sentence) ? '' : ' '
 ---
 
 <section class="hero">
