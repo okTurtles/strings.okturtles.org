@@ -3,6 +3,9 @@
 /* MISSING TRANSLATION - components/Compare.astro */
 "No" = "No";
 
+/* MISSING TRANSLATION - components/Compare.astro */
+"Total" = "Total";
+
 /* MISSING TRANSLATION - components/Examples.astro */
 "Variables" = "Variables";
 
@@ -17,9 +20,6 @@
 
 /* components/Compare.astro */
 "How it compares" = "Comparativa";
-
-/* components/Compare.astro */
-"Total of {total}" = "Total sobre {total}";
 
 /* components/Compare.astro */
 "Yes" = "Sí";
@@ -154,7 +154,7 @@
 "Why" = "Por qué";
 
 /* components/Hero.astro */
-"Less than 1 KB minified and gzipped." = "Menos de 1 KB minificada y comprimida con gzip.";
+"Less than 1 KB minified and gzipped." = "Menos de 1 KB tras minificar y comprimir con gzip.";
 
 /* components/Hero.astro */
 "No build plugin." = "Sin plugin de compilación.";
@@ -202,7 +202,7 @@
 "No special software for translators" = "Sin software especial para traductores";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "Componentes oficiales para Vue 3, Vue 2 y Astro. La función {L} se puede usar en cualquier código JavaScript o TypeScript, también en el servidor.";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "Componentes oficiales para Vue 3, Vue 2 y Astro. La función {L} se puede usar en cualquier código JavaScript o TypeScript, también en el servidor.";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "Un solo binario lee todo el código fuente: JavaScript, Flow, TypeScript, Vue con plantillas HTML o Pug, HTML, Pug y Astro.";

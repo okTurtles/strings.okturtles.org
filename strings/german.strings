@@ -19,7 +19,7 @@
 "No" = "Nein";
 
 /* components/Compare.astro */
-"Total of {total}" = "Gesamt (von {total})";
+"Total" = "Gesamt";
 
 /* components/Compare.astro */
 "Yes" = "Ja";
@@ -202,7 +202,7 @@
 "No special software for translators" = "Keine Spezialsoftware für Übersetzer";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "Offizielle Komponenten für Vue 3, Vue 2 und Astro. {L} funktioniert in jedem JavaScript- oder TypeScript-Code, auch auf dem Server.";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "Offizielle Komponenten für Vue 3, Vue 2 und Astro. {L} funktioniert in jedem JavaScript- oder TypeScript-Code, auch auf dem Server.";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "Eine einzige Binärdatei liest die gesamte Codebasis: JavaScript, Flow, TypeScript, Vue mit HTML- oder Pug-Templates, HTML, Pug und Astro.";

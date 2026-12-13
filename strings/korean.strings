@@ -16,7 +16,7 @@
 "No" = "아니요";
 
 /* components/Compare.astro */
-"Total of {total}" = "합계({total}개 중)";
+"Total" = "합계";
 
 /* components/Compare.astro */
 "Yes" = "예";
@@ -202,7 +202,7 @@
 "No special software for translators" = "번역가용 특수 소프트웨어 불필요";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "Vue 3, Vue 2, Astro용 공식 컴포넌트를 제공합니다. {L} 함수는 JavaScript나 TypeScript 코드라면 어디서든 동작하며, 서버에서도 동작합니다.";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "Vue 3, Vue 2, Astro용 공식 컴포넌트를 제공합니다. {L} 함수는 JavaScript나 TypeScript 코드라면 어디서든 동작하며, 서버에서도 동작합니다.";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "바이너리 하나가 코드베이스 전체를 읽습니다. JavaScript, Flow, TypeScript, Vue(HTML 또는 Pug 템플릿), HTML, Pug, Astro를 모두 읽습니다.";

@@ -16,7 +16,7 @@
 "No" = "いいえ";
 
 /* components/Compare.astro */
-"Total of {total}" = "合計（{total} 項目中）";
+"Total" = "合計";
 
 /* components/Compare.astro */
 "Yes" = "はい";
@@ -202,7 +202,7 @@
 "No special software for translators" = "翻訳者に特別なソフトウェアは不要";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "Vue 3、Vue 2、Astro 向けの公式コンポーネントがあります。{L} は、JavaScript や TypeScript のコードならどこでも、サーバー上でも動作します。";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "Vue 3、Vue 2、Astro 向けの公式コンポーネントがあります。{L} は、JavaScript や TypeScript のコードならどこでも、サーバー上でも動作します。";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "1 つのバイナリがコードベース全体を読み取ります。対象は JavaScript、Flow、TypeScript、Vue（HTML または Pug のテンプレート）、HTML、Pug、Astro です。";

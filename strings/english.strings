@@ -154,7 +154,7 @@
 "Official Vue 3 support" = "Official Vue 3 support";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server.";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server.";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro.";
@@ -223,7 +223,7 @@
 "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}." = "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.";
 
 /* components/Compare.astro */
-"Total of {total}" = "Total of {total}";
+"Total" = "Total";
 
 /* components/GetStarted.astro */
 "Translate" = "Translate";

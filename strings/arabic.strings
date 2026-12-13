@@ -16,7 +16,7 @@
 "No" = "لا";
 
 /* components/Compare.astro */
-"Total of {total}" = "المجموع من {total}";
+"Total" = "المجموع";
 
 /* components/Compare.astro */
 "Yes" = "نعم";
@@ -202,7 +202,7 @@
 "No special software for translators" = "بلا برامج خاصة للمترجمين";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "مكوّنات رسمية لكل من Vue 3 وVue 2 وAstro. وتعمل الدالة {L} في أي شيفرة JavaScript أو TypeScript، وعلى الخادم أيضاً.";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "مكوّنات رسمية لكل من Vue 3 وVue 2 وAstro. وتعمل الدالة {L} في أي شيفرة JavaScript أو TypeScript، وعلى الخادم أيضاً.";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "ملف تنفيذي واحد يقرأ الشيفرة المصدرية كلها: JavaScript وFlow وTypeScript، وVue بقوالب HTML أو Pug، وHTML وPug وAstro.";

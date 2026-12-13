@@ -44,7 +44,7 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
     </tbody>
     <tfoot>
       <tr>
-        <th scope="row">{L('Total of {total}', { total: rows.length })}</th>
+        <th scope="row">{L('Total')}</th>
         {counts.map(count => <td>{count}</td>)}
       </tr>
     </tfoot>

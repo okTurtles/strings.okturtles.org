@@ -16,7 +16,7 @@
 "No" = "否";
 
 /* components/Compare.astro */
-"Total of {total}" = "合计（共 {total} 项）";
+"Total" = "合计";
 
 /* components/Compare.astro */
 "Yes" = "是";
@@ -202,7 +202,7 @@
 "No special software for translators" = "译者无需专用软件";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "为 Vue 3、Vue 2 和 Astro 提供官方组件。{L} 可用于任何 JavaScript 或 TypeScript 代码，在服务器上也可以。";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "为 Vue 3、Vue 2 和 Astro 提供官方组件。{L} 可用于任何 JavaScript 或 TypeScript 代码，在服务器上也可以。";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "一个二进制文件就能读取整个代码库：JavaScript、Flow、TypeScript、使用 HTML 或 Pug 模板的 Vue、HTML、Pug 和 Astro。";

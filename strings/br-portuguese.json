@@ -1,4 +1,5 @@
 {
+  "Total": "Total",
   "Links": "Links",
   "Menu": "Menu",
   "Copied": "Copiado",
@@ -6,7 +7,6 @@
   "Checked on {date}": "Verificado em {date}",
   "How it compares": "Comparativo com outras bibliotecas",
   "No": "Não",
-  "Total of {total}": "Total (de {total})",
   "Yes": "Sim",
   "A tag can have attributes. The translator sees only {start} and {end}, not the address.": "Uma tag pode ter atributos. O tradutor vê apenas {start} e {end}, não o endereço.",
   "Components in a sentence": "Componentes em uma frase",
@@ -66,7 +66,7 @@
   "No keys to invent, name, or keep in sync. The English text is the key.": "Sem chaves para inventar, nomear ou manter sincronizadas. O texto em inglês é a chave.",
   "No keys": "Sem chaves",
   "No special software for translators": "Sem software especial para tradutores",
-  "Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server.": "Componentes oficiais para Vue 3, Vue 2 e Astro. A função {L} pode ser usada em qualquer código JavaScript ou TypeScript, inclusive no servidor.",
+  "Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server.": "Componentes oficiais para Vue 3, Vue 2 e Astro. A função {L} pode ser usada em qualquer código JavaScript ou TypeScript, inclusive no servidor.",
   "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro.": "Um único binário lê toda a base de código: JavaScript, Flow, TypeScript, Vue com templates em HTML ou Pug, HTML, Pug e Astro.",
   "One extractor": "Um único extrator",
   "Readable source code": "Código-fonte legível",

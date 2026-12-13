@@ -16,7 +16,7 @@
 "No" = "לא";
 
 /* components/Compare.astro */
-"Total of {total}" = "סך הכול מתוך {total}";
+"Total" = "סך הכול";
 
 /* components/Compare.astro */
 "Yes" = "כן";
@@ -202,7 +202,7 @@
 "No special software for translators" = "בלי תוכנה מיוחדת למתרגמים";
 
 /* components/Why.astro */
-"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, also on a server." = "רכיבים רשמיים ל-Vue 3, ל-Vue 2 ול-Astro. הפונקציה {L} עובדת בכל קוד JavaScript או TypeScript, גם בשרת.";
+"Official components for Vue 3, Vue 2, and Astro. {L} works in any JavaScript or TypeScript code, even on a server." = "רכיבים רשמיים ל-Vue 3, ל-Vue 2 ול-Astro. הפונקציה {L} עובדת בכל קוד JavaScript או TypeScript, גם בשרת.";
 
 /* components/Why.astro */
 "One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro." = "קובץ הרצה אחד קורא את כל בסיס הקוד: ב-JavaScript, ב-Flow, ב-TypeScript, ב-Vue עם תבניות HTML או Pug, ב-HTML, ב-Pug וב-Astro.";
