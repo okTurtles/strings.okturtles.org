@@ -17,11 +17,11 @@ import Emblem from '@/assets/mark.svg'
   .mark {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
+    gap: $space-2;
     // The mark is one unit. A right-to-left page must not put the emblem after the name.
     direction: ltr;
     color: $text;
-    font: 600 1.125rem/1 $font-text;
+    font: 600 #{$size-body}/1 $font-text;
     // The name is always in Latin letters.
     letter-spacing: -0.02em;
   }

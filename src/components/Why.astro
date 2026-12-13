@@ -169,7 +169,7 @@ const claims = [
     gap: $space-6;
     grid-template-columns: minmax(0, 1fr);
     margin: 0;
-    margin-block-start: max(#{$space-8}, calc(#{$section-space} * 0.75));
+    margin-block-start: $space-8;
 
     // The columns have no gap. The space between two claims of a row is a padding of
     // each claim, so the hairlines of a row make one line.
@@ -180,6 +180,10 @@ const claims = [
 
     @media (min-width: 1000px) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1120px) {
+      margin-block-start: $space-9;
     }
   }
 

@@ -70,6 +70,7 @@ $section-space: clamp(#{$space-8}, 9vw, #{$space-10});
 $column: 1200px;
 $gutter: clamp(20px, 5vw, 40px);
 
+$radius-fine: 2px; // A flag. A marked text in code.
 $radius-small: 6px; // A small control, a row of a menu or of a table.
 $radius: 10px; // A button, a field, a menu, a code display.
 $radius-large: 16px; // A panel.

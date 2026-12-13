@@ -114,6 +114,5 @@ onBeforeUnmount(() => {
   inset-block-start: calc(100% + #{$space-2});
   inset-inline-end: 0;
   min-width: 100%;
-  padding: 6px;
 }
 </style>
