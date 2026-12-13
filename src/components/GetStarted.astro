@@ -56,9 +56,6 @@ const translate = L('Copy {english} to a file for each language, for example {fr
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
-  // Below this width the field and the button have the full width, as in the hero.
-  $narrow: 559px;
-
   .steps {
     @include labeled-rows;
     counter-reset: step;
@@ -70,17 +67,8 @@ const translate = L('Copy {english} to a file for each language, for example {fr
     align-items: baseline;
     counter-increment: step;
 
-    // The number of the step is a plain numeral in a column of its own, as in the demo of
-    // the hero: the second line of a long title starts below its first word.
     h3 {
-      display: grid;
-      grid-template-columns: $space-5 minmax(0, 1fr);
-
-      &::before {
-        content: counter(step);
-        color: $text-soft;
-        font-variant-numeric: tabular-nums;
-      }
+      @include step-title;
     }
 
     p {
@@ -101,7 +89,7 @@ const translate = L('Copy {english} to a file for each language, for example {fr
     justify-self: start;
     max-width: 100%;
 
-    @media (max-width: $narrow) {
+    @media (max-width: $phone) {
       justify-self: stretch;
     }
   }
@@ -110,7 +98,7 @@ const translate = L('Copy {english} to a file for each language, for example {fr
     margin-block-start: $space-7;
     text-align: center;
 
-    @media (max-width: $narrow) {
+    @media (max-width: $phone) {
       .button {
         display: flex;
       }

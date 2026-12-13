@@ -37,9 +37,6 @@ const sentences = Array.from(sentenceParts, part => part.segment.trim())
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
-  // Below this width, a sentence of the lead does not have room on one line.
-  $narrow: 559px;
-
   .hero {
     display: grid;
     // `minmax(0, ...)`: the column does not get wider than the page for a long code line.
@@ -63,9 +60,9 @@ const sentences = Array.from(sentenceParts, part => part.segment.trim())
   .lead {
     margin-block-start: $space-5;
 
-    // A phone: the lead is one text again, and the browser gives its lines the same
-    // length.
-    @media (max-width: $narrow) {
+    // A phone: a sentence of the lead has no room on one line. The lead is one text
+    // again, and the browser gives its lines the same length.
+    @media (max-width: $phone) {
       span {
         display: inline;
       }
@@ -83,7 +80,7 @@ const sentences = Array.from(sentenceParts, part => part.segment.trim())
 
   // A phone: the button and the field have the full width, one below the other. Two
   // controls of different widths in a column look as if they do not go together.
-  @media (max-width: $narrow) {
+  @media (max-width: $phone) {
     .button,
     .hero__install {
       flex: 1 1 100%;

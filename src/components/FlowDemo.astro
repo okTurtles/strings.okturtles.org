@@ -150,22 +150,12 @@ const fileLink = linkArgs(stringsFileUrl(demo.stringsFile))
     }
   }
 
-  // The number of the step is a plain numeral at the start of the sentence, in a column
-  // of its own: the second line of a sentence starts below the first word, not below
-  // the numeral. The lines of a sentence have almost the same length, so no word is
-  // alone on a line.
+  // The lines of a sentence have almost the same length, so no word is alone on a line.
   .flow__step {
-    display: grid;
-    grid-template-columns: $space-5 minmax(0, 1fr);
     font-weight: 600;
     line-height: 1.4;
+    @include step-title;
     @include balanced;
-
-    &::before {
-      content: counter(step);
-      color: $text-soft;
-      font-variant-numeric: tabular-nums;
-    }
   }
 
   // What the user of the app sees: a screen with one button. It has the frame and the

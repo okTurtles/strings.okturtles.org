@@ -37,7 +37,7 @@ const L = useTranslation(Astro.locals.locale)
     gap: $space-4;
     // The field can get narrower than the command. Then the command scrolls in it.
     min-width: 0;
-    min-height: 3.25rem;
+    min-height: $control-height;
     // The copy key has the same space from the three edges of the field.
     padding-inline: $space-5 $space-2;
     border: 1px solid $line;
@@ -65,7 +65,7 @@ const L = useTranslation(Astro.locals.locale)
     }
 
     // A phone: the field has less space, and the command is smaller.
-    @media (max-width: 559px) {
+    @media (max-width: $phone) {
       gap: $space-3;
       padding-inline-start: $space-4;
 

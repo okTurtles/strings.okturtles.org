@@ -65,23 +65,26 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
   // library column is 76px or wider, and the labels still get 280px or more.
   $narrow: 899px;
   // Up to this width, a hairline divides the rows. A wider screen has row faces.
-  $phone: 639px;
+  $hairline-rows: 639px;
   // The mark and the two edges of the strip have room in 26px. Then the labels get 98px
   // of a 320px screen, and 153px of a 390px screen.
   $library-column-narrow: clamp(26px, 7.2vw, 56px);
   $library-column: clamp(4.75rem, 8.5vw, 7rem);
 
-  // The space between the end of a row face and its label. The note below the table
-  // starts on the same line as the labels. A phone has no row faces: a label starts
-  // where the hairline of its row starts.
   section {
+    // The space between the end of a row face and its label. The note below the table
+    // starts on the same line as the labels. A phone has no row faces: a label starts
+    // where the hairline of its row starts.
     --row-inset: #{$space-4};
+    // The round ends of the Strings strip. A narrow column has smaller corners.
+    --strip-radius: #{$radius};
 
     @media (max-width: $narrow) {
       --row-inset: #{$space-3};
+      --strip-radius: #{$radius-small};
     }
 
-    @media (max-width: $phone) {
+    @media (max-width: $hairline-rows) {
       --row-inset: 0px;
     }
   }
@@ -136,7 +139,7 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
   }
 
   // Each second row has a lighter face with round ends, as a list in a Mac app.
-  @media (min-width: ($phone + 1px)) {
+  @media (min-width: ($hairline-rows + 1px)) {
     tbody > tr:nth-child(odd) > * {
       background: $surface;
 
@@ -155,7 +158,7 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
   // A phone: a label has one to four lines, so the rows have different heights. Faces of
   // different heights look like bricks. A hairline divides the rows there. The last row
   // has the line of the totals below it.
-  @media (max-width: $phone) {
+  @media (max-width: $hairline-rows) {
     tbody > tr:not(:last-child) > * {
       border-block-end-color: $line;
     }
@@ -248,14 +251,9 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
 
   tfoot > tr > td:nth-child(2) {
     border-block-end: 1px solid transparent;
-    border-end-start-radius: $radius;
-    border-end-end-radius: $radius;
+    border-end-start-radius: var(--strip-radius);
+    border-end-end-radius: var(--strip-radius);
     color: $gold;
-
-    @media (max-width: $narrow) {
-      border-end-start-radius: $radius-small;
-      border-end-end-radius: $radius-small;
-    }
   }
 
   thead > tr > th:nth-child(2) {
@@ -272,14 +270,9 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
       z-index: -1;
       border: 1px solid transparent;
       border-block-end: 0;
-      border-start-start-radius: $radius;
-      border-start-end-radius: $radius;
+      border-start-start-radius: var(--strip-radius);
+      border-start-end-radius: var(--strip-radius);
       background: $control;
-
-      @media (max-width: $narrow) {
-        border-start-start-radius: $radius-small;
-        border-start-end-radius: $radius-small;
-      }
     }
   }
 

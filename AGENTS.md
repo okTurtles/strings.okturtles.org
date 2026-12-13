@@ -26,8 +26,8 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page: head, header, `<main id="content">`, footer |
-| `src/styles/_tokens.scss` | Colors (four grey surfaces, text greys, gold), fonts, the type scale, the space scale, radii |
-| `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the focus ring, rows with a label, code in a sentence, the line breaks of a short text |
+| `src/styles/_tokens.scss` | Colors (four grey surfaces, text greys, gold), fonts, the type scale, the space scale, the phone width, the control height, radii |
+| `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the row of a menu, the focus ring, rows with a label, the title of a numbered step, code in a sentence, the line breaks of a short text |
 | `src/styles/global.scss` | The page background, base type, links, `.button`, the sections and their bands |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
 | `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu |

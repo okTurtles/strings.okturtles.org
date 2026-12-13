@@ -66,14 +66,34 @@
 }
 
 // A sheet that opens above the page: a menu. It is the one kind of surface with a shadow.
-// A row of a sheet has `$radius-small`. With this padding, the corners of a row follow
-// the corners of the sheet.
+// A row of a sheet (`sheet-row`) has `$radius-small`. With this padding, the corners of a
+// row follow the corners of the sheet.
 @mixin sheet {
   padding: $space-1;
   border: 1px solid $line-strong;
   border-radius: $radius;
   background: $surface;
   box-shadow: 0 16px 40px rgba(#000, 0.5);
+}
+
+// A link that is a row of a sheet. The focus ring is inside the row, so it stays on the
+// sheet and does not cover the next row.
+@mixin sheet-row {
+  border-radius: $radius-small;
+  color: $text;
+  text-decoration: none;
+
+  // A touch screen keeps the hover state after a tap.
+  @media (hover: hover) {
+    &:hover {
+      background: $control;
+    }
+  }
+
+  &:focus-visible {
+    background: $control;
+    outline-offset: -2px;
+  }
 }
 
 // A list of rows. Each row tells one thing: its label, then its content. The hairline
@@ -102,6 +122,20 @@
   @media (min-width: 1120px) {
     column-gap: $space-7;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+// The title of a numbered step: a plain numeral in a column of its own, then the text.
+// The second line of a long title starts below its first word, not below the numeral.
+// The list has `counter-reset: step`, and each step has `counter-increment: step`.
+@mixin step-title {
+  display: grid;
+  grid-template-columns: $space-5 minmax(0, 1fr);
+
+  &::before {
+    content: counter(step);
+    color: $text-soft;
+    font-variant-numeric: tabular-nums;
   }
 }
 

@@ -169,7 +169,7 @@ pre code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
+  min-height: $control-height;
   padding: $space-2 $space-5;
   border: 1px solid $line-strong;
   border-radius: $radius;

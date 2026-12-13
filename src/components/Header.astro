@@ -251,19 +251,7 @@ const sections = [
 
         a {
           padding: $space-3 $space-4;
-          border-radius: $radius-small;
-          color: $text;
-
-          @media (hover: hover) {
-            &:hover {
-              background: $control;
-            }
-          }
-
-          &:focus-visible {
-            background: $control;
-            outline-offset: -2px;
-          }
+          @include sheet-row;
         }
       }
 
@@ -318,20 +306,7 @@ const sections = [
       padding-block: $space-2;
       // The first part of the start padding is the column of the check mark.
       padding-inline: ($space-5 + $space-3) $space-4;
-      border-radius: $radius-small;
-      color: $text;
-      text-decoration: none;
-
-      @media (hover: hover) {
-        &:hover {
-          background: $control;
-        }
-      }
-
-      &:focus-visible {
-        background: $control;
-        outline-offset: -2px;
-      }
+      @include sheet-row;
 
       // A larger target for a finger.
       @media (pointer: coarse) {
