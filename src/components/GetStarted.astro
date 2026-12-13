@@ -14,17 +14,17 @@ const L = useTranslation(Astro.locals.locale)
 // The sentence has two links, so each link has its own two placeholders.
 const parts = { ...linkArgs(libraryRepo, 'lib'), ...linkArgs(extractorRepo, 'ext') }
 
-const call = code("L('...')")
+const callWithText = code("L('...')")
 const element = code('<i18n>...</i18n>')
 const onLinux = code(extractorCommands.linux)
 const onMac = code(extractorCommands.mac)
 const english = code('strings/english.strings')
 const french = code('strings/french.strings')
-const table = code('strings/french.json')
+const json = code('strings/french.json')
 
-const mark = L('Put each text of your interface in {L} or in {i18n}.', { L: call, i18n: element })
+const mark = L('Put each text of your interface in {L} or in {i18n}.', { L: callWithText, i18n: element })
 const extract = L('Download {a_}the extractor{_a} for Linux or macOS. Run it on your source directory: {linux} or {mac}.', { ...linkArgs(extractorReleases), linux: onLinux, mac: onMac })
-const translate = L('Copy {english} to a file for each language, for example {french}. Translate the right side of each line. The next run of the extractor writes {json}. Give the library a loader for that file.', { english, french, json: table })
+const translate = L('Copy {english} to a file for each language, for example {french}. Translate the right side of each line. The next run of the extractor writes {json}. Give the library a loader for that file.', { english, french, json })
 ---
 
 <section id="get-started">
