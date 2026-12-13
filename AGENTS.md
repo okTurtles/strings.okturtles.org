@@ -22,24 +22,24 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page: head, header, `<main id="content">`, footer |
-| `src/styles/_tokens.scss` | Colors (grey, graphite, gold), the face of a code display, fonts, sizes |
-| `src/styles/_mixins.scss` | Surfaces (raised, inset, key, dimple), letterpress text, the page column |
-| `src/styles/global.scss` | The panel background, base type, `.button`, the space and the groove between sections |
+| `src/styles/_tokens.scss` | Colors (four grey surfaces, text greys, gold), fonts, the type scale, the space scale, radii |
+| `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the focus ring |
+| `src/styles/global.scss` | The page background, base type, links, `.button`, the sections and their bands |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
-| `src/components/Header.astro` | The header bar: the mark, the section links, the language menu |
+| `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu |
 | `src/components/LanguageSwitcher.vue` | Island for the language menu: keyboard use, close on outside press |
 | `src/components/Flag.astro` | The flag of a locale: a small raster copy of a `flag-icons` SVG |
-| `src/components/Footer.astro` | The footer: licenses, links to the source and to the translation file |
-| `src/components/Hero.astro` | The hero: headline, facts, install command, links, and the flow demo |
-| `src/components/FlowDemo.astro` | The three steps of the hero: source line, `.strings` entry, translated key |
-| `src/components/Why.astro` | `#why`: one button in two ways, then the list of claims |
+| `src/components/Footer.astro` | The footer: the mark, links to the source and to the translation file, licenses |
+| `src/components/Hero.astro` | The hero: headline, the main button, install command, facts, and the flow demo |
+| `src/components/FlowDemo.astro` | The three steps of the hero: the source line in two forms, its `.strings` entry, the translated button |
 | `src/components/Compare.astro` | `#compare`: the comparison table, with a mark in each cell and a row of totals |
-| `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai) |
+| `src/components/Why.astro` | `#why`: one button in two ways, then the list of claims |
+| `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai). Can mark a text in gold |
 | `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
 | `src/data/links.ts` | External URLs: the repositories, the foundation, a translation file on GitHub |
 | `src/data/stringsGrammar.ts` | The syntax of a `.strings` file for the highlighter |
 | `src/data/comparison.ts` | The data of the comparison table: a copy of the table in the README of the library |
-| `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the background tile, the noise |
+| `src/assets/` | Images that the build processes: the emblem (`mark.svg`) |
 | `public/` | Raster copies of the emblem for the site icon |
 
 ## Commands
@@ -65,7 +65,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 - Mark each user-visible string with `L('...')` or `<I18n>...</I18n>` from `@okturtles/strings`. Do not mark text that is the same in all languages (brand names, package names).
 - In `.astro` files, get the translate function with `const L = useTranslation(Astro.locals.locale)`. The `L` export of the library gives English only on this site.
-- Take colors, fonts, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page has three color families: grey, graphite, and gold. Do not add a fourth.
+- Take colors, fonts, sizes, spaces, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page is dark and has two color families: neutral grey and gold. Do not add a third.
+- Gold is the one accent. It shows the main button of a screen, the focus, the Strings column of the table, and a marked text in code. Do not use it for decoration.
+- No text is smaller than `$size-fine`. Each margin, padding, and gap is a `$space-*` step.
 - Do not put comments in the SVG files of `src/assets/`. The visitor downloads them as they are.
 - Run the extractor after each change of user-visible text, and commit `strings/`. Do not edit the `.json` files.
 - The extractor reads each `<i18n>` and `<I18n>` element in the markup of an `.astro` file, also in an attribute. Make sample code in the frontmatter, or import it from a file outside `src/`.

@@ -21,7 +21,7 @@
 /* components/Header.astro */
 "Examples" = "Examples";
 
-/* components/Hero.astro */
+/* components/Footer.astro */
 "Extractor on GitHub" = "Extractor on GitHub";
 
 /* data/comparison.ts */
@@ -67,19 +67,25 @@
 "Less than 1 KB" = "Less than 1 KB";
 
 /* components/Hero.astro */
-"Less than 1 KB minified and gzipped" = "Less than 1 KB minified and gzipped";
+"Less than 1 KB minified and gzipped." = "Less than 1 KB minified and gzipped.";
 
-/* components/Hero.astro */
+/* components/Footer.astro */
 "Library on GitHub" = "Library on GitHub";
 
 /* components/FlowDemo.astro */
 "Logout" = "Logout";
 
+/* components/Header.astro */
+"Menu" = "Menu";
+
 /* components/Compare.astro */
 "No" = "No";
 
-/* components/Hero.astro, components/Why.astro */
+/* components/Why.astro */
 "No build plugin" = "No build plugin";
+
+/* components/Hero.astro */
+"No build plugin." = "No build plugin.";
 
 /* data/comparison.ts */
 "No compiler, macro, or bundler plugin" = "No compiler, macro, or bundler plugin";
@@ -93,11 +99,11 @@
 /* data/comparison.ts */
 "No keys or IDs to invent" = "No keys or IDs to invent";
 
-/* components/Hero.astro */
-"No keys to invent" = "No keys to invent";
-
 /* components/Why.astro */
 "No keys to invent, name, or keep in sync. The English text is the key." = "No keys to invent, name, or keep in sync. The English text is the key.";
+
+/* components/Hero.astro */
+"No keys to invent." = "No keys to invent.";
 
 /* components/Why.astro */
 "No special software for translators" = "No special software for translators";
@@ -119,6 +125,9 @@
 
 /* components/Why.astro */
 "One extractor" = "One extractor";
+
+/* components/FlowDemo.astro */
+"Or shorter:" = "Or shorter:";
 
 /* components/Why.astro */
 "Readable source code" = "Readable source code";
@@ -160,7 +169,7 @@
 "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}." = "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.";
 
 /* components/Compare.astro */
-"Total" = "Total";
+"Total of {total}" = "Total of {total}";
 
 /* data/comparison.ts */
 "Translation files show where each string is used" = "Translation files show where each string is used";
@@ -203,7 +212,4 @@
 
 /* data/comparison.ts */
 "Zero runtime dependencies" = "Zero runtime dependencies";
-
-/* components/Compare.astro */
-"{count} of {total}" = "{count} of {total}";
 

@@ -39,12 +39,14 @@ if (!flag) {
 <Image class="flag" src={flag} width={20} height={15} densities={[1, 2, 3]} format="webp" alt="" loading={loading} />
 
 <style lang="scss">
+  @use '@/styles/tokens' as *;
+
   .flag {
     display: block;
     flex: none;
-    border-radius: 1px;
-    // A flag with a white field (Japan) has no visible edge on a light surface without
+    border-radius: 2px;
+    // A flag with a black field (Germany) has no visible edge on a dark surface without
     // this line.
-    box-shadow: 0 0 0 1px rgba(#000, 0.35);
+    box-shadow: 0 0 0 1px $line-strong;
   }
 </style>

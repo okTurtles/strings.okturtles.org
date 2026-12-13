@@ -4,8 +4,9 @@
 // The key can do nothing without JavaScript. Thus it shows only after this island
 // hydrates. Before that it keeps its place, so the page does not move.
 //
-// The parent gives the two labels as translated HTML through the slots. The default slot
-// is the label of the key. The `done` slot is the label for two seconds after a copy.
+// The key shows a sign, not a word, so it has the same size in each language. The parent
+// gives the two texts for a screen reader as translated HTML through the slots. The
+// default slot is the name of the key. The `done` slot is the status after a copy.
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const props = defineProps<{ text: string }>()
@@ -31,12 +32,16 @@ async function copy () {
 
 <template>
   <span class="copy" :class="{ 'copy--usable': usable }">
-    <!-- The two labels are in the same grid cell, so the key has the width of the longer
-         label and does not change its size. The name of the key for a screen reader stays
-         the first label. The status element below tells the result. -->
     <button class="copy__key" type="button" @click="copy">
-      <span :class="{ 'copy__label--off': copied }"><slot /></span>
-      <span :class="{ 'copy__label--off': !copied }" aria-hidden="true"><slot name="done" /></span>
+      <span class="copy__name"><slot /></span>
+      <!-- Two sheets of paper. For two seconds after a copy: a check mark. -->
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path v-if="copied" d="m3.5 8.5 3 3 6-7" />
+        <template v-else>
+          <rect x="2.75" y="5.75" width="7.5" height="7.5" rx="1.5" />
+          <path d="M5.75 5.75v-1.5a1.5 1.5 0 0 1 1.5-1.5h4.5a1.5 1.5 0 0 1 1.5 1.5v4.5a1.5 1.5 0 0 1-1.5 1.5h-1.5" />
+        </template>
+      </svg>
     </button>
     <span class="copy__status" role="status"><slot v-if="copied" name="done" /></span>
   </span>
@@ -46,7 +51,9 @@ async function copy () {
 @use '@/styles/tokens' as *;
 @use '@/styles/mixins' as *;
 
+// The field of the key gives the space around it.
 .copy {
+  display: flex;
   flex: none;
   visibility: hidden;
 }
@@ -55,32 +62,40 @@ async function copy () {
   visibility: visible;
 }
 
-// The key is on a code display, which is a dark surface.
+// A small neutral key. It is a control of the field, so it is not as tall as the field.
 .copy__key {
-  @include letterpress;
-  @include key($key, #000, $ink-strong, dark);
-  display: inline-grid;
+  position: relative;
+  display: grid;
   place-items: center;
-  min-height: 28px;
-  padding: 0 12px;
-  border-radius: $radius - 1px;
-  font: bold 0.8125rem/1.2 $font-ui;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid $line-strong;
+  border-radius: $radius-small;
+  background: $control;
+  color: $text;
   cursor: pointer;
 
-  > span {
-    grid-area: 1 / 1;
+  // The target of the key is larger than the key: the full height of the field.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -#{$space-2};
   }
 
-  &:focus-visible {
-    @include focus-ring($gold);
+  // A touch screen keeps the hover state after a tap.
+  @media (hover: hover) {
+    &:hover {
+      background: $control-hover;
+    }
+  }
+
+  &:active {
+    background: $surface;
   }
 }
 
-// Not `visibility: hidden`: that removes the label from the name of the key.
-.copy__label--off {
-  opacity: 0;
-}
-
+.copy__name,
 .copy__status {
   @include visually-hidden;
 }

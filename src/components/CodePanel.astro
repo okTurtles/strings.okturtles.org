@@ -1,16 +1,19 @@
 ---
-// A code display: a dark surface set into the panel, with the name of the file above the
-// code. The build highlights the code with the Monokai theme, so the page sends no
-// highlighter to the browser.
+// A code display: a frame with the name of the file above the code. The build highlights
+// the code with the Monokai theme, so the page sends no highlighter to the browser.
 //
 // The extractor reads each `<i18n>` element in the markup of an `.astro` file, also in an
 // attribute. Thus make the `code` text in the frontmatter of the parent, or import it from
 // a file outside `src/`.
+//
+// A parent can set the size of the code with the custom property `--code-size`.
 import { Code } from 'astro:components'
 import type { ComponentProps } from 'astro/types'
 import { stringsGrammar } from '@/data/stringsGrammar'
 
-type CodeLanguage = NonNullable<ComponentProps<typeof Code>['lang']>
+type CodeProps = ComponentProps<typeof Code>
+type CodeLanguage = NonNullable<CodeProps['lang']>
+type Transformer = NonNullable<CodeProps['transformers']>[number]
 
 interface Props {
   /** The name of the file that has this code. */
@@ -18,15 +21,50 @@ interface Props {
   code: string
   /** A language of Shiki, or `strings` for a `strings/<language>.strings` file. */
   lang: CodeLanguage | 'strings'
+  /** A long line goes to the next line. If not, the code scrolls sideways. */
+  wrap?: boolean
+  /** Texts of the code that get a gold mark, each time that they occur. */
+  marks?: string[]
 }
 
-const { file, code, lang } = Astro.props
+const { file, code, lang, wrap = false, marks = [] } = Astro.props
+
+// The places of `text` in `source`.
+function occurrences (source: string, text: string) {
+  const found = []
+  // An empty text is at each place, and the search would not end.
+  if (!text) return []
+  for (let start = source.indexOf(text); start >= 0; start = source.indexOf(text, start + text.length)) {
+    found.push({ start, end: start + text.length })
+  }
+  return found
+}
+
+// The `Code` component has no prop for the decorations of Shiki, so a transformer adds
+// them before Shiki reads the code. Shiki puts each range in a `span.marked`. It stops
+// the build when two ranges cross, thus a range that starts in an earlier one is left out.
+// https://shiki.style/guide/decorations#use-decorations-in-transformers
+const marker: Transformer = {
+  name: 'marks',
+  preprocess (source, options) {
+    const ranges = [...new Set(marks)]
+      .flatMap(text => occurrences(source, text))
+      .sort((a, b) => a.start - b.start)
+    let free = 0
+    options.decorations ||= []
+    for (const { start, end } of ranges) {
+      if (start < free) continue
+      options.decorations.push({ start, end, properties: { class: 'marked' } })
+      free = end
+    }
+  }
+}
 ---
 
 {/* Code is left-to-right, also on a right-to-left page. */}
 <figure class="display" dir="ltr">
   <figcaption>{file}</figcaption>
-  <Code code={code} lang={lang === 'strings' ? stringsGrammar : lang} theme="monokai" />
+  <Code code={code} lang={lang === 'strings' ? stringsGrammar : lang} theme="monokai" wrap={wrap} transformers={[marker]} />
 </figure>
 
 <style lang="scss">
@@ -34,34 +72,58 @@ const { file, code, lang } = Astro.props
   @use '@/styles/mixins' as *;
 
   .display {
-    @include inset($display, #000);
+    @include display;
     margin: 0;
-    border-radius: $radius;
-    // The strip of the file name has no round corners of its own.
-    overflow: hidden;
+    // In a grid or a flex row, the display is not wider than its cell. The code scrolls.
+    min-width: 0;
+    // The parent can have its text in the center. This box has its own direction, so the
+    // start is the left side on each page.
+    text-align: start;
 
     figcaption {
-      padding: 6px 14px;
-      border-bottom: 1px solid #000;
-      background: $graphite;
-      color: $on-graphite-soft;
-      font: 0.75rem/1.3 $font-ui;
+      @include display-caption;
+      font-family: $font-code;
+      overflow-wrap: break-word;
     }
 
     :global(pre) {
       margin: 0;
-      padding: 12px 14px;
+      padding: $space-4;
       // Shiki puts the background of the theme in a `style` attribute. The display has its
       // own face, and only `!important` is stronger than that attribute.
       background-color: transparent !important;
-      font-size: 0.8125rem;
-      line-height: 1.6;
+      font-size: var(--code-size, #{$size-code});
+      line-height: 1.7;
+      // For `wrap`: a path in a comment has no space to break at.
+      overflow-wrap: anywhere;
     }
 
-    // Shiki makes the code a tab stop, because a long line makes it scroll.
+    // The theme makes some words italic. Upright words are calmer, and the italic of some
+    // system code fonts is a slanted copy of the upright one.
+    :global(pre span) {
+      font-style: normal !important;
+    }
+
+    // A marked text: a faint gold face with round corners, as a text editor shows a found
+    // word. The face is 2px wider than the text on each side. That part is a shadow, so
+    // the letters do not move. A display with forced colors draws no face and no shadow:
+    // it draws the outline, in a color of the system.
+    :global(.marked) {
+      border-radius: 2px;
+      background: rgba($gold, 0.18);
+      box-shadow: 0 0 0 2px rgba($gold, 0.18);
+      outline: 1px solid transparent;
+      outline-offset: 2px;
+    }
+
+    // Shiki makes the code a tab stop, because a long line makes it scroll. The ring is
+    // in the frame, and its two bottom corners are the corners of the frame.
     :global(pre:focus-visible) {
-      @include focus-ring($gold);
+      @include focus-ring;
       outline-offset: -2px;
+      // The frame has a border of 1px, so the corners of its inner edge are smaller.
+      border-end-start-radius: $radius - 1px;
+      border-end-end-radius: $radius - 1px;
     }
   }
 </style>

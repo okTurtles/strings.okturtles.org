@@ -2,15 +2,18 @@
 // The comparison table: Strings and six other libraries, feature by feature. The data is
 // a copy of the table in the README of the library (`src/data/comparison.ts`).
 //
-// A mark is a lamp in the surface: on for "Yes", an empty recess for "No". The Strings
-// column is a graphite strip, so that its lamps are the brightest of the table.
+// The table is directly on its band. Its rows are as a list in a Mac app: each second row
+// has a lighter face, and there is no line between two rows. A phone has hairlines and no
+// row faces. The Strings column is a lighter strip, and only its marks are gold. The
+// table never scrolls sideways: on a narrow screen the columns of the libraries are
+// narrow, and their names are vertical.
 import { useTranslation } from '@okturtles/strings/astro'
 import { checkedOn, features, libraries, totals, type Library } from '@/data/comparison'
 
 const L = useTranslation(Astro.locals.locale)
 const columns: readonly Library[] = libraries
 const rows = features(L)
-const counts = totals(rows).map(count => L('{count} of {total}', { count, total: rows.length }))
+const counts = totals(rows)
 const yes = L('Yes')
 const no = L('No')
 
@@ -22,206 +25,303 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
 
 <section id="compare">
   <h2 id="compare-title">{L('How it compares')}</h2>
-  {/* A narrow screen scrolls the table sideways in this box. The box is a tab stop, so
-      that the arrow keys can scroll it. */}
-  <div class="scroll" role="region" aria-labelledby="compare-title" tabindex="0">
-    <table aria-labelledby="compare-title" style={`--libraries: ${columns.length}`}>
-      <thead>
+  <table aria-labelledby="compare-title">
+    <thead>
+      <tr>
+        <td></td>
+        {columns.map(column => <th scope="col"><span>{column.url ? <a href={column.url}>{column.name}</a> : column.name}</span></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {/* Keep this expression flat: no parentheses around the two arrow function
+          bodies, no parameter patterns, few elements. The extractor (v2.3.2) stops with
+          exit code 139 and no message when an expression has too many levels, and it
+          counts each of these. Thus the look of a cell comes from CSS only. */}
+      {rows.map(row =>
         <tr>
-          <td></td>
-          {columns.map(({ name, url }) => <th scope="col">{url ? <a href={url}>{name}</a> : name}</th>)}
+          <th scope="row">{row.label}</th>
+          {row.support.map(has =>
+            <td><span class={has ? 'mark mark--yes' : 'mark'}><span class="visually-hidden">{has ? yes : no}</span></span></td>
+          )}
         </tr>
-      </thead>
-      <tbody>
-        {/* Keep this expression flat: no parentheses around the two arrow function
-            bodies, no parameter patterns, few elements. The extractor (v2.3.2) stops with
-            exit code 139 and no message when an expression has too many levels, and it
-            counts each of these. */}
-        {rows.map(row =>
-          <tr>
-            <th scope="row">{row.label}</th>
-            {row.support.map(has =>
-              <td><span class={has ? 'mark mark--yes' : 'mark'}><span class="visually-hidden">{has ? yes : no}</span></span></td>
-            )}
-          </tr>
-        )}
-      </tbody>
-      <tfoot>
-        <tr>
-          <th scope="row">{L('Total')}</th>
-          {counts.map(count => <td>{count}</td>)}
-        </tr>
-      </tfoot>
-    </table>
-  </div>
+      )}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{L('Total of {total}', { total: rows.length })}</th>
+        {counts.map(count => <td>{count}</td>)}
+      </tr>
+    </tfoot>
+  </table>
   <p class="checked" set:html={L('Checked on {date}', { date })} />
 </section>
 
 <style lang="scss">
-  @use 'sass:color';
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
-  $mark: 20px;
-  // With these two widths, the table has no scroll on a screen of 768px.
-  $library-column: 5rem;
-  $label-column-min: 9rem;
+  $mark: 24px;
+  // Up to this width, the names of the libraries are vertical. From the next pixel on, a
+  // library column is 76px or wider, and the labels still get 280px or more.
+  $narrow: 899px;
+  // Up to this width, a hairline divides the rows. A wider screen has row faces.
+  $phone: 639px;
+  // The mark and the two edges of the strip have room in 26px. Then the labels get 98px
+  // of a 320px screen, and 153px of a 390px screen.
+  $library-column-narrow: clamp(26px, 7.2vw, 56px);
+  $library-column: clamp(4.75rem, 8.5vw, 7rem);
 
-  // The faces of the cells. Each one is opaque: the columns of the libraries go below the
-  // column of the labels when the table scrolls sideways.
-  $row: $key;
-  $row-alternate: color.scale($key, $lightness: -5%);
-  $strip: color.scale($key, $lightness: -10%);
-  $own: $graphite;
-  $own-alternate: color.scale($graphite, $lightness: 5%);
-  $line: rgba(#000, 0.16);
+  // The space between the end of a row face and its label. The note below the table
+  // starts on the same line as the labels. A phone has no row faces: a label starts
+  // where the hairline of its row starts.
+  section {
+    --row-inset: #{$space-4};
 
-  .scroll {
-    @include inset($row, $key-edge);
-    // The hidden text of a mark is `position: absolute`. This keeps it in the box. If not,
-    // it is in the page at the place of its cell, and a narrow page scrolls sideways.
-    position: relative;
-    overflow-x: auto;
-    border-radius: $radius;
+    @media (max-width: $narrow) {
+      --row-inset: #{$space-3};
+    }
+
+    @media (max-width: $phone) {
+      --row-inset: 0px;
+    }
   }
 
   table {
     width: 100%;
-    // Not narrower than this: then the box scrolls.
-    min-width: calc(#{$label-column-min} + var(--libraries) * #{$library-column});
-    // Borders that are not collapsed stay with a `sticky` cell.
+    // Borders that are not collapsed stay with a `sticky` cell, and a cell can have round
+    // corners.
     border-spacing: 0;
     // The first row gives the width of each column: the libraries get the same width, and
     // the labels get the remainder.
     table-layout: fixed;
-    font: 0.875rem/1.35 $font-ui;
+    font-size: $size-small;
+    line-height: 1.35;
   }
 
   th,
   td {
-    padding: 9px 6px;
+    // For a table cell, `height` is the minimum height.
+    height: 48px;
+    padding: $space-3 $space-2;
+    // A display with forced colors has no row faces. It draws this line, in a color of
+    // the system.
+    border-block-end: 1px solid transparent;
     text-align: center;
-  }
 
-  // The column of the labels stays in view.
-  thead td,
-  th[scope='row'] {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    // The edge that the other columns go below.
-    border-inline-end: 1px solid $line;
+    @media (max-width: $narrow) {
+      padding-inline: 0;
+    }
   }
 
   th[scope='row'] {
-    padding-inline: 14px 10px;
+    padding-inline: var(--row-inset) $space-4;
+    font-weight: 400;
     text-align: start;
+    // A long word (German) breaks. If not, it is below the marks of the next column.
+    overflow-wrap: break-word;
+
+    // A narrow column: a long word breaks at a syllable, where the language has rules
+    // for that.
+    @media (max-width: $narrow) {
+      padding-inline-end: $space-2;
+      hyphens: auto;
+    }
+
+    @media (max-width: 359px) {
+      font-size: $size-fine;
+    }
   }
 
+  // Each second row has a lighter face with round ends, as a list in a Mac app.
+  @media (min-width: ($phone + 1px)) {
+    tbody > tr:nth-child(odd) > * {
+      background: $surface;
+
+      &:first-child {
+        border-start-start-radius: $radius-small;
+        border-end-start-radius: $radius-small;
+      }
+
+      &:last-child {
+        border-start-end-radius: $radius-small;
+        border-end-end-radius: $radius-small;
+      }
+    }
+  }
+
+  // A phone: a label has one to four lines, so the rows have different heights. Faces of
+  // different heights look like bricks. A hairline divides the rows there. The last row
+  // has the line of the totals below it.
+  @media (max-width: $phone) {
+    tbody > tr:not(:last-child) > * {
+      border-block-end-color: $line;
+    }
+  }
+
+  // The names of the libraries stay in view while the visitor reads down the table. Their
+  // face is opaque: the rows go below it. The line below the names and the line above the
+  // totals are stronger than a line between two rows.
   thead > tr > * {
-    border-bottom: 1px solid $line;
-    background: $strip;
-    // The shadow below the top edge of the box. The cells cover the shadow of the box
-    // itself, so each cell of the first row draws its part. The negative spread keeps the
-    // shadow off the sides of a cell.
-    box-shadow: inset 0 4px 3px -3px rgba(#000, 0.35);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    border-block-end-color: $line-strong;
+    background: $band;
+    vertical-align: bottom;
   }
 
+  // The names are the key of the table: the size of the labels, and bold.
   thead th {
     width: $library-column;
-    color: $ink-strong;
+    color: $text-soft;
+    font-weight: 600;
     overflow-wrap: break-word;
+
+    // The longest name has room on one line of a wide column.
+    @media (min-width: ($narrow + 1px)) {
+      padding-inline: $space-1;
+    }
+
+    @media (max-width: $narrow) {
+      width: $library-column-narrow;
+      font-size: $size-fine;
+
+      // The name reads from the bottom to the top, as the label of an axis. It starts
+      // directly above the marks of its column.
+      span {
+        display: inline-block;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        white-space: nowrap;
+      }
+    }
+
+    // The name of a library is a quiet link: six underlines would be louder than the
+    // marks of the table.
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      // A touch screen keeps the hover state after a tap.
+      @media (hover: hover) {
+        &:hover {
+          color: $text;
+          text-decoration: underline;
+        }
+      }
+    }
   }
 
-  tbody > tr > * {
-    background: $row;
-  }
-
-  tbody > tr:nth-child(even) > * {
-    background: $row-alternate;
-  }
-
-  tbody th {
-    font-weight: normal;
-  }
-
+  // The totals are the result of the table: a line above them, and light text.
   tfoot > tr > * {
-    border-top: 1px solid $line;
-    background: $strip;
-    color: $ink-strong;
-    font-weight: bold;
+    border-block-start: 1px solid $line-strong;
+    border-block-end: 0;
+    color: $text;
   }
 
-  // The Strings column: one graphite strip from the top of the table to the bottom.
-  // Strings is the first library of the data, so its cell is the second one of each row.
-  thead > tr > th:nth-child(2),
+  tfoot th[scope='row'] {
+    font-weight: 600;
+  }
+
+  tfoot td {
+    font-size: $size-body;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    @media (max-width: $narrow) {
+      font-size: $size-small;
+    }
+  }
+
+  // The Strings column: one lighter strip from the top of the table to the bottom, with
+  // round ends and no frame. Strings is the first library of the data, so its cell is
+  // the second one of each row. A display with forced colors draws no face: it draws the
+  // edges of the strip, in a color of the system.
   tbody > tr > td:nth-child(2),
   tfoot > tr > td:nth-child(2) {
-    @include letterpress(dark);
-    border-inline: 1px solid #000;
-    background: $own;
-    color: #fff;
+    border-inline: 1px solid transparent;
+    background: $control;
   }
 
-  tbody > tr:nth-child(even) > td:nth-child(2) {
-    background: $own-alternate;
+  tfoot > tr > td:nth-child(2) {
+    border-block-end: 1px solid transparent;
+    border-end-start-radius: $radius;
+    border-end-end-radius: $radius;
+    color: $gold;
+
+    @media (max-width: $narrow) {
+      border-end-start-radius: $radius-small;
+      border-end-end-radius: $radius-small;
+    }
   }
 
-  // "No": an empty recess with a dash.
+  thead > tr > th:nth-child(2) {
+    color: $text;
+
+    // The top end of the strip is not the face of the cell: the face stays a rectangle
+    // of the band color, so that no row shows at the round corners while the cell is
+    // `sticky`. The cell makes a stacking context, thus `z-index: -1` puts the strip
+    // between the face of the cell and its text.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border: 1px solid transparent;
+      border-block-end: 0;
+      border-start-start-radius: $radius;
+      border-start-end-radius: $radius;
+      background: $control;
+
+      @media (max-width: $narrow) {
+        border-start-start-radius: $radius-small;
+        border-start-end-radius: $radius-small;
+      }
+    }
+  }
+
+  // "No": a faint dash.
   .mark {
-    @include dimple($mark);
+    // The hidden text of the mark is `position: absolute`. This keeps it in its cell.
+    position: relative;
     display: inline-grid;
     place-items: center;
+    width: $mark;
+    height: $mark;
     vertical-align: middle;
-    color: $ink-soft;
+    color: $mute;
 
     // The signs are borders: a display with forced colors does not draw a background.
     &::after {
       content: '';
-      width: 8px;
-      border-top: 2px solid currentColor;
+      width: 10px;
+      border-block-start: 2px solid currentColor;
     }
   }
 
-  // "Yes": a lamp that is on. Gold and the grey of a row are near in brightness, so the
-  // dark edge and the check mark show the state also.
+  // "Yes": a check mark. It is two edges of a box, turned, so it is the same on a
+  // right-to-left page.
   .mark--yes {
-    @include key-face($gold);
-    border: 1px solid $gold-edge;
-    box-shadow:
-      inset 0 1px 0 rgba(#fff, 0.5),
-      0 1px 0 $edge-light;
-    color: $on-gold;
+    color: $text;
 
-    // A check mark: two edges of a box, turned. It is the same on a right-to-left page.
     &::after {
-      width: 6px;
-      height: 10px;
+      width: 8px;
+      height: 14px;
       border: solid currentColor;
       border-width: 0 2px 2px 0;
       // The corner of the two edges is below the center of the box.
-      transform: translateY(-1px) rotate(45deg);
+      transform: translateY(-2px) rotate(45deg);
     }
   }
 
-  // Graphite shows less light below a recess.
-  td:nth-child(2) .mark {
-    box-shadow:
-      inset 0 1px 2px rgba(#000, 0.45),
-      0 1px 0 $edge-light-on-graphite;
-    color: $on-graphite-soft;
-  }
-
   td:nth-child(2) .mark--yes {
-    box-shadow:
-      inset 0 1px 0 rgba(#fff, 0.5),
-      0 1px 0 $edge-light-on-graphite;
-    color: $on-gold;
+    color: $gold;
   }
 
   .checked {
-    margin: 12px 0 0;
-    color: $ink-soft;
-    font-size: 0.8125rem;
+    margin-block-start: $space-5;
+    padding-inline-start: var(--row-inset);
+    color: $text-faint;
+    font-size: $size-fine;
   }
 </style>

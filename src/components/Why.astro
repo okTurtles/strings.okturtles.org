@@ -1,7 +1,9 @@
 ---
 // The "Why Strings" section. First it shows one button in two ways: with a usual i18n
-// library, and with Strings. Then it lists the claims. Each claim is a fact from the
-// README of the library.
+// library, and with Strings. The displays of the two ways have one look. The Strings way
+// has the gold mark of the hero, and it has fewer displays: that half is shorter,
+// because it has less to show. Then the section lists the claims. Each claim is a fact
+// from the README of the library.
 import { useTranslation } from '@okturtles/strings/astro'
 import CodePanel from '@/components/CodePanel.astro'
 import { demoKey, getDemo } from '@/i18n/demo'
@@ -13,6 +15,9 @@ const demo = await getDemo(Astro.locals.locale)
 // does not read the frontmatter, so the sample texts are here.
 const templateFile = 'components/NavBar.vue'
 const usualTemplate = "<button>{{ t('nav.logout') }}</button>"
+// The Vue grammars of the highlighter do not read the expression in `{{ }}`. The Angular
+// grammar reads the same form, so the function and its key get the colors of the theme.
+const usualTemplateLang = 'angular-html'
 const usualTable = (text: string) => JSON.stringify({ nav: { logout: text } }, null, 2)
 const stringsTemplate = `<button><i18n>${demoKey}</i18n></button>`
 const stringsEntry = `/* ${templateFile} */\n${demo.pair}`
@@ -67,21 +72,23 @@ const claims = [
 
 <section id="why">
   <h2>{L('Why Strings')}</h2>
-  <p class="why__lead">{L('Here is one button, translated in two ways.')}</p>
+  <p class="lead">{L('Here is one button, translated in two ways.')}</p>
 
   <div class="ways">
-    <div class="way">
+    <div class="way way--usual">
       <h3>{L('The usual way')}</h3>
       <p>{L('You invent a key and put the text in a file for each language. Every string lives in two places, and your templates show keys instead of words.')}</p>
-      <CodePanel file={templateFile} lang="vue-html" code={usualTemplate} />
-      <CodePanel file="locales/en.json" lang="json" code={usualTable(demoKey)} />
-      <CodePanel file={`locales/${demo.locale.code}.json`} lang="json" code={usualTable(demo.translation)} />
+      <CodePanel file={templateFile} lang={usualTemplateLang} code={usualTemplate} />
+      <div class="way__tables">
+        <CodePanel file="locales/en.json" lang="json" code={usualTable(demoKey)} />
+        <CodePanel file={`locales/${demo.locale.code}.json`} lang="json" code={usualTable(demo.translation)} />
+      </div>
     </div>
-    <div class="way">
+    <div class="way way--strings">
       <h3>{L('With Strings')}</h3>
       <p>{L('You write the text where it normally goes. The extractor writes one line for each language, and the translator fills in the right side.')}</p>
-      <CodePanel file={templateFile} lang="vue-html" code={stringsTemplate} />
-      <CodePanel file={`strings/${demo.stringsFile}.strings`} lang="strings" code={stringsEntry} />
+      <CodePanel file={templateFile} lang="vue-html" code={stringsTemplate} marks={[demoKey]} />
+      <CodePanel file={`strings/${demo.stringsFile}.strings`} lang="strings" code={stringsEntry} marks={[demoKey, demo.translation]} />
     </div>
   </div>
 
@@ -99,64 +106,117 @@ const claims = [
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
-  .why__lead {
-    font-size: 1.125rem;
-  }
+  $halves: 900px;
+  // From this width the list of claims has two columns or more.
+  $claim-columns: 640px;
 
+  // The two halves are side by side on a wide screen.
   .ways {
     display: grid;
-    gap: 32px 48px;
+    gap: $space-7;
     // `minmax(0, ...)`: a column does not get wider than its share for a long code line.
     grid-template-columns: minmax(0, 1fr);
-    margin-block: 24px 48px;
 
-    @media (min-width: 720px) {
+    @media (min-width: $halves) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      // The rows of this grid are the rows of the halves (see `.way`).
+      row-gap: $space-4;
+    }
+
+    // A phone: the template line of the usual way has room in its display.
+    @media (max-width: 479px) {
+      --code-size: #{$size-fine};
     }
   }
 
   .way {
     display: grid;
-    gap: 12px;
-    align-content: start;
+    // A part of a half ends where its content ends, so the eye sees that the Strings half
+    // is shorter.
+    align-items: start;
+    gap: $space-4;
+    // Not `auto`: a long code line must scroll in its display, not make the half wider.
+    grid-template-columns: minmax(0, 1fr);
 
-    h3,
-    p {
-      margin: 0;
+    // Side by side, a half uses the four rows of the parent: the heading, the sentence,
+    // the first display, and the other displays. Thus the first displays of the two
+    // halves start on one line, also when the sentence of one half has more lines (a
+    // translation, a narrow window).
+    @media (min-width: $halves) {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+
+    // The sentence is near its heading, and the first display is one step away from it.
+    > p {
+      margin-block: (-$space-2) $space-2;
+      color: $text-soft;
     }
   }
 
-  .claims {
-    margin: 0;
+  // The two tables of the usual way are side by side when each one has room for its
+  // longest line, also in a code font that is a little wider than the usual ones.
+  .way__tables {
+    display: grid;
+    gap: $space-4;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   }
 
-  // A groove above each claim: a dark line, and a light line below it.
-  .claim {
-    padding-block: 14px;
-    border-top: 1px solid $edge-dark;
-    box-shadow: inset 0 1px 0 $edge-light;
+  // A list in one to three columns. The hairline above each claim makes the rows of the
+  // list: a claim is nearer to its line than to the claim above it. The space above the
+  // list is less than the space above a section: the list is a part of this section,
+  // and it has no heading.
+  .claims {
+    display: grid;
+    gap: $space-6;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    margin-block-start: max(#{$space-8}, calc(#{$section-space} * 0.75));
 
-    @media (min-width: 720px) {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      column-gap: 48px;
+    // The columns have no gap. The space between two claims of a row is a padding of
+    // each claim, so the hairlines of a row make one line.
+    @media (min-width: $claim-columns) {
+      gap: $space-7 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1000px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .claim {
+    padding-block-start: $space-4;
+    border-block-start: 1px solid $line;
+
+    @media (min-width: $claim-columns) {
+      padding-block-start: $space-5;
+      padding-inline-end: $space-7;
     }
 
     dt {
-      @include letterpress;
-      color: $ink-strong;
-      font-weight: bold;
+      margin-block-end: $space-2;
+      font-size: $size-h3;
+      font-weight: 600;
+      line-height: 1.3;
+
+      @include latin-or-cyrillic {
+        letter-spacing: -0.01em;
+      }
     }
 
     dd {
       margin: 0;
+      color: $text-soft;
     }
 
-    // The translation is HTML from the library, so it has no scope attribute of this file.
+    // Code in a sentence has the color of a heading, and no face: a face would put a
+    // gap between the code and the period after it. Its line box is not taller than the
+    // text, so the lines of the sentence keep one distance. The translation is HTML from
+    // the library, so it has no scope attribute of this file.
     :global(code) {
-      padding: 1px 5px;
-      border-radius: 3px;
-      background: rgba(#000, 0.08);
+      color: $text;
+      line-height: 1;
       white-space: nowrap;
     }
   }

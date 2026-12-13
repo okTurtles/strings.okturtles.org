@@ -57,8 +57,8 @@ onBeforeUnmount(() => {
   <details ref="menu" class="switcher" @keydown="onKeydown" @click="keepSection">
     <summary class="switcher__button">
       <slot name="current" />
-      <svg class="switcher__arrows" width="7" height="12" viewBox="0 0 7 12" aria-hidden="true">
-        <path d="M3.5 0 7 4.5H0zM3.5 12 0 7.5h7z" fill="currentColor" />
+      <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+        <path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </summary>
     <div class="switcher__sheet">
@@ -75,16 +75,16 @@ onBeforeUnmount(() => {
   position: relative;
 }
 
+// A quiet control, as a link of the bar: no edge, and a faint face below the pointer.
 .switcher__button {
-  @include letterpress;
-  @include key($key, #000, $ink-strong, dark);
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 30px;
-  padding: 0 10px;
-  border-radius: $radius;
-  font: 0.8125rem/1.2 $font-ui;
+  gap: $space-2;
+  min-height: 36px;
+  padding-inline: $space-3;
+  border-radius: $radius-small;
+  color: $text-soft;
+  font-weight: 500;
   cursor: pointer;
   user-select: none;
   // These two rules remove the triangle of the <summary> element.
@@ -94,24 +94,26 @@ onBeforeUnmount(() => {
     display: none;
   }
 
-  &:focus-visible {
-    @include focus-ring($gold);
+  // A touch screen keeps the hover state after a tap.
+  @media (hover: hover) {
+    &:hover {
+      background: $control;
+      color: $text;
+    }
   }
 
   .switcher[open] > & {
-    @include pressed($key, dark);
+    background: $control;
+    color: $text;
   }
 }
 
 .switcher__sheet {
+  @include sheet;
   position: absolute;
-  inset-block-start: calc(100% + 6px);
+  inset-block-start: calc(100% + #{$space-2});
   inset-inline-end: 0;
   min-width: 100%;
-  padding: 4px 0;
-  border: 1px solid rgba(#000, 0.5);
-  border-radius: $radius;
-  background: $key;
-  box-shadow: 0 6px 16px rgba(#000, 0.4);
+  padding: 6px;
 }
 </style>

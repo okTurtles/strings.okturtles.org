@@ -10,13 +10,13 @@
 "No" = "No";
 
 /* MISSING TRANSLATION - components/Compare.astro */
-"Total" = "Total";
+"Total of {total}" = "Total of {total}";
 
 /* MISSING TRANSLATION - components/Compare.astro */
 "Yes" = "Yes";
 
-/* MISSING TRANSLATION - components/Compare.astro */
-"{count} of {total}" = "{count} of {total}";
+/* MISSING TRANSLATION - components/FlowDemo.astro */
+"Or shorter:" = "Or shorter:";
 
 /* MISSING TRANSLATION - components/FlowDemo.astro */
 "The extractor puts it in a text file. A translator fills in the right side." = "The extractor puts it in a text file. A translator fills in the right side.";
@@ -31,7 +31,13 @@
 "Your users see the translation." = "Your users see the translation.";
 
 /* MISSING TRANSLATION - components/Footer.astro */
+"Extractor on GitHub" = "Extractor on GitHub";
+
+/* MISSING TRANSLATION - components/Footer.astro */
 "Improve this translation" = "Improve this translation";
+
+/* MISSING TRANSLATION - components/Footer.astro */
+"Library on GitHub" = "Library on GitHub";
 
 /* MISSING TRANSLATION - components/Footer.astro */
 "Source of this website" = "Source of this website";
@@ -55,6 +61,9 @@
 "Language" = "Language";
 
 /* MISSING TRANSLATION - components/Header.astro */
+"Menu" = "Menu";
+
+/* MISSING TRANSLATION - components/Header.astro */
 "Skip to content" = "Skip to content";
 
 /* MISSING TRANSLATION - components/Header.astro */
@@ -70,19 +79,13 @@
 "Copy" = "Copy";
 
 /* MISSING TRANSLATION - components/Hero.astro */
-"Extractor on GitHub" = "Extractor on GitHub";
+"Less than 1 KB minified and gzipped." = "Less than 1 KB minified and gzipped.";
 
 /* MISSING TRANSLATION - components/Hero.astro */
-"Less than 1 KB minified and gzipped" = "Less than 1 KB minified and gzipped";
+"No build plugin." = "No build plugin.";
 
 /* MISSING TRANSLATION - components/Hero.astro */
-"Library on GitHub" = "Library on GitHub";
-
-/* MISSING TRANSLATION - components/Hero.astro */
-"No keys to invent" = "No keys to invent";
-
-/* MISSING TRANSLATION - components/Hero.astro, components/Why.astro */
-"No build plugin" = "No build plugin";
+"No keys to invent." = "No keys to invent.";
 
 /* MISSING TRANSLATION - components/Hero.astro, pages/[locale]/index.astro */
 "The Best Localization For JavaScript" = "The Best Localization For JavaScript";
@@ -104,6 +107,9 @@
 
 /* MISSING TRANSLATION - components/Why.astro */
 "Less than 1 KB" = "Less than 1 KB";
+
+/* MISSING TRANSLATION - components/Why.astro */
+"No build plugin" = "No build plugin";
 
 /* MISSING TRANSLATION - components/Why.astro */
 "No compiler, macro, or bundler plugin. Strings works with each build system, or with none." = "No compiler, macro, or bundler plugin. Strings works with each build system, or with none.";

@@ -1,127 +1,159 @@
 ---
+// The first screen: the headline, the one gold button, the install command, and the flow
+// demo as the large picture of the product. The parts are three groups: the headline with
+// its lead, the actions with the facts, and the demo with its note. The hero has less
+// space above and below than the other sections, and its groups are near to each other.
+// Thus the first screen of a 13-inch Mac (about 790px of the page) shows the three
+// examples of the demo, and the comparison table starts not far below them.
 import { useTranslation } from '@okturtles/strings/astro'
 import CopyButton from '@/components/CopyButton.vue'
 import FlowDemo from '@/components/FlowDemo.astro'
-import { extractorRepo, libraryRepo } from '@/data/links'
 
 const L = useTranslation(Astro.locals.locale)
 const installCommand = 'npm install @okturtles/strings'
-const facts = [L('No keys to invent'), L('No build plugin'), L('Less than 1 KB minified and gzipped')]
+const facts = [L('No keys to invent.'), L('No build plugin.'), L('Less than 1 KB minified and gzipped.')]
+
+// The sentences of the lead, in each language. A line of the lead starts with a new
+// sentence when there is room for that (see `.hero__sentences`). Without this, the
+// browser can put the last word of the first sentence at the start of the second line.
+const lead = L('Write your UI text right where it shows up. Translate it later in simple text files.')
+const sentenceParts = new Intl.Segmenter(Astro.locals.locale, { granularity: 'sentence' }).segment(lead)
+const sentences = Array.from(sentenceParts, part => part.segment.trim())
 ---
 
-<section>
-  <div class="hero">
-    <div>
-      <h1>{L('The Best Localization For JavaScript')}</h1>
-      <p class="hero__lead">{L('Write your UI text right where it shows up. Translate it later in simple text files.')}</p>
-      <ul class="hero__facts" role="list">
-        {facts.map(fact => <li>{fact}</li>)}
-      </ul>
+<section class="hero">
+  <h1>{L('The Best Localization For JavaScript')}</h1>
+  <p class="lead hero__sentences">{sentences.map(sentence => <><span>{sentence}</span>{' '}</>)}</p>
+  <div class="hero__actions">
+    <a class="button button--main" href="#get-started">{L('Get started')}</a>
+    <div class="install">
       {/* A command is left-to-right, also on a right-to-left page. */}
-      <div class="install" dir="ltr">
-        <code>{installCommand}</code>
-        <CopyButton client:idle text={installCommand}>
-          {L('Copy')}
-          <Fragment slot="done">{L('Copied')}</Fragment>
-        </CopyButton>
-      </div>
-      <p class="hero__actions">
-        <a class="button button--main" href="#get-started">{L('Get started')}</a>
-        {/* The two links go to the next line together on a narrow screen. */}
-        <span class="hero__links">
-          <a href={libraryRepo}>{L('Library on GitHub')}</a>
-          <a href={extractorRepo}>{L('Extractor on GitHub')}</a>
-        </span>
-      </p>
+      <code dir="ltr">{installCommand}</code>
+      <CopyButton client:idle text={installCommand}>
+        {L('Copy')}
+        <Fragment slot="done">{L('Copied')}</Fragment>
+      </CopyButton>
     </div>
-    <FlowDemo />
   </div>
+  <p class="hero__facts hero__sentences">{facts.map(fact => <><span>{fact}</span>{' '}</>)}</p>
+  <FlowDemo />
 </section>
 
 <style lang="scss">
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
-  $bullet: 8px;
-  $facts-line: 1.5;
+  // Below this width, a sentence of the lead does not have room on one line.
+  $narrow: 559px;
 
   .hero {
     display: grid;
-    gap: 40px 48px;
-    align-items: start;
-
-    // `minmax(0, ...)`: a column does not get wider than its share for a long code line.
+    // `minmax(0, ...)`: the column does not get wider than the page for a long code line.
     grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-block: $space-7 clamp(#{$space-7}, 5vw, #{$space-8});
+    text-align: center;
+  }
 
-    @media (min-width: 860px) {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  // Two lines on a wide screen, also with a narrow system font.
+  h1 {
+    max-width: 13em;
+  }
+
+  // A sentence is one unit: the line breaks before it, not in it, while it is not wider
+  // than the page.
+  .hero__sentences span {
+    display: inline-block;
+  }
+
+  .lead {
+    margin-block-start: $space-5;
+
+    // A phone: the lead is one text again, and the browser gives its lines the same
+    // length.
+    @media (max-width: $narrow) {
+      span {
+        display: inline;
+      }
     }
   }
 
-  .hero__lead {
-    max-width: 24em;
-    margin-block-end: 20px;
-    font-size: 1.25rem;
-    line-height: 1.45;
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-3;
+    max-width: 100%;
+    margin-block-start: $space-6;
   }
 
-  .hero__facts {
-    @include letterpress;
-    margin: 0 0 28px;
-    padding: 0;
-    list-style: none;
-    color: $ink-strong;
-    font-weight: bold;
-    line-height: $facts-line;
-
-    li {
-      position: relative;
-      padding-inline-start: 20px;
-    }
-
-    // The bullet is on the center line of the first text line, also when the text has
-    // two lines.
-    li::before {
-      @include dimple($bullet);
-      content: '';
-      position: absolute;
-      inset-block-start: calc(#{$facts-line * 0.5em} - #{$bullet * 0.5});
-      inset-inline-start: 2px;
-    }
-  }
-
+  // A field with the height and the corners of the button next to it. The copy key is at
+  // the far end of the field from that button, also on a right-to-left page.
   .install {
-    @include inset($display, #000);
     display: flex;
     align-items: center;
-    gap: 12px;
-    max-width: 27rem;
-    margin-block-end: 20px;
-    padding: 6px 6px 6px 14px;
+    // Not a padding of the command: the command is a left-to-right box, so its padding
+    // would be on the wrong side on a right-to-left page.
+    gap: $space-4;
+    // The field can get narrower than the command. Then the command scrolls in it.
+    min-width: 0;
+    min-height: 3.25rem;
+    // The copy key has the same space from the three edges of the field.
+    padding-inline: $space-5 $space-2;
+    border: 1px solid $line;
     border-radius: $radius;
-    color: $on-graphite;
+    background: $surface;
 
     code {
       flex: 1;
       // A narrow screen: the command scrolls, and the copy key stays in view.
       min-width: 0;
       overflow-x: auto;
+      font-size: $size-small;
       white-space: nowrap;
       // One press selects the full command. This is the way to copy it without JavaScript.
       user-select: all;
     }
+
+    // On a right-to-left page the command starts at the padding of the field, not at the
+    // key. The end of a left-to-right box is its right side.
+    &:dir(rtl) code {
+      text-align: end;
+    }
   }
 
-  .hero__actions,
-  .hero__links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 24px;
+  // A phone: the button and the field have the full width, one below the other. Two
+  // controls of different widths in a column look as if they do not go together.
+  @media (max-width: $narrow) {
+    .button,
+    .install {
+      flex: 1 1 100%;
+    }
+
+    .install {
+      gap: $space-3;
+      padding-inline-start: $space-4;
+
+      code {
+        font-size: $size-code;
+      }
+    }
   }
 
-  .hero__actions {
-    margin: 0;
-    font-size: 0.9375rem;
+  // A small phone: the command is smaller, so that it has room in the field.
+  @media (max-width: 359px) {
+    .install code {
+      font-size: $size-fine;
+    }
+  }
+
+  // One quiet line, near the actions. It must not be louder than the lead above them or
+  // than the picture below it.
+  .hero__facts {
+    max-width: 44em;
+    margin-block-start: $space-4;
+    color: $text-faint;
+    font-size: $size-small;
+    text-wrap: balance;
   }
 </style>

@@ -1,107 +1,64 @@
-@use 'sass:color';
 @use 'tokens' as *;
 
+// The column of the page. The element keeps the full width of the page, and the padding
+// makes the column. Thus the background of a band, and a line on the edge of the element,
+// go from side to side.
 @mixin column {
-  width: 100%;
-  max-width: $column;
-  margin-inline: auto;
-  padding-inline: $gutter;
+  padding-inline: max(#{$gutter}, calc((100% - #{$column}) / 2));
 }
 
-// Text that looks stamped into its surface. `$surface` is the lightness of the surface
-// below the text: `light` or `dark`.
-@mixin letterpress($surface: light) {
-  @if $surface == dark {
-    text-shadow: 0 -1px 0 rgba(#000, 0.6);
-  } @else {
-    text-shadow: 0 1px 0 $edge-light;
+// Rules for the locales that use the Latin or the Cyrillic script. A large headline in
+// these scripts looks best with tight lines and negative tracking. The same values break
+// the joins of Arabic letters, and they make Hebrew, Chinese, Japanese, and Korean text
+// hard to read. `:lang(pt)` is also true for `pt-BR`.
+@mixin latin-or-cyrillic {
+  &:lang(en),
+  &:lang(fr),
+  &:lang(de),
+  &:lang(es),
+  &:lang(pt),
+  &:lang(ru) {
+    @content;
   }
 }
 
-// The face of a raised surface, lighter at the top. This is the only shading on the page.
-// It shows the curve of a key cap in one hue. Keep the two steps small: if the eye sees a
-// color gradient, the steps are too large.
-@mixin key-face($face) {
-  background: $face linear-gradient(color.scale($face, $lightness: 20%), color.scale($face, $lightness: -6%));
+// A panel: a surface above the page. A large picture of the product is on a panel.
+@mixin panel {
+  border: 1px solid $line;
+  border-radius: $radius-large;
+  background: $surface;
 }
 
-// A surface above the panel: a button, a tab, a logo plate.
-@mixin raised($face, $edge) {
-  @include key-face($face);
-  border: 1px solid $edge;
-  border-bottom-color: color.scale($edge, $lightness: -18%);
-  box-shadow:
-    inset 0 1px 0 rgba(#fff, 0.55),
-    0 1px 2px $edge-dark;
+// A display: the frame of a code sample, or of another example that stands next to one.
+// Its face is the page color on each surface (see the Monokai note in the tokens). Thus
+// it is an outline on the page, and a well in a panel.
+@mixin display {
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $page;
 }
 
-// A raised surface while the pointer pushes it down. Use it with `raised`. The line below
-// it is the edge of the hole, which the surface around the key shows. `$surface` is the
-// lightness of that surface: `light` or `dark`.
-@mixin pressed($face, $surface: light) {
-  $hole-edge: $edge-light;
-  @if $surface == dark {
-    $hole-edge: $edge-light-on-graphite;
-  }
-
-  background: color.scale($face, $lightness: -14%);
-  box-shadow:
-    inset 0 1px 3px rgba(#000, 0.4),
-    0 1px 0 $hole-edge;
+// The caption of a display: the name of the file, above a hairline.
+@mixin display-caption {
+  padding: $space-2 $space-4;
+  border-block-end: 1px solid $line;
+  color: $text-faint;
+  font-size: $size-fine;
+  line-height: 1.4;
 }
 
-// A surface below the panel: a code display, a field, a table body.
-@mixin inset($face, $edge) {
-  background: $face;
-  border: 1px solid $edge;
-  box-shadow:
-    inset 0 1px 3px rgba(#000, 0.35),
-    0 1px 0 $edge-light;
+// A sheet that opens above the page: a menu. It is the one kind of surface with a shadow.
+@mixin sheet {
+  border: 1px solid $line-strong;
+  border-radius: $radius;
+  background: $surface;
+  box-shadow: 0 16px 40px rgba(#000, 0.5);
 }
 
-// A groove in the panel: a dark line with a light line below it.
-@mixin engraved-rule {
-  height: 0;
-  border: 0;
-  border-top: 1px solid $edge-dark;
-  border-bottom: 1px solid $edge-light;
-}
-
-// A round recess in the panel, as the dimples of the background. It is the bullet of a
-// list, or it holds the number of a step.
-@mixin dimple($size) {
-  width: $size;
-  height: $size;
-  border-radius: 50%;
-  background: rgba(#000, 0.1);
-  box-shadow:
-    inset 0 1px 2px rgba(#000, 0.45),
-    0 1px 0 $edge-light;
-}
-
-// `$color` must have 3:1 or more on the surface around the control. `$gold-ink` has that
-// on the panel. On graphite, use `$gold`.
-@mixin focus-ring($color: $gold-ink) {
-  outline: 2px solid $color;
+// Gold has 7.2:1 or more on each grey surface of the page.
+@mixin focus-ring {
+  outline: 2px solid $gold;
   outline-offset: 2px;
-}
-
-// A control that is a raised key. The pressed state goes into the surface around the key
-// (`$surface`, see `pressed`).
-@mixin key($face, $edge, $text, $surface: light) {
-  @include raised($face, $edge);
-  color: $text;
-
-  // A touch screen keeps the hover state after a tap, so the key would stay light.
-  @media (hover: hover) {
-    &:hover {
-      @include key-face(color.scale($face, $lightness: 18%));
-    }
-  }
-
-  &:active {
-    @include pressed($face, $surface);
-  }
 }
 
 // Text for screen readers only.

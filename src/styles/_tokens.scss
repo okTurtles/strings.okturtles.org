@@ -1,48 +1,75 @@
-// The page has three color families, and each family has one meaning. Grey is the panel.
-// Graphite is a bar or a display in the panel. Gold is the one accent: it shows what the
-// visitor can operate. Do not add a fourth family.
+// The page is dark, and it has two color families. Each family has one meaning. Grey is
+// the page, its surfaces, and its text. Gold is the one accent: the main action, the
+// focus ring, the Strings column of the comparison table, and the string that the hero
+// follows through its three steps. Do not add a third family. The colors of a syntax
+// theme stay in a code display.
 //
-// Each ratio in a comment is the WCAG contrast of that color on its surface. Text needs
-// 4.5:1 or more, so measure again when you change one of these colors.
+// Each ratio in a comment is the WCAG contrast of that color on a surface. Text needs
+// 4.5:1 or more, and a mark needs 3:1 or more. Measure again when you change a color.
 
-$panel: #c9cbcd;
-$ink: #25272a; // 9.2:1 on $panel
-$ink-strong: #17181a;
-$ink-soft: #4a4d51; // 5.2:1 on $panel
+// Four surfaces, from the lowest to the highest. A higher surface is lighter, as in a
+// dark Mac app. The page has no texture and almost no shadows: a step of grey shows that
+// one surface is above another, and a hairline makes its edge exact.
+$page: #0f0f10; // Keep the `theme-color` in `src/layouts/Base.astro` the same.
+$band: #171718; // Each second section of the page, and the footer.
+$surface: #202022; // A panel, a field, a menu. Each second row of a table.
+$control: #2a2a2c; // A neutral control. The column of a table that stands out.
+$control-hover: #343437;
 
-$graphite: #2c2e31;
-$on-graphite: #e9eaeb; // 11.3:1 on $graphite
-$on-graphite-soft: #a9acb0; // 6.0:1 on $graphite
-// The face of a code display. It is darker than `$graphite`, because the pink and the
-// comment grey of the Monokai theme have only 3.6:1 on `$graphite`. On this face each color
-// of the theme has 4.5:1 or more.
-$display: #191a1c;
+$line: #2c2c2e; // A hairline between two parts. The edge of a panel or of a display.
+$line-strong: #3d3d40; // The edge of a control or of a menu. The line below the head of a table.
 
-$gold: #e0b230; // 6.9:1 on $graphite, but only 1.2:1 on $panel
-$gold-ink: #5c4200; // The gold for text on $panel: 5.8:1
-$gold-edge: #8a6508;
-$on-gold: #2a1e00; // 8.2:1 on $gold
+$text: #f5f5f7; // 17.6:1 on $page, 16.5:1 on $band, 14.9:1 on $surface
+$text-soft: #a1a1a6; // 7.5:1 on $page, 7.0:1 on $band, 6.3:1 on $surface
+// For a caption or a file name. Not on a control: 4.4:1 there.
+$text-faint: #8e8e93; // 5.9:1 on $page, 5.5:1 on $band, 5.0:1 on $surface
+// For a mark, not for text.
+$mute: #7c7c82; // 4.6:1 on $page, 4.3:1 on $band, 3.9:1 on $surface
 
-$key: #e6e7e8;
-$key-edge: #85888c;
+$gold: #e0b230; // 9.7:1 on $page, 9.0:1 on $band, 8.2:1 on $surface, 7.2:1 on $control
+$gold-hover: #ecc452;
+$gold-pressed: #c99c1c;
+$on-gold: #1f1600; // 9.0:1 on $gold, 10.7:1 on $gold-hover, 7.0:1 on $gold-pressed
 
-// The light comes from above. A raised surface has a light top edge and a dark bottom
-// edge. An inset surface has the opposite. These edges are for the panel. Graphite shows
-// less light, so a light edge on it is weaker.
-$edge-light: rgba(#fff, 0.6);
-$edge-light-on-graphite: rgba(#fff, 0.14);
-$edge-dark: rgba(#000, 0.3);
+// A code display has the Monokai theme. The pink of the theme (#f92672) and its comment
+// grey (#88846f) have 5.1:1 on $page. Each other color has more. On $surface the two have
+// only 4.3:1. Thus the face of a code display is $page, on each surface.
 
-// System fonts only: the page downloads no font file. These are the fonts of a Mac page of
-// 2011. Text in a script that they do not have (Korean, Arabic) gets the system font.
-$font-text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-$font-ui: 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-$font-code: Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+// System fonts only: the page downloads no font file. On a Mac these are San Francisco
+// and SF Mono. Each other system gives its own interface font.
+$font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-code: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
-$column: 960px;
-$gutter: clamp(16px, 4vw, 24px);
-$radius: 5px;
+// Eight sizes. At a width of 1440px: 72px, 48px, 20px, 24px (lead), 17px, 15px, 13px, and
+// 14px for code. At 390px the first four are 40px, 32px, 20px, and 20px.
+$size-h1: clamp(2.25rem, 1.5rem + 4.2vw, 4.5rem);
+$size-h2: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+$size-h3: 1.25rem; // The title of a part of a section: a claim, a column.
+$size-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+$size-body: 1.0625rem;
+$size-small: 0.9375rem; // The header, a table cell, a note. Code in a large picture.
+$size-fine: 0.8125rem; // A caption, a file name. Code on a phone. No text is smaller.
+$size-code: 0.875rem;
 
-// Width and height of one block of the background. Keep it the same as the size of
-// `src/assets/panel-tile.svg`.
-$block: 120px;
+// Each margin, padding, and gap is one of these steps.
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 64px;
+$space-9: 96px;
+$space-10: 128px;
+
+// The space above and below the content of a section: 64px on a phone, 128px on a wide
+// screen.
+$section-space: clamp(#{$space-8}, 9vw, #{$space-10});
+
+$column: 1200px;
+$gutter: clamp(20px, 5vw, 40px);
+
+$radius-small: 6px; // A small control, a row of a menu or of a table.
+$radius: 10px; // A button, a field, a menu, a code display.
+$radius-large: 16px; // A panel.

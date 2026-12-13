@@ -1,4 +1,10 @@
 ---
+// The header bar: the mark, the links to the sections, and the language menu.
+//
+// On a narrow screen the links are a menu below a button. The menu is a popover of the
+// browser (the `popover` attribute), so it opens without JavaScript, and the browser
+// closes it for the Escape key and for a press outside of it.
+// https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
 import { useTranslation } from '@okturtles/strings/astro'
 import Flag from '@/components/Flag.astro'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
@@ -9,10 +15,11 @@ import { getLocale, localePath, locales } from '@/i18n/locales'
 const L = useTranslation(Astro.locals.locale)
 const current = getLocale(Astro.locals.locale)
 
-// Each `id` is the `id` attribute of a section of the page.
+// Each `id` is the `id` attribute of a section of the page. The list has the order of the
+// page.
 const sections = [
-  { id: 'why', label: L('Why') },
   { id: 'compare', label: L('Compare') },
+  { id: 'why', label: L('Why') },
   { id: 'examples', label: L('Examples') },
   { id: 'get-started', label: L('Get started') }
 ]
@@ -23,7 +30,7 @@ const sections = [
   <div class="bar__column">
     <a class="bar__mark" href={localePath(current.code)}><Mark /></a>
     <nav class="bar__nav">
-      <ul>
+      <ul id="bar-links" popover>
         {sections.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
         <li><a href={libraryRepo}>GitHub</a></li>
       </ul>
@@ -34,7 +41,7 @@ const sections = [
       <Fragment slot="current">
         <span class="visually-hidden">{L('Language')}</span>
         <Flag country={current.flag} loading="eager" />
-        <span>{current.name}</span>
+        <span class="bar__language">{current.name}</span>
       </Fragment>
       <ul class="languages">
         {locales.map(({ code, name, flag, dir }) => (
@@ -49,18 +56,46 @@ const sections = [
         ))}
       </ul>
     </LanguageSwitcher>
+    {/* A narrow screen shows this button, and the links are its menu. The button is after
+        the language menu, so the Tab key has the order that the visitor sees. The browser
+        puts the links of an open popover after their button in that order. */}
+    <button class="bar__menu" type="button" popovertarget="bar-links" aria-label={L('Menu')}>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M2 6h14M2 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </button>
   </div>
 </header>
+
+<script>
+  // Two things that the browser does not do for the menu of the section links. An older
+  // browser has no popover function: there the links are always in view.
+  const links = document.querySelector<HTMLElement>('#bar-links')
+  if (links && typeof links.hidePopover === 'function') {
+    const close = () => { if (links.matches(':popover-open')) links.hidePopover() }
+    // A link of the menu goes to a section of this page, so the page does not load again.
+    links.addEventListener('click', event => { if ((event.target as Element).closest('a')) close() })
+    // The window gets wide while the menu is open: the links are a row of the bar again.
+    // Keep the width the same as `$menu` in the styles below.
+    matchMedia('(min-width: 960px)').addEventListener('change', close)
+  }
+</script>
 
 <style lang="scss">
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
+  // Below this width, one row has no room for the links with long labels (German,
+  // Russian). Keep it the same as the width in the script above.
+  $menu: 959px;
+  $bar-height: 64px;
+  $bar-height-narrow: 56px;
+
   // The first stop of the Tab key. It shows only while it has the focus.
   .skip {
     position: absolute;
-    inset-block-start: 8px;
-    inset-inline-start: 8px;
+    inset-block-start: $space-2;
+    inset-inline-start: $space-2;
     z-index: 1;
 
     &:not(:focus) {
@@ -68,19 +103,13 @@ const sections = [
     }
   }
 
+  // The header is quiet: the color of the page, and no line below it. The mark is at
+  // one end. The links and the language menu are at the other end.
   .bar {
     // The menu of the language switcher opens above the content of the page.
     position: relative;
     z-index: 10;
-    border-bottom: 1px solid #000;
-    background: $graphite;
-    box-shadow: 0 1px 3px rgba(#000, 0.4);
-    color: $on-graphite;
-    font: 0.875rem/1.2 $font-ui;
-
-    :focus-visible {
-      @include focus-ring($gold);
-    }
+    font-size: $size-small;
   }
 
   .bar__column {
@@ -88,68 +117,191 @@ const sections = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: 32px;
-    min-height: 56px;
+    column-gap: $space-5;
+    min-height: $bar-height;
+
+    // The text of the language button is on the edge of the column, not its face. The
+    // island is in an element of Astro, so the switcher is not a child of the column.
+    :global(.switcher) {
+      margin-inline-end: -$space-3;
+    }
   }
 
   .bar__mark {
-    @include letterpress(dark);
     // As an inline box, the link would add the space below a text line to its height.
     display: flex;
-    padding-block: 14px;
-    color: #fff;
+    margin-inline-end: auto;
+    padding-block: $space-3;
     text-decoration: none;
   }
 
   .bar__nav {
-    flex: 1;
+    display: flex;
+    align-items: center;
+    column-gap: $space-6;
 
+    // A short line divides the links from the language menu.
+    &::after {
+      content: '';
+      height: 16px;
+      border-inline-start: 1px solid $line-strong;
+    }
+
+    // The browser gives a popover the look of a dialog box, and it hides a closed one.
+    // On a wide screen the list is a row of the bar, so each of those rules is set back.
     ul {
+      position: static;
       display: flex;
       flex-wrap: wrap;
-      column-gap: 24px;
+      column-gap: $space-6;
+      width: auto;
+      height: auto;
       margin: 0;
       padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      overflow: visible;
       list-style: none;
     }
 
     a {
-      @include letterpress(dark);
       display: block;
-      padding-block: 10px;
-      color: $on-graphite;
-      font-weight: bold;
+      padding-block: $space-3;
+      color: $text-soft;
+      font-weight: 500;
       text-decoration: none;
 
       // A touch screen keeps the hover state after a tap.
       @media (hover: hover) {
         &:hover {
-          color: $gold;
+          color: $text;
         }
       }
     }
   }
 
-  // Too narrow for one row: the section links go to a second row. They are smaller and
-  // nearer there, so that the five English labels stay on one line of a 375px screen.
-  @media (max-width: 719px) {
+  .bar__menu {
+    display: none;
+  }
+
+  @media (max-width: $menu) {
     .bar__column {
-      column-gap: 16px;
+      // No gap: with the popover function, the `nav` element is an empty part of the row.
+      column-gap: 0;
+      min-height: $bar-height-narrow;
+
+      :global(.switcher) {
+        margin-inline-end: 0;
+      }
+
+      // A finger uses this bar: the language button is as tall as the menu button next
+      // to it.
+      :global(.switcher__button) {
+        min-height: 44px;
+      }
     }
 
-    .bar__mark {
-      margin-inline-end: auto;
-    }
-
+    // A browser without the popover function: the links are a second row of the bar.
     .bar__nav {
       flex-basis: 100%;
       order: 1;
-      padding-block-end: 6px;
-      font-size: 0.8125rem;
+      padding-block-end: $space-2;
+
+      &::after {
+        display: none;
+      }
 
       ul {
-        column-gap: 16px;
+        column-gap: $space-5;
       }
+
+      a {
+        padding-block: $space-2;
+      }
+    }
+
+    // An older browser does not know `:popover-open`, and it drops a rule with a selector
+    // that it does not know. Thus each rule of the menu is in this block.
+    @supports selector(:popover-open) {
+      .bar__nav {
+        flex: none;
+        padding: 0;
+
+        ul:not(:popover-open) {
+          display: none;
+        }
+
+        // An open popover is in the top layer of the browser. `absolute` there is from
+        // the top of the document, so the sheet is below the bar, and it scrolls away
+        // with the bar.
+        ul {
+          @include sheet;
+          position: absolute;
+          inset-block: calc(#{$bar-height-narrow} + #{$space-2}) auto;
+          inset-inline: $gutter;
+          display: block;
+          padding: 6px;
+          color: $text;
+          font-size: $size-body;
+        }
+
+        li + li {
+          border-block-start: 1px solid $line;
+        }
+
+        a {
+          padding: $space-3 $space-4;
+          border-radius: $radius-small;
+          color: $text;
+
+          @media (hover: hover) {
+            &:hover {
+              background: $control;
+            }
+          }
+
+          &:focus-visible {
+            background: $control;
+            outline-offset: -2px;
+          }
+        }
+      }
+
+      // A target of 44px. The sign is 18px, and its far edge is near the edge of the
+      // column: the button stands out of the column by its padding.
+      .bar__menu {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-inline: $space-1 (-$space-3);
+        padding: 0;
+        border: 0;
+        border-radius: $radius-small;
+        background: none;
+        color: $text-soft;
+        cursor: pointer;
+
+        @media (hover: hover) {
+          &:hover {
+            background: $control;
+            color: $text;
+          }
+        }
+
+        &:active {
+          color: $text;
+        }
+      }
+    }
+  }
+
+  // A small phone has no room for the name of a long language next to the mark and the
+  // menu button. The flag stays, and a screen reader still gets the name.
+  @media (max-width: 359px) {
+    .bar__language {
+      @include visually-hidden;
     }
   }
 
@@ -157,28 +309,27 @@ const sections = [
     margin: 0;
     padding: 0;
     list-style: none;
-    color: $ink-strong;
-    font: 0.875rem/1.2 $font-ui;
     white-space: nowrap;
 
     a {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding-block: 6px;
-      padding-inline: 30px 16px;
-      color: inherit;
+      gap: $space-3;
+      padding-block: $space-2;
+      padding-inline: 36px $space-4;
+      border-radius: $radius-small;
+      color: $text;
       text-decoration: none;
 
-      &:hover,
-      &:focus-visible {
-        background: $gold;
-        color: $on-gold;
+      @media (hover: hover) {
+        &:hover {
+          background: $control;
+        }
       }
 
       &:focus-visible {
-        @include focus-ring;
+        background: $control;
         outline-offset: -2px;
       }
 
@@ -193,11 +344,11 @@ const sections = [
       content: '';
       position: absolute;
       inset-block-start: 50%;
-      inset-inline-start: 12px;
-      width: 5px;
-      height: 10px;
-      margin-block-start: -7px;
-      border: solid currentColor;
+      inset-inline-start: 14px;
+      width: 6px;
+      height: 11px;
+      margin-block-start: -8px;
+      border: solid $gold;
       border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }

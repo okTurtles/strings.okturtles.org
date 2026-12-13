@@ -1,5 +1,6 @@
 ---
 import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import Mark from '@/components/Mark.astro'
 import { extractorRepo, foundationSite, libraryRepo, siteRepo, stringsFileUrl } from '@/data/links'
 import { getLocale } from '@/i18n/locales'
 
@@ -9,52 +10,90 @@ const linkTo = (address: string) => ({ ...LTags('a'), a_: `<a href="${address}">
 ---
 
 <footer class="footer">
-  <hr />
-  <div class="footer__rows">
-    <p>
-      <I18n is:raw args={linkTo(foundationSite)}>Strings is free software from the {a_}okTurtles Foundation{_a}.</I18n>
-      <I18n is:raw args={linkTo(libraryRepo)}>The {a_}library{_a} has the MIT license.</I18n>
-      <I18n is:raw args={linkTo(extractorRepo)}>The {a_}extractor{_a} has the MPL 2.0 license.</I18n>
-    </p>
+  <div class="footer__top">
+    <Mark />
     <ul>
+      <li><a href={libraryRepo}>{L('Library on GitHub')}</a></li>
+      <li><a href={extractorRepo}>{L('Extractor on GitHub')}</a></li>
       <li><a href={siteRepo}>{L('Source of this website')}</a></li>
       {/* The source language has no file to translate. */}
       {stringsFile && <li><a href={stringsFileUrl(stringsFile)}>{L('Improve this translation')}</a></li>}
     </ul>
   </div>
+  <p>
+    <I18n is:raw args={linkTo(foundationSite)}>Strings is free software from the {a_}okTurtles Foundation{_a}.</I18n>
+    <I18n is:raw args={linkTo(libraryRepo)}>The {a_}library{_a} has the MIT license.</I18n>
+    <I18n is:raw args={linkTo(extractorRepo)}>The {a_}extractor{_a} has the MPL 2.0 license.</I18n>
+  </p>
 </footer>
 
 <style lang="scss">
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
+  // The footer is the last band of the page.
   .footer {
     @include column;
-    @include letterpress;
-    padding-block: 0 40px;
-    color: $ink-soft;
-    font-size: 0.875rem;
+    padding-block: $space-8;
+    background: $band;
   }
 
-  .footer__rows {
+  .footer__top {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 8px 32px;
-    padding-block-start: 20px;
+    gap: $space-5 $space-7;
 
-    p,
-    ul {
-      margin: 0;
+    // A phone: the mark, then the links below it.
+    @media (max-width: 639px) {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+
+  // The links are as the links of the header: soft, and without an underline. On a phone
+  // they are a column: a row there breaks after two links of the three or four.
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2 $space-6;
+    margin: 0;
+    padding: 0;
+    font-size: $size-small;
+    list-style: none;
+
+    @media (max-width: 639px) {
+      flex-direction: column;
+      gap: $space-2;
     }
 
-    p {
-      max-width: 34em;
-    }
+    a {
+      display: block;
+      padding-block: $space-1;
+      color: $text-soft;
+      font-weight: 500;
+      text-decoration: none;
 
-    ul {
-      padding: 0;
-      list-style: none;
+      // A touch screen keeps the hover state after a tap.
+      @media (hover: hover) {
+        &:hover {
+          color: $text;
+        }
+      }
+    }
+  }
+
+  // The licenses. The links of the sentences are in fine print, so they are not as light
+  // as a link in body text. They come from the translation, thus they have no scope
+  // attribute of this file.
+  p {
+    margin-block-start: $space-6;
+    color: $text-faint;
+    font-size: $size-fine;
+
+    :global(a) {
+      color: $text-soft;
     }
   }
 </style>

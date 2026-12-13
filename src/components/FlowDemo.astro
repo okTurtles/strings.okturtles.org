@@ -1,13 +1,19 @@
 ---
 // The example of the hero: one string of this site, in three steps. Step 1 is the source
-// line. Step 2 is the entry that the extractor wrote for it in the file of one language.
-// Step 3 is a key with the translation.
+// line, in the two forms that the library accepts: the text in an element of the page,
+// and `<I18n>` as that element (the `tag` attribute). Step 2 is the entry that the
+// extractor wrote for the string in the file of one language. Step 3 is a button with
+// the translation.
 //
 // Steps 2 and 3 are not copies. The `<I18n>` element of step 3 is the real use of the
 // string, so the comment line in step 2 has the path of this file.
+//
+// On a wide screen the three steps are one large panel: the picture of the product on
+// the first screen. Each step has its example in a well of the panel. On a narrow screen
+// the steps are rows of the page. A gold mark follows the string through the steps: the
+// English text in steps 1 and 2, and the translation in step 2.
 import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
 import CodePanel from '@/components/CodePanel.astro'
-import Flag from '@/components/Flag.astro'
 import { stringsFileUrl } from '@/data/links'
 import { demoKey, getDemo } from '@/i18n/demo'
 
@@ -22,8 +28,14 @@ if (!demo.comment.includes(sourceFile)) {
 }
 
 // The extractor reads each `<I18n>` element in the markup below, also in an attribute. It
-// does not read the frontmatter, so the sample text is here.
-const sourceLine = `<button><I18n>${demoKey}</I18n></button>`
+// does not read a text in the frontmatter, so the sample is here. A comment line of the
+// sample divides the two forms.
+const shorter = L('Or shorter:')
+const sourceLines = [
+  `<button><I18n>${demoKey}</I18n></button>`,
+  `<!-- ${shorter} -->`,
+  `<I18n tag="button">${demoKey}</I18n>`
+].join('\n')
 const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFile)}">` }
 ---
 
@@ -32,24 +44,20 @@ const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFil
   <ol role="list">
     <li>
       <p class="flow__step">{L('You write the text where it is shown.')}</p>
-      <CodePanel file={sourceFile} lang="astro" code={sourceLine} />
+      <CodePanel wrap file={sourceFile} lang="astro" code={sourceLines} marks={[demoKey]} />
     </li>
     <li>
       <p class="flow__step">{L('The extractor puts it in a text file. A translator fills in the right side.')}</p>
-      <CodePanel file={`strings/${demo.stringsFile}.strings`} lang="strings" code={`${demo.comment}\n${demo.pair}`} />
+      <CodePanel wrap file={`strings/${demo.stringsFile}.strings`} lang="strings" code={`${demo.comment}\n${demo.pair}`} marks={[demoKey, demo.translation]} />
     </li>
     <li>
       <p class="flow__step">{L('Your users see the translation.')}</p>
-      <div class="screen">
-        <p class="screen__language">
-          <Flag country={locale.flag} loading="eager" />
-          <span lang={locale.code} dir={locale.dir}>{locale.name}</span>
-        </p>
-        {/* A picture of a key, not a control: it has no function on this page. */}
-        <p class="screen__body" lang={locale.code} dir={locale.dir}>
-          <I18n class="screen__key" locale={locale.code}>Logout</I18n>
-        </p>
-      </div>
+      {/* A picture of a screen of an app. Its button is not a control: it has no function
+          on this page. */}
+      <figure class="screen" lang={locale.code} dir={locale.dir}>
+        <figcaption>{locale.name}</figcaption>
+        <p><I18n class="screen__key" locale={locale.code}>Logout</I18n></p>
+      </figure>
     </li>
   </ol>
   <I18n tag="p" class="flow__note" is:raw args={fileLink}>This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.</I18n>
@@ -59,82 +67,148 @@ const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFil
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
-  $number: 1.5rem;
+  // Three columns from this width: the source line of step 1 has room in its column.
+  $columns: 1120px;
+  // From this width the code is larger.
+  $large-code: 1280px;
+  // Below this width the code is smaller: the source line of step 1 stays on one line of
+  // a 360px screen.
+  $small-code: 479px;
 
+  .flow {
+    width: 100%;
+    // One column: a step is not wider than a column of text.
+    max-width: 40rem;
+    margin-block-start: $space-7;
+    text-align: start;
+
+    @media (min-width: $columns) {
+      max-width: none;
+    }
+
+    @media (min-width: $large-code) {
+      --code-size: #{$size-small};
+    }
+
+    @media (max-width: $small-code) {
+      --code-size: #{$size-fine};
+    }
+  }
+
+  // One column: the steps are rows of the page, and each example has the full width of
+  // the column. A panel there would put a frame in a frame in the margin of a phone.
   ol {
     display: grid;
-    gap: 20px;
+    // `minmax(0, ...)`: a column does not get wider than its share for a long code line.
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;
     counter-reset: step;
+
+    @media (min-width: $columns) {
+      @include panel;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1fr);
+      column-gap: $space-6;
+      padding: $space-6;
+    }
   }
 
   li {
-    // A grid item does not get narrower than its content without this. A long code line
-    // must scroll in its display.
-    min-width: 0;
+    display: grid;
+    align-content: start;
+    // Not `auto`: a long code line must not make the step wider than its column.
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-4;
+    padding-block: $space-6;
     counter-increment: step;
+
+    &:first-child {
+      padding-block-start: 0;
+    }
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+
+    & + & {
+      border-block-start: 1px solid $line;
+    }
+
+    // Three columns. Each step uses the two rows of the list: the sentence and the
+    // example. Thus the three examples start on one line and have one height, also when
+    // one sentence has two lines and the others have one.
+    @media (min-width: $columns) {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      padding-block: 0;
+
+      & + & {
+        border-block-start: 0;
+      }
+    }
   }
 
+  // The number of the step is a plain numeral at the start of the sentence, in a column
+  // of its own: the second line of a sentence starts below the first word, not below
+  // the numeral. The lines of a sentence have almost the same length, so no word is
+  // alone on a line.
   .flow__step {
-    @include letterpress;
-    display: flex;
-    gap: 10px;
-    margin: 0 0 8px;
-    color: $ink-strong;
-    // The height of one line is the height of the number, so the number is on the center
-    // line of the first text line.
-    font: bold 0.9375rem/#{$number} $font-text;
+    display: grid;
+    grid-template-columns: $space-5 minmax(0, 1fr);
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: balance;
 
     &::before {
-      @include dimple($number);
       content: counter(step);
-      flex: none;
-      font-size: 0.8125rem;
-      text-align: center;
+      color: $text-soft;
+      font-variant-numeric: tabular-nums;
     }
   }
 
-  // What the user of an app sees: a light surface with a key.
+  // What the user of the app sees: a screen with one button. It has the frame and the
+  // caption of the code displays next to it, so the three examples are one row of the
+  // same thing.
   .screen {
-    @include inset($key, $key-edge);
-    border-radius: $radius;
-    overflow: hidden;
+    @include display;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    margin: 0;
+
+    figcaption {
+      @include display-caption;
+    }
 
     p {
-      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: $space-5 $space-4;
     }
   }
 
-  .screen__language {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-bottom: 1px solid rgba(#000, 0.16);
-    color: $ink-soft;
-    font: 0.75rem/1.3 $font-ui;
-  }
-
-  .screen__body {
-    display: flex;
-    justify-content: center;
-    padding: 18px 14px;
-  }
-
+  // A neutral button, as large as a button of an app. It is not gold, because the screen
+  // has one gold button, and that one has a function.
   .screen__key {
-    @include letterpress;
-    @include raised($key, $key-edge);
-    padding: 0.45em 1.25em;
+    display: inline-block;
+    padding: $space-3 $space-5;
+    border: 1px solid $line-strong;
     border-radius: $radius;
-    color: $ink-strong;
-    font: bold 0.875rem/1.3 $font-ui;
+    background: $control;
+    font: 600 #{$size-body}/1.25 $font-text;
   }
 
   .flow__note {
-    margin: 14px 0 0;
-    color: $ink-soft;
-    font-size: 0.8125rem;
+    margin-block-start: $space-5;
+    color: $text-faint;
+    font-size: $size-fine;
+    text-align: center;
+    text-wrap: balance;
+
+    // The link is in fine print, so it is not as light as a link in body text. It comes
+    // from the translation, thus it has no scope attribute of this file.
+    :global(a) {
+      color: $text-soft;
+    }
   }
 </style>

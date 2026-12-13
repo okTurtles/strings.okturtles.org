@@ -20,8 +20,10 @@ const siteUrl = (path: string) => new URL(path, Astro.site).href
 //
 //   magick -background none -density 1200 src/assets/mark.svg \
 //     -define icon:auto-resize=32,16 public/favicon.ico
-//   magick -background '#2c2e31' -density 1200 src/assets/mark.svg -resize 124x124 \
+//   magick -background '#0f0f10' -density 1200 src/assets/mark.svg -resize 124x124 \
 //     -gravity center -extent 180x180 -alpha off -depth 8 -strip public/apple-touch-icon.png
+//
+// The background of the second command is `$page` of `src/styles/_tokens.scss`.
 ---
 
 <!doctype html>
@@ -29,6 +31,9 @@ const siteUrl = (path: string) => new URL(path, Astro.site).href
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* The page is dark only. `theme-color` is `$page` of `src/styles/_tokens.scss`. */}
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f0f10" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {/* Chrome takes the .ico and not the SVG if the .ico link has no `sizes`. */}
