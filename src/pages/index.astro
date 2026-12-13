@@ -3,6 +3,7 @@
 // A static site cannot read the Accept-Language header, so a script makes the choice.
 // Without JavaScript, the <noscript> element sends the visitor to the default locale.
 import AlternateLinks from '@/components/AlternateLinks.astro'
+import SocialMeta from '@/components/SocialMeta.astro'
 import { defaultLocale, localePath } from '@/i18n/locales'
 ---
 
@@ -14,6 +15,7 @@ import { defaultLocale, localePath } from '@/i18n/locales'
     <meta name="color-scheme" content="dark" />
     <title>Strings</title>
     <AlternateLinks />
+    <SocialMeta title="Strings" path="/" />
     <script>
       import { getRedirectLocale, localePath } from '@/i18n/locales'
 
