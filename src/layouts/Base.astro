@@ -1,9 +1,10 @@
 ---
 import '@/styles/global.scss'
 import emblem from '@/assets/mark.svg'
+import AlternateLinks from '@/components/AlternateLinks.astro'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
-import { locales, localePath } from '@/i18n/locales'
+import { localePath } from '@/i18n/locales'
 
 interface Props {
   title: string
@@ -41,8 +42,7 @@ const siteUrl = (path: string) => new URL(path, Astro.site).href
     <link rel="icon" href={emblem.src} type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={siteUrl(localePath(locale))} />
-    {locales.map(({ code }) => <link rel="alternate" hreflang={code} href={siteUrl(localePath(code))} />)}
-    <link rel="alternate" hreflang="x-default" href={siteUrl('/')} />
+    <AlternateLinks />
   </head>
   <body>
     <Header />

@@ -2,6 +2,7 @@
 // `/` has no content. It sends the visitor to the page in the language of the browser.
 // A static site cannot read the Accept-Language header, so a script makes the choice.
 // Without JavaScript, the <noscript> element sends the visitor to the default locale.
+import AlternateLinks from '@/components/AlternateLinks.astro'
 import { defaultLocale, localePath } from '@/i18n/locales'
 ---
 
@@ -9,7 +10,10 @@ import { defaultLocale, localePath } from '@/i18n/locales'
 <html lang={defaultLocale.code}>
   <head>
     <meta charset="utf-8" />
+    {/* The canvas of the empty page is dark while the locale page loads. */}
+    <meta name="color-scheme" content="dark" />
     <title>Strings</title>
+    <AlternateLinks />
     <script>
       import { getRedirectLocale, localePath } from '@/i18n/locales'
 
