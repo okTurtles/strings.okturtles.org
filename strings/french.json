@@ -53,8 +53,6 @@
   "Less than 1 KB minified and gzipped.": "Moins de 1 ko minifié et gzippé.",
   "No build plugin.": "Aucun plugin de build.",
   "No keys to invent.": "Aucune clé à inventer.",
-  "The Best Localization For JavaScript": "La meilleure localisation pour JavaScript",
-  "Write your UI text right where it shows up. Translate it later in simple text files.": "Écrivez les textes de votre interface directement là où ils s’affichent. Traduisez-les plus tard dans de simples fichiers texte.",
   "A TypeScript app": "Une application TypeScript",
   "An Astro site": "Un site Astro",
   "Does your project use Strings? Add it to this list with a {a_}pull request{_a}.": "Votre projet utilise Strings ? Ajoutez-le à cette liste en ouvrant une {a_}pull request{_a}.",
@@ -97,5 +95,7 @@
   "Official Vue 3 support": "Prise en charge officielle de Vue 3",
   "Translation files show where each string is used": "Fichier source indiqué pour chaque chaîne",
   "Write UI text where it is shown": "Texte de l’interface écrit là où il s’affiche",
-  "Zero runtime dependencies": "Aucune dépendance à l’exécution"
+  "Zero runtime dependencies": "Aucune dépendance à l’exécution",
+  "The Best Localization For JavaScript": "La meilleure localisation pour JavaScript",
+  "Write your UI text right where it shows up. Translate it later in simple text files.": "Écrivez les textes de votre interface directement là où ils s’affichent. Traduisez-les plus tard dans de simples fichiers texte."
 }

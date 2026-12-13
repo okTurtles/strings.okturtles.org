@@ -53,8 +53,6 @@
   "Less than 1 KB minified and gzipped.": "أقل من 1 كيلوبايت بعد التصغير وضغط gzip.",
   "No build plugin.": "بلا إضافة لأدوات البناء.",
   "No keys to invent.": "بلا مفاتيح تخترعها.",
-  "The Best Localization For JavaScript": "أفضل توطين في JavaScript",
-  "Write your UI text right where it shows up. Translate it later in simple text files.": "اكتب نصوص واجهتك حيث تظهر تماماً. ترجمها لاحقاً في ملفات نصية بسيطة.",
   "A TypeScript app": "تطبيق TypeScript",
   "An Astro site": "موقع Astro",
   "Does your project use Strings? Add it to this list with a {a_}pull request{_a}.": "هل يستخدم مشروعك Strings؟ أضفه إلى هذه القائمة عبر {a_}طلب سحب{_a}.",
@@ -97,5 +95,7 @@
   "Official Vue 3 support": "دعم Vue 3 رسمياً",
   "Translation files show where each string is used": "ملفات ترجمة تبيّن موضع استخدام كل سلسلة نصية",
   "Write UI text where it is shown": "كتابة نصوص الواجهة حيث تظهر",
-  "Zero runtime dependencies": "بلا اعتماديات في وقت التشغيل"
+  "Zero runtime dependencies": "بلا اعتماديات في وقت التشغيل",
+  "The Best Localization For JavaScript": "أفضل توطين في JavaScript",
+  "Write your UI text right where it shows up. Translate it later in simple text files.": "اكتب نصوص واجهتك حيث تظهر تماماً. ترجمها لاحقاً في ملفات نصية بسيطة."
 }

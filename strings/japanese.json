@@ -53,8 +53,6 @@
   "Less than 1 KB minified and gzipped.": "ミニファイして gzip 圧縮した状態で 1 KB 未満です。",
   "No build plugin.": "ビルドプラグインは不要です。",
   "No keys to invent.": "キーを考える必要はありません。",
-  "The Best Localization For JavaScript": "JavaScript のための最高のローカライズ",
-  "Write your UI text right where it shows up. Translate it later in simple text files.": "UI のテキストは、表示されるその場所に書きます。翻訳は、あとからシンプルなテキストファイルで行います。",
   "A TypeScript app": "TypeScript 製のアプリ",
   "An Astro site": "Astro 製のサイト",
   "Does your project use Strings? Add it to this list with a {a_}pull request{_a}.": "プロジェクトで Strings を使っていますか？ {a_}プルリクエスト{_a}でこの一覧に追加してください。",
@@ -97,5 +95,7 @@
   "Official Vue 3 support": "Vue 3 を公式サポート",
   "Translation files show where each string is used": "翻訳ファイルに各文字列の使用箇所を記載",
   "Write UI text where it is shown": "表示される場所に UI のテキストを記述",
-  "Zero runtime dependencies": "ランタイム依存関係ゼロ"
+  "Zero runtime dependencies": "ランタイム依存関係ゼロ",
+  "The Best Localization For JavaScript": "JavaScript のための最高のローカライズ",
+  "Write your UI text right where it shows up. Translate it later in simple text files.": "UI のテキストは、表示されるその場所に書きます。翻訳は、あとからシンプルなテキストファイルで行います。"
 }

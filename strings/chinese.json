@@ -53,8 +53,6 @@
   "Less than 1 KB minified and gzipped.": "压缩并 gzip 后不到 1 KB。",
   "No build plugin.": "无需构建插件。",
   "No keys to invent.": "无需编造任何键。",
-  "The Best Localization For JavaScript": "最好的 JavaScript 本地化方案",
-  "Write your UI text right where it shows up. Translate it later in simple text files.": "界面文案在哪里显示，就直接写在哪里。之后在简单的文本文件里翻译。",
   "A TypeScript app": "TypeScript 应用",
   "An Astro site": "Astro 网站",
   "Does your project use Strings? Add it to this list with a {a_}pull request{_a}.": "你的项目在用 Strings 吗？提交一个 {a_}pull request{_a}，把它加入这个列表。",
@@ -97,5 +95,7 @@
   "Official Vue 3 support": "官方支持 Vue 3",
   "Translation files show where each string is used": "翻译文件标明每个字符串的使用位置",
   "Write UI text where it is shown": "界面文案写在显示的位置",
-  "Zero runtime dependencies": "零运行时依赖"
+  "Zero runtime dependencies": "零运行时依赖",
+  "The Best Localization For JavaScript": "最好的 JavaScript 本地化方案",
+  "Write your UI text right where it shows up. Translate it later in simple text files.": "界面文案在哪里显示，就直接写在哪里。之后在简单的文本文件里翻译。"
 }

@@ -53,8 +53,6 @@
   "Less than 1 KB minified and gzipped.": "최소화하고 gzip으로 압축하면 1KB 미만입니다.",
   "No build plugin.": "빌드 플러그인이 필요 없습니다.",
   "No keys to invent.": "키를 지어낼 필요가 없습니다.",
-  "The Best Localization For JavaScript": "최고의 JavaScript 현지화",
-  "Write your UI text right where it shows up. Translate it later in simple text files.": "UI 텍스트는 표시되는 바로 그 자리에 작성합니다. 번역은 나중에 간단한 텍스트 파일에서 합니다.",
   "A TypeScript app": "TypeScript 앱",
   "An Astro site": "Astro 사이트",
   "Does your project use Strings? Add it to this list with a {a_}pull request{_a}.": "프로젝트에서 Strings를 사용하고 있습니까? {a_}풀 리퀘스트{_a}로 이 목록에 추가해 주십시오.",
@@ -97,5 +95,7 @@
   "Official Vue 3 support": "Vue 3 공식 지원",
   "Translation files show where each string is used": "번역 파일에 각 문자열의 사용 위치 표시",
   "Write UI text where it is shown": "UI 텍스트를 표시되는 자리에 작성",
-  "Zero runtime dependencies": "런타임 의존성 없음"
+  "Zero runtime dependencies": "런타임 의존성 없음",
+  "The Best Localization For JavaScript": "최고의 JavaScript 현지화",
+  "Write your UI text right where it shows up. Translate it later in simple text files.": "UI 텍스트는 표시되는 바로 그 자리에 작성합니다. 번역은 나중에 간단한 텍스트 파일에서 합니다."
 }

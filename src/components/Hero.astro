@@ -11,19 +11,25 @@ import FlowDemo from '@/components/FlowDemo.astro'
 import { installCommand } from '@/data/commands'
 import { gapAfter } from '@/i18n/sentences'
 
+interface Props {
+  // The page translates the two texts, because its `<title>` and description use them too.
+  headline: string
+  lead: string
+}
+
+const { headline, lead } = Astro.props
 const L = useTranslation(Astro.locals.locale)
 const facts = [L('No keys to invent.'), L('No build plugin.'), L('Less than 1 KB minified and gzipped.')]
 
 // The sentences of the lead, in each language. A line of the lead starts with a new
 // sentence when there is room for that (see `.hero__sentences`). Without this, the
 // browser can put the last word of the first sentence at the start of the second line.
-const lead = L('Write your UI text right where it shows up. Translate it later in simple text files.')
 const sentenceParts = new Intl.Segmenter(Astro.locals.locale, { granularity: 'sentence' }).segment(lead)
 const sentences = Array.from(sentenceParts, part => part.segment.trim())
 ---
 
 <section class="hero">
-  <h1>{L('The Best Localization For JavaScript')}</h1>
+  <h1>{headline}</h1>
   <p class="lead hero__sentences">{sentences.map(sentence => <><span>{sentence}</span>{gapAfter(sentence)}</>)}</p>
   <div class="hero__actions">
     <a class="button button--main" href="#get-started">{L('Get started')}</a>

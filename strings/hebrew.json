@@ -53,8 +53,6 @@
   "Less than 1 KB minified and gzipped.": "פחות מ-1 ק״ב אחרי מזעור ודחיסת gzip.",
   "No build plugin.": "בלי תוסף לכלי הבנייה.",
   "No keys to invent.": "בלי להמציא מפתחות.",
-  "The Best Localization For JavaScript": "הלוקליזציה הטובה ביותר ל-JavaScript",
-  "Write your UI text right where it shows up. Translate it later in simple text files.": "כתבו את טקסט הממשק בדיוק במקום שבו הוא מוצג. תרגמו אותו אחר כך בקובצי טקסט פשוטים.",
   "A TypeScript app": "אפליקציית TypeScript",
   "An Astro site": "אתר Astro",
   "Does your project use Strings? Add it to this list with a {a_}pull request{_a}.": "הפרויקט שלכם משתמש ב-Strings? הוסיפו אותו לרשימה הזאת באמצעות {a_}pull request{_a}.",
@@ -97,5 +95,7 @@
   "Official Vue 3 support": "תמיכה רשמית ב-Vue 3",
   "Translation files show where each string is used": "קובצי התרגום מציגים איפה כל מחרוזת בשימוש",
   "Write UI text where it is shown": "כתיבת טקסט הממשק במקום שבו הוא מוצג",
-  "Zero runtime dependencies": "אפס תלויות בזמן ריצה"
+  "Zero runtime dependencies": "אפס תלויות בזמן ריצה",
+  "The Best Localization For JavaScript": "הלוקליזציה הטובה ביותר ל-JavaScript",
+  "Write your UI text right where it shows up. Translate it later in simple text files.": "כתבו את טקסט הממשק בדיוק במקום שבו הוא מוצג. תרגמו אותו אחר כך בקובצי טקסט פשוטים."
 }

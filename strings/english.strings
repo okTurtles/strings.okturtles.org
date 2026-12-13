@@ -198,7 +198,7 @@
 /* components/Footer.astro */
 "Strings is free software from the {a_}okTurtles Foundation{_a}." = "Strings is free software from the {a_}okTurtles Foundation{_a}.";
 
-/* components/Hero.astro, pages/[locale]/index.astro */
+/* pages/[locale]/index.astro */
 "The Best Localization For JavaScript" = "The Best Localization For JavaScript";
 
 /* components/FlowDemo.astro */
@@ -261,7 +261,7 @@
 /* data/comparison.ts */
 "Write UI text where it is shown" = "Write UI text where it is shown";
 
-/* components/Hero.astro, pages/[locale]/index.astro */
+/* pages/[locale]/index.astro */
 "Write your UI text right where it shows up. Translate it later in simple text files." = "Write your UI text right where it shows up. Translate it later in simple text files.";
 
 /* components/Compare.astro */

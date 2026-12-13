@@ -162,12 +162,6 @@
 /* components/Hero.astro */
 "No keys to invent." = "Keine erfundenen Schlüssel.";
 
-/* components/Hero.astro, pages/[locale]/index.astro */
-"The Best Localization For JavaScript" = "Die beste Lokalisierung für JavaScript";
-
-/* components/Hero.astro, pages/[locale]/index.astro */
-"Write your UI text right where it shows up. Translate it later in simple text files." = "Schreibe deine UI-Texte genau dorthin, wo sie erscheinen. Übersetze sie später in einfachen Textdateien.";
-
 /* components/UsedBy.astro */
 "A TypeScript app" = "Eine TypeScript-App";
 
@@ -296,4 +290,10 @@
 
 /* data/comparison.ts */
 "Zero runtime dependencies" = "Keine Laufzeitabhängigkeiten";
+
+/* pages/[locale]/index.astro */
+"The Best Localization For JavaScript" = "Die beste Lokalisierung für JavaScript";
+
+/* pages/[locale]/index.astro */
+"Write your UI text right where it shows up. Translate it later in simple text files." = "Schreibe deine UI-Texte genau dorthin, wo sie erscheinen. Übersetze sie später in einfachen Textdateien.";
 
