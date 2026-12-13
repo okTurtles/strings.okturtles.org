@@ -6,11 +6,11 @@
 // Thus the first screen of a 13-inch Mac (about 790px of the page) shows the three
 // examples of the demo, and the comparison table starts not far below them.
 import { useTranslation } from '@okturtles/strings/astro'
-import CopyButton from '@/components/CopyButton.vue'
+import CommandField from '@/components/CommandField.astro'
 import FlowDemo from '@/components/FlowDemo.astro'
+import { installCommand } from '@/data/commands'
 
 const L = useTranslation(Astro.locals.locale)
-const installCommand = 'npm install @okturtles/strings'
 const facts = [L('No keys to invent.'), L('No build plugin.'), L('Less than 1 KB minified and gzipped.')]
 
 // The sentences of the lead, in each language. A line of the lead starts with a new
@@ -26,14 +26,7 @@ const sentences = Array.from(sentenceParts, part => part.segment.trim())
   <p class="lead hero__sentences">{sentences.map(sentence => <><span>{sentence}</span>{' '}</>)}</p>
   <div class="hero__actions">
     <a class="button button--main" href="#get-started">{L('Get started')}</a>
-    <div class="install">
-      {/* A command is left-to-right, also on a right-to-left page. */}
-      <code dir="ltr">{installCommand}</code>
-      <CopyButton client:idle text={installCommand}>
-        {L('Copy')}
-        <Fragment slot="done">{L('Copied')}</Fragment>
-      </CopyButton>
-    </div>
+    <CommandField class="hero__install" command={installCommand} />
   </div>
   <p class="hero__facts hero__sentences">{facts.map(fact => <><span>{fact}</span>{' '}</>)}</p>
   <FlowDemo />
@@ -87,63 +80,12 @@ const sentences = Array.from(sentenceParts, part => part.segment.trim())
     margin-block-start: $space-6;
   }
 
-  // A field with the height and the corners of the button next to it. The copy key is at
-  // the far end of the field from that button, also on a right-to-left page.
-  .install {
-    display: flex;
-    align-items: center;
-    // Not a padding of the command: the command is a left-to-right box, so its padding
-    // would be on the wrong side on a right-to-left page.
-    gap: $space-4;
-    // The field can get narrower than the command. Then the command scrolls in it.
-    min-width: 0;
-    min-height: 3.25rem;
-    // The copy key has the same space from the three edges of the field.
-    padding-inline: $space-5 $space-2;
-    border: 1px solid $line;
-    border-radius: $radius;
-    background: $surface;
-
-    code {
-      flex: 1;
-      // A narrow screen: the command scrolls, and the copy key stays in view.
-      min-width: 0;
-      overflow-x: auto;
-      font-size: $size-small;
-      white-space: nowrap;
-      // One press selects the full command. This is the way to copy it without JavaScript.
-      user-select: all;
-    }
-
-    // On a right-to-left page the command starts at the padding of the field, not at the
-    // key. The end of a left-to-right box is its right side.
-    &:dir(rtl) code {
-      text-align: end;
-    }
-  }
-
   // A phone: the button and the field have the full width, one below the other. Two
   // controls of different widths in a column look as if they do not go together.
   @media (max-width: $narrow) {
     .button,
-    .install {
+    .hero__install {
       flex: 1 1 100%;
-    }
-
-    .install {
-      gap: $space-3;
-      padding-inline-start: $space-4;
-
-      code {
-        font-size: $size-code;
-      }
-    }
-  }
-
-  // A small phone: the command is smaller, so that it has room in the field.
-  @media (max-width: 359px) {
-    .install code {
-      font-size: $size-fine;
     }
   }
 

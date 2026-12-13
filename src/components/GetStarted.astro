@@ -1,0 +1,120 @@
+---
+// The "Get started" section: the two parts of Strings with their links, then the four
+// steps from the install to a translation, then the main button of this screen. The
+// steps are the workflow in the README of the library.
+import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import CommandField from '@/components/CommandField.astro'
+import { extractorCommands, installCommand } from '@/data/commands'
+import { extractorReleases, extractorRepo, libraryReadme, libraryRepo } from '@/data/links'
+import { code } from '@/i18n/code'
+
+const L = useTranslation(Astro.locals.locale)
+
+const linkTo = (address: string) => `<a href="${address}">`
+// The sentence has two links, so each link has its own two placeholders.
+const parts = { lib_: linkTo(libraryRepo), _lib: '</a>', ext_: linkTo(extractorRepo), _ext: '</a>' }
+
+const call = code("L('...')")
+const element = code('<i18n>...</i18n>')
+const download = { ...LTags('a'), a_: linkTo(extractorReleases) }
+const onLinux = code(extractorCommands.linux)
+const onMac = code(extractorCommands.mac)
+const english = code('strings/english.strings')
+const french = code('strings/french.strings')
+const table = code('strings/french.json')
+
+const mark = L('Put each text of your interface in {L} or in {i18n}.', { L: call, i18n: element })
+const extract = L('Download {a_}the extractor{_a} for Linux or macOS. Run it on your source directory: {linux} or {mac}.', { ...download, linux: onLinux, mac: onMac })
+const translate = L('Copy {english} to a file for each language, for example {french}. Translate the right side of each line. The next run of the extractor writes {json}. Give the library a loader for that file.', { english, french, json: table })
+---
+
+<section id="get-started">
+  <h2>{L('Get started')}</h2>
+  <I18n tag="p" class="lead" is:raw args={parts}>Strings has two parts: a {lib_}library{_lib} for your app, and an {ext_}extractor{_ext} for your source code.</I18n>
+  {/* Safari does not tell a list without numbers as a list, if it has no `role`. */}
+  <ol class="steps" role="list">
+    <li class="step">
+      <h3>{L('Install the library')}</h3>
+      <CommandField class="step__field" command={installCommand} />
+    </li>
+    <li class="step">
+      <h3>{L('Mark your text')}</h3>
+      <p set:html={mark} />
+    </li>
+    <li class="step">
+      <h3>{L('Run the extractor')}</h3>
+      <p set:html={extract} />
+    </li>
+    <li class="step">
+      <h3>{L('Translate')}</h3>
+      <p set:html={translate} />
+    </li>
+  </ol>
+  <p class="more"><a class="button button--main" href={libraryReadme}>{L('Read the documentation')}</a></p>
+</section>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  // Below this width the field and the button have the full width, as in the hero.
+  $narrow: 559px;
+
+  .steps {
+    @include labeled-rows;
+    counter-reset: step;
+  }
+
+  .step {
+    @include labeled-row;
+    // Side by side, the first line of the content is on the line of the title.
+    align-items: baseline;
+    counter-increment: step;
+
+    // The number of the step is a plain numeral in a column of its own, as in the demo of
+    // the hero: the second line of a long title starts below its first word.
+    h3 {
+      display: grid;
+      grid-template-columns: $space-5 minmax(0, 1fr);
+
+      &::before {
+        content: counter(step);
+        color: $text-soft;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    p {
+      // A line of text is not as long as the column of the code samples.
+      max-width: 36em;
+      color: $text-soft;
+    }
+
+    // The translation is HTML from the library, so its code has no scope attribute of
+    // this file.
+    :global(code) {
+      @include sentence-code;
+    }
+  }
+
+  // The field is as wide as its command.
+  .step__field {
+    justify-self: start;
+    max-width: 100%;
+
+    @media (max-width: $narrow) {
+      justify-self: stretch;
+    }
+  }
+
+  .more {
+    margin-block-start: $space-7;
+    text-align: center;
+
+    @media (max-width: $narrow) {
+      .button {
+        display: flex;
+      }
+    }
+  }
+</style>

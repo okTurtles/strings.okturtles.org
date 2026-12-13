@@ -16,6 +16,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `tsconfig.json` | Strict TypeScript, the `@/*` alias for module imports |
 | `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
 | `src/i18n/demo.ts` | The example of the page: one real string of this site and its entry in a `.strings` file |
+| `src/i18n/code.ts` | Code in a translated sentence: the HTML for a placeholder, left-to-right in each language |
 | `src/middleware.ts` | Translation loaders. Loads the table of the page. Sets `Astro.locals.locale` and `langDir` |
 | `src/env.d.ts` | Types of `Astro.locals` |
 | `src/pages/index.astro` | `/`: redirect to the locale of the browser |
@@ -23,20 +24,25 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page: head, header, `<main id="content">`, footer |
 | `src/styles/_tokens.scss` | Colors (four grey surfaces, text greys, gold), fonts, the type scale, the space scale, radii |
-| `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the focus ring |
+| `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the focus ring, rows with a label, code in a sentence |
 | `src/styles/global.scss` | The page background, base type, links, `.button`, the sections and their bands |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
 | `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu |
 | `src/components/LanguageSwitcher.vue` | Island for the language menu: keyboard use, close on outside press |
 | `src/components/Flag.astro` | The flag of a locale: a small raster copy of a `flag-icons` SVG |
 | `src/components/Footer.astro` | The footer: the mark, links to the source and to the translation file, licenses |
-| `src/components/Hero.astro` | The hero: headline, the main button, install command, facts, and the flow demo |
+| `src/components/Hero.astro` | The hero: headline, the main button, the install command (`CommandField`), facts, and the flow demo |
 | `src/components/FlowDemo.astro` | The three steps of the hero: the source line in two forms, its `.strings` entry, the translated button |
 | `src/components/Compare.astro` | `#compare`: the comparison table, with a mark in each cell and a row of totals |
 | `src/components/Why.astro` | `#why`: one button in two ways, then the list of claims |
+| `src/components/Examples.astro` | `#examples`: one row for each parameter of `<i18n>` and `L`. Tabs select the file type, without JavaScript |
+| `src/components/GetStarted.astro` | `#get-started`: the two parts, four numbered steps, the button to the documentation |
+| `src/components/CommandField.astro` | A shell command in a field, with the copy key |
 | `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai). Can mark a text in gold |
 | `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
-| `src/data/links.ts` | External URLs: the repositories, the foundation, a translation file on GitHub |
+| `src/data/links.ts` | External URLs: the repositories, the README, the extractor downloads, the foundation, a translation file on GitHub |
+| `src/data/examples.ts` | The file types and the sample code of the examples section |
+| `src/data/commands.ts` | The shell commands that the page shows: install, extract |
 | `src/data/stringsGrammar.ts` | The syntax of a `.strings` file for the highlighter |
 | `src/data/comparison.ts` | The data of the comparison table: a copy of the table in the README of the library |
 | `src/assets/` | Images that the build processes: the emblem (`mark.svg`) |
@@ -73,6 +79,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - The extractor reads each `<i18n>` and `<I18n>` element in the markup of an `.astro` file, also in an attribute. Make sample code in the frontmatter, or import it from a file outside `src/`.
 - `strings/french.strings` has the translation of "Logout" for the demo on `/en/`. `src/i18n/demo.ts` stops the build if the entry is missing.
 - Show code with `src/components/CodePanel.astro`. Do not add a second highlighter or theme.
+- The tabs of the examples are radio buttons and CSS `:has()`. Keep `$file-types` in `src/components/Examples.astro` the same as `fileTypes` in `src/data/examples.ts`.
+- Put code in a translated sentence with `code()` from `src/i18n/code.ts`, as a placeholder. Style it with the `sentence-code` mixin.
 - The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. In `.astro` markup, each element in an expression is one more level. Divide the expression into steps, and keep a loop in a loop flat (see `src/components/Compare.astro`).
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.
 - A new locale needs its flag import in `src/components/Flag.astro`. The build stops if it is missing.

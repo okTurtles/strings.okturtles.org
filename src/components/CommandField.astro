@@ -1,0 +1,81 @@
+---
+// A shell command in a field, with a key that copies it. The field has the height and
+// the corners of a `.button`, so the two can be one row.
+//
+// The parent sets the place of the field with a class. The scope attribute of the parent
+// comes with that class, so a scoped rule of the parent applies to the field.
+import { useTranslation } from '@okturtles/strings/astro'
+import CopyButton from '@/components/CopyButton.vue'
+
+interface Props {
+  command: string
+  class?: string
+}
+
+const { command, class: className, ...rest } = Astro.props
+const L = useTranslation(Astro.locals.locale)
+---
+
+<div class:list={['command', className]} {...rest}>
+  {/* A command is left-to-right, also on a right-to-left page. */}
+  <code dir="ltr">{command}</code>
+  <CopyButton client:idle text={command}>
+    {L('Copy')}
+    <Fragment slot="done">{L('Copied')}</Fragment>
+  </CopyButton>
+</div>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+
+  // The copy key is at the end of the field, also on a right-to-left page.
+  .command {
+    display: flex;
+    align-items: center;
+    // Not a padding of the command: the command is a left-to-right box, so its padding
+    // would be on the wrong side on a right-to-left page.
+    gap: $space-4;
+    // The field can get narrower than the command. Then the command scrolls in it.
+    min-width: 0;
+    min-height: 3.25rem;
+    // The copy key has the same space from the three edges of the field.
+    padding-inline: $space-5 $space-2;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background: $surface;
+
+    code {
+      flex: 1;
+      // A narrow screen: the command scrolls, and the copy key stays in view.
+      min-width: 0;
+      overflow-x: auto;
+      font-size: $size-small;
+      white-space: nowrap;
+      // One press selects the full command. This is the way to copy it without JavaScript.
+      user-select: all;
+    }
+
+    // On a right-to-left page the command starts at the padding of the field, not at the
+    // key. The end of a left-to-right box is its right side.
+    &:dir(rtl) code {
+      text-align: end;
+    }
+
+    // A phone: the field has less space, and the command is smaller.
+    @media (max-width: 559px) {
+      gap: $space-3;
+      padding-inline-start: $space-4;
+
+      code {
+        font-size: $size-code;
+      }
+    }
+
+    // A small phone: the command is smaller again, so that it has room in the field.
+    @media (max-width: 359px) {
+      code {
+        font-size: $size-fine;
+      }
+    }
+  }
+</style>

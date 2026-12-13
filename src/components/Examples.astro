@@ -1,0 +1,244 @@
+---
+// The "Examples" section: what `L` and `<i18n>` accept. A row is one parameter. It has a
+// title, one sentence, and the same example in each kind of file that has the parameter.
+// The tabs select the kind of file. The last tab shows the entry that the extractor
+// writes for the string of each row.
+//
+// The tabs are radio buttons, and a style rule shows the samples of the selected one
+// (see `$file-types`). Thus the tabs work without JavaScript, the HTML has each sample,
+// and the page does not move when a script starts.
+//
+// The samples are text from `src/data/examples.ts`. The extractor reads each `<i18n>`
+// element in the markup of an `.astro` file, so a sample must not be in the markup here.
+import { useTranslation } from '@okturtles/strings/astro'
+import CodePanel from '@/components/CodePanel.astro'
+import { fileTypes, samples, type ExampleId, type FileTypeId, type Sample, type Samples } from '@/data/examples'
+import { code } from '@/i18n/code'
+
+const L = useTranslation(Astro.locals.locale)
+
+const args = code('args')
+const element = code('<i18n>')
+const namePlaceholder = code('{name}')
+const linkStart = code('{a_}')
+const linkEnd = code('{_a}')
+const firstPlaceholder = code('{0}')
+const component = code('<router-link>')
+const load = code('loadTranslationTable()')
+
+// Each fact is from the README of the library.
+const labels: Record<ExampleId, { title: string, text: string }> = {
+  element: {
+    title: L('No wrapper element'),
+    text: L('{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Each other attribute goes on that element.', { tag: code('tag'), i18n: element })
+  },
+  variable: {
+    title: L('Variables'),
+    text: L('{args} gives a value to each placeholder of the text. The translator puts {placeholder} where the sentence needs it.', { args, placeholder: namePlaceholder })
+  },
+  html: {
+    title: L('HTML in a sentence'),
+    text: L('{LTags} makes two placeholders for a tag: one opens it and one closes it. Thus the translation file has no HTML.', { LTags: code('LTags()') })
+  },
+  link: {
+    title: L('Links'),
+    text: L('A tag can have attributes. The translator sees only {start} and {end}, not the address.', { start: linkStart, end: linkEnd })
+  },
+  positions: {
+    title: L('Values by position'),
+    text: L('{args} can be an array. Then {first} is its first value.', { args, first: firstPlaceholder })
+  },
+  component: {
+    title: L('Components in a sentence'),
+    text: L('With {compile}, Vue 2 compiles the translation as a template. Thus the sentence can have a component such as {component}.', { compile: code('compile'), component })
+  },
+  language: {
+    title: L('One text in a different language'),
+    text: L('{locale} sets the language of one text. Each other text has the language of the page. Load the table of that language first, with {load}.', { locale: code('locale'), load })
+  }
+}
+
+interface Panel extends Sample {
+  type: FileTypeId
+  lang: typeof fileTypes[number]['lang']
+}
+
+interface Row {
+  title: string
+  text: string
+  /** The kinds of file that have a sample of this row, with a space between them. */
+  types: string
+  panels: Panel[]
+}
+
+const rows: Row[] = []
+for (const id of Object.keys(samples) as ExampleId[]) {
+  const ofRow: Samples = samples[id]
+  const panels: Panel[] = []
+  for (const { id: type, lang } of fileTypes) {
+    const sample = ofRow[type]
+    if (sample) panels.push({ type, lang, ...sample })
+  }
+  const types = panels.map(panel => panel.type).join(' ')
+  rows.push({ ...labels[id], types, panels })
+}
+
+const firstType = fileTypes[0].id
+---
+
+<section id="examples" class="examples">
+  <h2>{L('Examples')}</h2>
+  <fieldset class="types">
+    <legend class="visually-hidden">{L('File type')}</legend>
+    {/* A name is left-to-right text on each page: the period of `.strings` stays at its start. */}
+    <div class="tabs">
+      {fileTypes.map(type =>
+        <label class="tab">
+          <input type="radio" name="file-type" value={type.id} checked={type.id === firstType} />
+          <span dir="ltr">{type.name}</span>
+        </label>
+      )}
+    </div>
+  </fieldset>
+  {/* Safari does not tell a list without bullets as a list, if it has no `role`. */}
+  <ul class="rows" role="list">
+    {rows.map(row =>
+      <li class="example" data-types={row.types}>
+        <div class="example__label">
+          <h3>{row.title}</h3>
+          <p set:html={row.text} />
+        </div>
+        <div class="example__code">
+          {row.panels.map(panel =>
+            <div class="variant" data-type={panel.type}>
+              <CodePanel wrap file={panel.file} lang={panel.lang} code={panel.code} />
+            </div>
+          )}
+        </div>
+      </li>
+    )}
+  </ul>
+</section>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  // The ids of the kinds of file. Keep the list the same as `fileTypes` in
+  // `src/data/examples.ts`: a tab that is not in this list shows the samples of each
+  // kind of file.
+  $file-types: js, vue3, vue2, astro, strings;
+  // Below this width a finger uses the tabs (the same width as the menu of the header).
+  $touch: 959px;
+
+  // The group of the tabs. A browser that does not have `:has()` cannot show the samples
+  // of one kind of file. There the tabs are not shown, and each row shows all its samples.
+  .types {
+    display: none;
+    // A `fieldset` is as wide as its content without this.
+    min-width: 0;
+    margin: 0;
+    margin-block-end: $space-6;
+    padding: 0;
+    border: 0;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-1;
+  }
+
+  // A quiet control, as a link of the header. The selected tab has a neutral face.
+  .tab {
+    // For the radio button, which is not shown.
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding-inline: $space-3;
+    border-radius: $radius-small;
+    color: $text-soft;
+    font-size: $size-small;
+    font-weight: 500;
+    cursor: pointer;
+
+    @media (max-width: $touch) {
+      min-height: 44px;
+    }
+
+    // The label is the control that the eye sees. The radio button keeps the keyboard
+    // functions: the Tab key goes to the selected one, and an arrow key selects the next.
+    input {
+      @include visually-hidden;
+    }
+
+    // A touch screen keeps the hover state after a tap.
+    @media (hover: hover) {
+      &:hover {
+        color: $text;
+      }
+    }
+
+    &:has(:checked) {
+      background: $control;
+      color: $text;
+    }
+
+    &:has(:focus-visible) {
+      @include focus-ring;
+    }
+  }
+
+  .rows {
+    @include labeled-rows;
+
+    // A phone: a sample of one line has room in its display.
+    @media (max-width: 479px) {
+      --code-size: #{$size-fine};
+    }
+  }
+
+  .example {
+    @include labeled-row;
+  }
+
+  .example__label {
+    p {
+      // One column: a line of text is not as long as a code display.
+      max-width: 36em;
+      margin-block-start: $space-2;
+      color: $text-soft;
+    }
+
+    // The translation is HTML from the library, so its code has no scope attribute of
+    // this file.
+    :global(code) {
+      @include sentence-code;
+    }
+  }
+
+  // Without `:has()`, the samples of a row are a column.
+  .example__code {
+    display: grid;
+    gap: $space-4;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @supports selector(:has(*)) {
+    .types {
+      display: block;
+    }
+
+    // For the selected kind of file: only its samples, and only the rows that have one.
+    @each $type in $file-types {
+      .examples:has(input[value='#{$type}']:checked) {
+        .variant:not([data-type='#{$type}']),
+        .example:not([data-types~='#{$type}']) {
+          display: none;
+        }
+      }
+    }
+  }
+</style>

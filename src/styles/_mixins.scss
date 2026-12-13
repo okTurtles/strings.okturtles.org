@@ -55,6 +55,44 @@
   box-shadow: 0 16px 40px rgba(#000, 0.5);
 }
 
+// A list of rows. Each row tells one thing: its label, then its content. The hairline
+// above a row makes the rows of the list: a row is nearer to its line than to the row
+// above it. The space between two rows is a gap of the list, so a row that is not shown
+// leaves no space.
+@mixin labeled-rows {
+  display: grid;
+  gap: $space-6;
+  // `minmax(0, ...)`: a row does not get wider than the page for a long code line.
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// A row of that list. On a wide screen the label is a column at the start of the row.
+// Below that width a code sample of one line needs the full width of the page.
+@mixin labeled-row {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-start: $space-6;
+  border-block-start: 1px solid $line;
+
+  @media (min-width: 1120px) {
+    column-gap: $space-7;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+// Code in a sentence has the color of a heading, and no face: a face would put a gap
+// between the code and the period after it. Its line box is not taller than the text, so
+// the lines of the sentence keep one distance.
+@mixin sentence-code {
+  color: $text;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 // Gold has 7.2:1 or more on each grey surface of the page.
 @mixin focus-ring {
   outline: 2px solid $gold;

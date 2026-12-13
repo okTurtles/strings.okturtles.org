@@ -6,6 +6,7 @@
 // from the README of the library.
 import { useTranslation } from '@okturtles/strings/astro'
 import CodePanel from '@/components/CodePanel.astro'
+import { code } from '@/i18n/code'
 import { demoKey, getDemo } from '@/i18n/demo'
 
 const L = useTranslation(Astro.locals.locale)
@@ -22,12 +23,9 @@ const usualTable = (text: string) => JSON.stringify({ nav: { logout: text } }, n
 const stringsTemplate = `<button><i18n>${demoKey}</i18n></button>`
 const stringsEntry = `/* ${templateFile} */\n${demo.pair}`
 
-// Code in a sentence is a placeholder, so a translator cannot change it. The translation
-// goes into the page as HTML.
-const code = (text: string) => `<code>${text}</code>`
 const callWithText = code("L('...')")
 const call = code('L()')
-const element = code('&lt;i18n&gt;...&lt;/i18n&gt;')
+const element = code('<i18n>...</i18n>')
 const missingMark = code('MISSING TRANSLATION')
 
 const claims = [
@@ -210,14 +208,10 @@ const claims = [
       color: $text-soft;
     }
 
-    // Code in a sentence has the color of a heading, and no face: a face would put a
-    // gap between the code and the period after it. Its line box is not taller than the
-    // text, so the lines of the sentence keep one distance. The translation is HTML from
-    // the library, so it has no scope attribute of this file.
+    // The translation is HTML from the library, so its code has no scope attribute of
+    // this file.
     :global(code) {
-      color: $text;
-      line-height: 1;
-      white-space: nowrap;
+      @include sentence-code;
     }
   }
 </style>

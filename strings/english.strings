@@ -3,22 +3,34 @@
 /* components/Why.astro */
 "A string without a translation shows the English text." = "A string without a translation shows the English text.";
 
+/* components/Examples.astro */
+"A tag can have attributes. The translator sees only {start} and {end}, not the address." = "A tag can have attributes. The translator sees only {start} and {end}, not the address.";
+
 /* components/Compare.astro */
 "Checked on {date}" = "Checked on {date}";
 
 /* components/Header.astro */
 "Compare" = "Compare";
 
-/* components/Hero.astro */
+/* components/Examples.astro */
+"Components in a sentence" = "Components in a sentence";
+
+/* components/CommandField.astro */
 "Copied" = "Copied";
 
-/* components/Hero.astro */
+/* components/CommandField.astro */
 "Copy" = "Copy";
+
+/* components/GetStarted.astro */
+"Copy {english} to a file for each language, for example {french}. Translate the right side of each line. The next run of the extractor writes {json}. Give the library a loader for that file." = "Copy {english} to a file for each language, for example {french}. Translate the right side of each line. The next run of the extractor writes {json}. Give the library a loader for that file.";
+
+/* components/GetStarted.astro */
+"Download {a_}the extractor{_a} for Linux or macOS. Run it on your source directory: {linux} or {mac}." = "Download {a_}the extractor{_a} for Linux or macOS. Run it on your source directory: {linux} or {mac}.";
 
 /* components/Why.astro */
 "Each run of the extractor updates the file of each language. It marks new strings as {mark}, and it reports the strings that are not used." = "Each run of the extractor updates the file of each language. It marks new strings as {mark}, and it reports the strings that are not used.";
 
-/* components/Header.astro */
+/* components/Examples.astro, components/Header.astro */
 "Examples" = "Examples";
 
 /* components/Footer.astro */
@@ -45,8 +57,14 @@
 /* data/comparison.ts */
 "Extracts from plain HTML and Pug files" = "Extracts from plain HTML and Pug files";
 
-/* components/Header.astro, components/Hero.astro */
+/* components/Examples.astro */
+"File type" = "File type";
+
+/* components/GetStarted.astro, components/Header.astro, components/Hero.astro */
 "Get started" = "Get started";
+
+/* components/Examples.astro */
+"HTML in a sentence" = "HTML in a sentence";
 
 /* components/Why.astro */
 "Here is one button, translated in two ways." = "Here is one button, translated in two ways.";
@@ -56,6 +74,9 @@
 
 /* components/Footer.astro */
 "Improve this translation" = "Improve this translation";
+
+/* components/GetStarted.astro */
+"Install the library" = "Install the library";
 
 /* components/Header.astro */
 "Language" = "Language";
@@ -72,8 +93,14 @@
 /* components/Footer.astro */
 "Library on GitHub" = "Library on GitHub";
 
+/* components/Examples.astro */
+"Links" = "Links";
+
 /* components/FlowDemo.astro */
 "Logout" = "Logout";
+
+/* components/GetStarted.astro */
+"Mark your text" = "Mark your text";
 
 /* components/Header.astro */
 "Menu" = "Menu";
@@ -108,6 +135,9 @@
 /* components/Why.astro */
 "No special software for translators" = "No special software for translators";
 
+/* components/Examples.astro */
+"No wrapper element" = "No wrapper element";
+
 /* data/comparison.ts */
 "Official Astro support" = "Official Astro support";
 
@@ -126,11 +156,23 @@
 /* components/Why.astro */
 "One extractor" = "One extractor";
 
+/* components/Examples.astro */
+"One text in a different language" = "One text in a different language";
+
 /* components/FlowDemo.astro */
 "Or shorter:" = "Or shorter:";
 
+/* components/GetStarted.astro */
+"Put each text of your interface in {L} or in {i18n}." = "Put each text of your interface in {L} or in {i18n}.";
+
+/* components/GetStarted.astro */
+"Read the documentation" = "Read the documentation";
+
 /* components/Why.astro */
 "Readable source code" = "Readable source code";
+
+/* components/GetStarted.astro */
+"Run the extractor" = "Run the extractor";
 
 /* components/Why.astro */
 "Safe to ship before it is complete" = "Safe to ship before it is complete";
@@ -140,6 +182,9 @@
 
 /* components/Footer.astro */
 "Source of this website" = "Source of this website";
+
+/* components/GetStarted.astro */
+"Strings has two parts: a {lib_}library{_lib} for your app, and an {ext_}extractor{_ext} for your source code." = "Strings has two parts: a {lib_}library{_lib} for your app, and an {ext_}extractor{_ext} for your source code.";
 
 /* components/Footer.astro */
 "Strings is free software from the {a_}okTurtles Foundation{_a}." = "Strings is free software from the {a_}okTurtles Foundation{_a}.";
@@ -171,11 +216,20 @@
 /* components/Compare.astro */
 "Total of {total}" = "Total of {total}";
 
+/* components/GetStarted.astro */
+"Translate" = "Translate";
+
 /* data/comparison.ts */
 "Translation files show where each string is used" = "Translation files show where each string is used";
 
 /* components/Why.astro */
 "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it." = "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it.";
+
+/* components/Examples.astro */
+"Values by position" = "Values by position";
+
+/* components/Examples.astro */
+"Variables" = "Variables";
 
 /* components/Why.astro */
 "Vue 3, Vue 2, and Astro" = "Vue 3, Vue 2, and Astro";
@@ -188,6 +242,9 @@
 
 /* components/Why.astro */
 "With Strings" = "With Strings";
+
+/* components/Examples.astro */
+"With {compile}, Vue 2 compiles the translation as a template. Thus the sentence can have a component such as {component}." = "With {compile}, Vue 2 compiles the translation as a template. Thus the sentence can have a component such as {component}.";
 
 /* data/comparison.ts */
 "Write UI text where it is shown" = "Write UI text where it is shown";
@@ -212,4 +269,19 @@
 
 /* data/comparison.ts */
 "Zero runtime dependencies" = "Zero runtime dependencies";
+
+/* components/Examples.astro */
+"{LTags} makes two placeholders for a tag: one opens it and one closes it. Thus the translation file has no HTML." = "{LTags} makes two placeholders for a tag: one opens it and one closes it. Thus the translation file has no HTML.";
+
+/* components/Examples.astro */
+"{args} can be an array. Then {first} is its first value." = "{args} can be an array. Then {first} is its first value.";
+
+/* components/Examples.astro */
+"{args} gives a value to each placeholder of the text. The translator puts {placeholder} where the sentence needs it." = "{args} gives a value to each placeholder of the text. The translator puts {placeholder} where the sentence needs it.";
+
+/* components/Examples.astro */
+"{locale} sets the language of one text. Each other text has the language of the page. Load the table of that language first, with {load}." = "{locale} sets the language of one text. Each other text has the language of the page. Load the table of that language first, with {load}.";
+
+/* components/Examples.astro */
+"{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Each other attribute goes on that element." = "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Each other attribute goes on that element.";
 
