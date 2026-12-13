@@ -99,7 +99,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Take external URLs from `src/data/links.ts`. Do not write them in components.
 - Import from `src/` with the `@/` alias. The alias is in `tsconfig.json` and in `astro.config.mjs`. Keep the two the same.
 - Run `npm run check` and `npm run build` after each change. The two must pass.
-- npm installs only package versions that are 14 days old or older (`.npmrc`). Do not change this rule. The one exception: `@okturtles/strings` is trusted, and a new version of it can be installed with `--min-release-age=0`.
+- npm installs only package versions that are 14 days old or older (`.npmrc`). Do not change this rule. The one exception: `@okturtles/strings` is trusted, and a new version of it can be installed with `--min-release-age=0`. The rule needs npm 11.10.0 or newer: `engine-strict` in `.npmrc` and `engines` in `package.json` stop an older npm.
 
 ## Documentation
 
