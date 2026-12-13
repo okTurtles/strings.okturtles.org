@@ -1,4 +1,4 @@
-// Shell commands that more than one part of the page shows or names.
+// The shell commands that the page shows.
 
 export const installCommand = 'npm install @okturtles/strings'
 

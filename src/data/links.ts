@@ -1,4 +1,4 @@
-// Addresses outside this site that more than one component uses.
+// Each address outside this site. Components take their URLs from here, not from literals.
 
 export const libraryRepo = 'https://github.com/okTurtles/strings-js'
 export const extractorRepo = 'https://github.com/okTurtles/strings'

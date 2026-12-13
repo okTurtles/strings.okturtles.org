@@ -3,7 +3,8 @@
 // library, and with Strings. The displays of the two ways have one look. The Strings way
 // has the gold mark of the hero, and it has fewer displays: that half is shorter,
 // because it has less to show. Then the section lists the claims. Each claim is a fact
-// from the README of the library.
+// from the README of the library, the README of the extractor, or the report that the
+// extractor prints.
 import { useTranslation } from '@okturtles/strings/astro'
 import CodePanel from '@/components/CodePanel.astro'
 import { code } from '@/i18n/code'
@@ -13,7 +14,8 @@ const L = useTranslation(Astro.locals.locale)
 const demo = await getDemo(Astro.locals.locale)
 
 // The extractor reads each `<i18n>` element in the markup below, also in an attribute. It
-// does not read the frontmatter, so the sample texts are here.
+// reads `L('...')` calls in the frontmatter, but not text in a quoted string or a template
+// literal there, so the sample texts are here.
 const templateFile = 'components/NavBar.vue'
 const usualTemplate = "<button>{{ t('nav.logout') }}</button>"
 // The Vue grammars of the highlighter do not read the expression in `{{ }}`. The Angular

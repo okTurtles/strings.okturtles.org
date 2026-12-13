@@ -3,8 +3,8 @@
 //
 // The flag files of the `flag-icons` package are SVG, and some are large: the flag of
 // Spain is 81 KB, because of its coat of arms. At this size a raster copy is smaller than
-// 1 KB. The build makes one copy for each pixel density (see `image` in
-// `astro.config.mjs`).
+// 1 KB. The build makes one copy for each pixel density in `densities` below. Astro
+// processes an SVG source only with `image.dangerouslyProcessSVG` in `astro.config.mjs`.
 import { Image } from 'astro:assets'
 import br from 'flag-icons/flags/4x3/br.svg'
 import cn from 'flag-icons/flags/4x3/cn.svg'
