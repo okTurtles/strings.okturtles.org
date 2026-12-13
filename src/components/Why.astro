@@ -31,7 +31,7 @@ const missingMark = code('MISSING TRANSLATION')
 const claims = [
   {
     title: L('Readable source code'),
-    text: L('The text stays where it is shown. You only mark it with {L} or {i18n}. That one habit is all.', { L: callWithText, i18n: element })
+    text: L('The text stays where it is shown. You only mark it with {L} or {i18n}.', { L: callWithText, i18n: element })
   },
   {
     title: L('No keys'),
@@ -39,7 +39,7 @@ const claims = [
   },
   {
     title: L('No build plugin'),
-    text: L('No compiler, macro, or bundler plugin. Strings works with each build system, or with none.')
+    text: L('No compiler, macro, or bundler plugin. Strings works with any build system, or with none.')
   },
   {
     title: L('Less than 1 KB'),
@@ -50,7 +50,7 @@ const claims = [
     text: L('One binary reads the whole codebase: JavaScript, Flow, TypeScript, Vue with HTML or Pug templates, HTML, Pug, and Astro.')
   },
   {
-    title: L('Language files that stay current'),
+    title: L('Translation files that stay current'),
     text: L('Each run of the extractor updates the file of each language. It marks new strings as {mark}, and it reports the strings that are not used.', { mark: missingMark })
   },
   {

@@ -30,7 +30,7 @@ const load = code('loadTranslationTable()')
 const labels: Record<ExampleId, { title: string, text: string }> = {
   element: {
     title: L('No wrapper element'),
-    text: L('{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Each other attribute goes on that element.', { tag: code('tag'), i18n: element })
+    text: L('{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element.', { tag: code('tag'), i18n: element })
   },
   variable: {
     title: L('Variables'),
@@ -54,7 +54,7 @@ const labels: Record<ExampleId, { title: string, text: string }> = {
   },
   language: {
     title: L('One text in a different language'),
-    text: L('{locale} sets the language of one text. Each other text has the language of the page. Load the table of that language first, with {load}.', { locale: code('locale'), load })
+    text: L('{locale} sets the language of one text. All other text has the language of the page. Load the table of that language first, with {load}.', { locale: code('locale'), load })
   }
 }
 

@@ -88,12 +88,12 @@ const translate = L('Copy {english} to a file for each language, for example {fr
       // A line of text is not as long as the column of the code samples.
       max-width: 36em;
       color: $text-soft;
-    }
 
-    // The translation is HTML from the library, so its code has no scope attribute of
-    // this file.
-    :global(code) {
-      @include sentence-code;
+      // The translation is HTML from the library, so its code has no scope attribute of
+      // this file. Only code in a sentence: the command of step 1 has its own style.
+      :global(code) {
+        @include sentence-code;
+      }
     }
   }
 

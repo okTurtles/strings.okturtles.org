@@ -91,9 +91,6 @@
 "Language" = "Language";
 
 /* components/Why.astro */
-"Language files that stay current" = "Language files that stay current";
-
-/* components/Why.astro */
 "Less than 1 KB" = "Less than 1 KB";
 
 /* components/Hero.astro */
@@ -127,7 +124,7 @@
 "No compiler, macro, or bundler plugin" = "No compiler, macro, or bundler plugin";
 
 /* components/Why.astro */
-"No compiler, macro, or bundler plugin. Strings works with each build system, or with none." = "No compiler, macro, or bundler plugin. Strings works with each build system, or with none.";
+"No compiler, macro, or bundler plugin. Strings works with any build system, or with none." = "No compiler, macro, or bundler plugin. Strings works with any build system, or with none.";
 
 /* components/Why.astro */
 "No keys" = "No keys";
@@ -211,7 +208,7 @@
 "The library is less than 1 KB minified and gzipped. It has zero runtime dependencies." = "The library is less than 1 KB minified and gzipped. It has zero runtime dependencies.";
 
 /* components/Why.astro */
-"The text stays where it is shown. You only mark it with {L} or {i18n}. That one habit is all." = "The text stays where it is shown. You only mark it with {L} or {i18n}. That one habit is all.";
+"The text stays where it is shown. You only mark it with {L} or {i18n}." = "The text stays where it is shown. You only mark it with {L} or {i18n}.";
 
 /* components/Why.astro */
 "The usual way" = "The usual way";
@@ -233,6 +230,9 @@
 
 /* data/comparison.ts */
 "Translation files show where each string is used" = "Translation files show where each string is used";
+
+/* components/Why.astro */
+"Translation files that stay current" = "Translation files that stay current";
 
 /* components/Why.astro */
 "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it." = "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it.";
@@ -292,8 +292,8 @@
 "{args} gives a value to each placeholder of the text. The translator puts {placeholder} where the sentence needs it." = "{args} gives a value to each placeholder of the text. The translator puts {placeholder} where the sentence needs it.";
 
 /* components/Examples.astro */
-"{locale} sets the language of one text. Each other text has the language of the page. Load the table of that language first, with {load}." = "{locale} sets the language of one text. Each other text has the language of the page. Load the table of that language first, with {load}.";
+"{locale} sets the language of one text. All other text has the language of the page. Load the table of that language first, with {load}." = "{locale} sets the language of one text. All other text has the language of the page. Load the table of that language first, with {load}.";
 
 /* components/Examples.astro */
-"{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Each other attribute goes on that element." = "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Each other attribute goes on that element.";
+"{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element." = "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element.";
 

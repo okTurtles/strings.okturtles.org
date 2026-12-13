@@ -49,6 +49,9 @@ const L = useTranslation(Astro.locals.locale)
       // A narrow screen: the command scrolls, and the copy key stays in view.
       min-width: 0;
       overflow-x: auto;
+      // The command starts at the padding of the field, also in a parent that has its
+      // text in the center.
+      text-align: start;
       font-size: $size-small;
       white-space: nowrap;
       // One press selects the full command. This is the way to copy it without JavaScript.
@@ -71,8 +74,9 @@ const L = useTranslation(Astro.locals.locale)
       }
     }
 
-    // A small phone: the command is smaller again, so that it has room in the field.
-    @media (max-width: 359px) {
+    // A small phone: the command is smaller again. From 348 px it has room in the field
+    // at this size, thus also at 360 px, the most common width of an Android phone.
+    @media (max-width: 374px) {
       code {
         font-size: $size-fine;
       }
