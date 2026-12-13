@@ -34,9 +34,14 @@ function onKeydown (event: KeyboardEvent) {
 
 // A language link goes to the top of the page. With the `#section` of this page added,
 // the visitor stays at the same section in the other language.
-function keepSection (event: MouseEvent) {
+// The menu closes before the browser follows the link. The link to the current language
+// with the same `#section` only scrolls the page, and the back/forward cache gives back
+// a page as the visitor left it, so the menu would stay open in the two cases.
+function followLanguageLink (event: MouseEvent) {
   const link = (event.target as Element).closest('a')
-  if (link) link.hash = location.hash
+  if (!link) return
+  link.hash = location.hash
+  menu.value!.open = false
 }
 
 // `focusin` closes the menu when the Tab key moves the focus out of it. A `focusout`
@@ -54,7 +59,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <details ref="menu" class="switcher" @keydown="onKeydown" @click="keepSection">
+  <details ref="menu" class="switcher" @keydown="onKeydown" @click="followLanguageLink">
     <summary class="switcher__button">
       <slot name="current" />
       <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
