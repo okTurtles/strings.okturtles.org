@@ -11,7 +11,7 @@
 // dark Mac app. The page has no texture and almost no shadows: a step of grey shows that
 // one surface is above another, and a hairline makes its edge exact.
 $page: #0f0f10; // Keep the `theme-color` in `src/layouts/Base.astro` the same.
-$band: #171718; // Each second section of the page, and the footer.
+$band: #171718; // Each second section of the page.
 $surface: #202022; // A panel, a field, a menu. Each second row of a table.
 $control: #2a2a2c; // A neutral control. The column of a table that stands out.
 $control-hover: #343437;

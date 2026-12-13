@@ -37,15 +37,16 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/components/Why.astro` | `#why`: one button in two ways, then the list of claims |
 | `src/components/Examples.astro` | `#examples`: one row for each parameter of `<i18n>` and `L`. Tabs select the file type, without JavaScript |
 | `src/components/GetStarted.astro` | `#get-started`: the two parts, four numbered steps, the button to the documentation |
+| `src/components/UsedBy.astro` | `#used-by`: one plate with a logo for each project that uses Strings |
 | `src/components/CommandField.astro` | A shell command in a field, with the copy key |
 | `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai). Can mark a text in gold |
 | `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
-| `src/data/links.ts` | External URLs: the repositories, the README, the extractor downloads, the foundation, a translation file on GitHub |
+| `src/data/links.ts` | External URLs: the repositories, the README, the extractor downloads, the foundation, a translation file on GitHub, the projects that use Strings |
 | `src/data/examples.ts` | The file types and the sample code of the examples section |
 | `src/data/commands.ts` | The shell commands that the page shows: install, extract |
 | `src/data/stringsGrammar.ts` | The syntax of a `.strings` file for the highlighter |
 | `src/data/comparison.ts` | The data of the comparison table: a copy of the table in the README of the library |
-| `src/assets/` | Images that the build processes: the emblem (`mark.svg`) |
+| `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the logos of the projects that use Strings |
 | `public/` | Raster copies of the emblem for the site icon |
 
 ## Commands
@@ -71,10 +72,12 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 - Mark each user-visible string with `L('...')` or `<I18n>...</I18n>` from `@okturtles/strings`. Do not mark text that is the same in all languages (brand names, package names).
 - In `.astro` files, get the translate function with `const L = useTranslation(Astro.locals.locale)`. The `L` export of the library gives English only on this site.
-- Take colors, fonts, sizes, spaces, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page is dark and has two color families: neutral grey and gold. Do not add a third.
+- Take colors, fonts, sizes, spaces, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page is dark and has two color families: neutral grey and gold. Do not add a third. A flag and the logo of another project keep their colors.
 - Gold is the one accent. It shows the main button of a screen, the focus, the Strings column of the table, and a marked text in code. Do not use it for decoration.
 - No text is smaller than `$size-fine`. Each margin, padding, and gap is a `$space-*` step.
 - Do not put comments in the SVG files of `src/assets/`. The visitor downloads them as they are.
+- The logo of a project in `src/assets/` must be clear on a dark surface. Use the light version of the logo, not a white plate.
+- The sections of the page are bands in turn, and the footer has the color of the page. Keep the count of the sections even, or change the footer.
 - Run the extractor after each change of user-visible text, and commit `strings/`. Do not edit the `.json` files.
 - The extractor reads each `<i18n>` and `<I18n>` element in the markup of an `.astro` file, also in an attribute. Make sample code in the frontmatter, or import it from a file outside `src/`.
 - `strings/french.strings` has the translation of "Logout" for the demo on `/en/`. `src/i18n/demo.ts` stops the build if the entry is missing.

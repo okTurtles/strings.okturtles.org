@@ -1,0 +1,139 @@
+---
+// The "Projects that use Strings" section: one plate for each project, with its logo, its
+// address, and what the project is. The address is the title of the plate, and the link.
+//
+// To add a project: put its logo in `src/assets/` (a version that is clear on a dark
+// surface, without comments), put its address in `src/data/links.ts`, and add a line to
+// `projects`.
+//
+// The two logos are from the repositories of Group Income. `group-income.svg` is the logo
+// of the website with the letter colors of its light version: the source file has dark
+// letters. `group-income-app.svg` is the icon of the app, not changed.
+import I18n, { LTags, useTranslation } from '@okturtles/strings/astro'
+import groupIncomeAppIcon from '@/assets/group-income-app.svg'
+import groupIncomeLogo from '@/assets/group-income.svg'
+import { groupIncomeApp, groupIncomeSite, sitePulls } from '@/data/links'
+
+const L = useTranslation(Astro.locals.locale)
+
+// `name` is the text of the logo for a screen reader. A brand name has no translation.
+// `logoHeight` is the height of the logo on the plate. A logo with a name is a wide
+// picture, and an icon is a square, so one height for the two gives a very large name or
+// a very small icon. Keep each height at or below `$logo-row` in the styles.
+const projects = [
+  { name: 'Group Income', logo: groupIncomeLogo, logoHeight: 48, address: groupIncomeSite, kind: L('An Astro site') },
+  { name: 'Group Income', logo: groupIncomeAppIcon, logoHeight: 64, address: groupIncomeApp, kind: L('A TypeScript app') }
+]
+
+const pulls = { ...LTags('a'), a_: `<a href="${sitePulls}">` }
+---
+
+<section id="used-by">
+  <h2>{L('Projects that use Strings')}</h2>
+  {/* Safari does not tell a list without bullets as a list, if it has no `role`. */}
+  <ul class="plates" role="list">
+    {projects.map(item => (
+      <li class="plate">
+        <img
+          src={item.logo.src}
+          width={Math.round(item.logo.width * item.logoHeight / item.logo.height)}
+          height={item.logoHeight}
+          alt={item.name}
+          loading="lazy"
+          decoding="async"
+        />
+        <h3><a href={item.address}>{new URL(item.address).hostname}</a></h3>
+        <p>{item.kind}</p>
+      </li>
+    ))}
+  </ul>
+  <I18n tag="p" class="add" is:raw args={pulls}>Does your project use Strings? Add it to this list with a {a_}pull request{_a}.</I18n>
+</section>
+
+<style lang="scss">
+  @use '@/styles/tokens' as *;
+  @use '@/styles/mixins' as *;
+
+  // From this width the plates are side by side.
+  $pair: 640px;
+  // The height of the tallest logo.
+  $logo-row: 64px;
+
+  // The plates are a group in the center of the page, as the heading above them. A plate
+  // is not much wider than a logo with a name: a plate of the full column would be an
+  // empty surface with a small picture.
+  .plates {
+    display: grid;
+    gap: $space-5;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $pair) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  // The logo is in the middle of a row of one height. Thus the addresses of the plates
+  // are on one line, also when the logos have different heights.
+  .plate {
+    @include panel;
+    position: relative;
+    display: grid;
+    grid-template-rows: $logo-row;
+    justify-items: center;
+    padding: $space-6 $space-5;
+    text-align: center;
+
+    // The edge tells that the full plate is the target.
+    @media (hover: hover) {
+      &:hover {
+        border-color: $line-strong;
+      }
+    }
+
+    img {
+      align-self: center;
+      // A small phone: the logo with the name is wider than the plate.
+      max-width: 100%;
+      height: auto;
+    }
+
+    h3 {
+      margin-block: $space-5 $space-1;
+    }
+
+    p {
+      color: $text-soft;
+    }
+  }
+
+  // The link is the address, so its name for a screen reader is short. Its `::after`
+  // covers the plate with its edge: a press at each point of the plate opens the link,
+  // and the focus ring goes around the plate.
+  .plate a {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: $radius-large;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @include focus-ring;
+      }
+    }
+  }
+
+  .add {
+    margin-block-start: $space-7;
+    color: $text-soft;
+    text-align: center;
+    text-wrap: balance;
+  }
+</style>

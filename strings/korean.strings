@@ -168,6 +168,18 @@
 /* MISSING TRANSLATION - components/Hero.astro, pages/[locale]/index.astro */
 "Write your UI text right where it shows up. Translate it later in simple text files." = "Write your UI text right where it shows up. Translate it later in simple text files.";
 
+/* MISSING TRANSLATION - components/UsedBy.astro */
+"A TypeScript app" = "A TypeScript app";
+
+/* MISSING TRANSLATION - components/UsedBy.astro */
+"An Astro site" = "An Astro site";
+
+/* MISSING TRANSLATION - components/UsedBy.astro */
+"Does your project use Strings? Add it to this list with a {a_}pull request{_a}." = "Does your project use Strings? Add it to this list with a {a_}pull request{_a}.";
+
+/* MISSING TRANSLATION - components/UsedBy.astro */
+"Projects that use Strings" = "Projects that use Strings";
+
 /* MISSING TRANSLATION - components/Why.astro */
 "A string without a translation shows the English text." = "A string without a translation shows the English text.";
 

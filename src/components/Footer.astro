@@ -31,11 +31,11 @@ const linkTo = (address: string) => ({ ...LTags('a'), a_: `<a href="${address}">
   @use '@/styles/tokens' as *;
   @use '@/styles/mixins' as *;
 
-  // The footer is the last band of the page.
+  // The last section of the page is a band. The footer has the color of the page, so the
+  // step of grey shows where that section ends.
   .footer {
     @include column;
     padding-block: $space-8;
-    background: $band;
   }
 
   .footer__top {
