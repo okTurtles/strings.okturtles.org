@@ -25,9 +25,15 @@ interface Props {
   wrap?: boolean
   /** Texts of the code that get a gold mark, each time that they occur. */
   marks?: string[]
+  /**
+   * Texts of the code that are in the language of the page, such as the text of a
+   * comment. Each gets the direction of its own letters, so a right-to-left text reads
+   * correctly in the left-to-right code.
+   */
+  prose?: string[]
 }
 
-const { file, code, lang, wrap = false, marks = [] } = Astro.props
+const { file, code, lang, wrap = false, marks = [], prose = [] } = Astro.props
 
 // The places of `text` in `source`.
 function occurrences (source: string, text: string) {
@@ -40,22 +46,32 @@ function occurrences (source: string, text: string) {
   return found
 }
 
+// Each place of each text in `source`, as a decoration of Shiki with these properties.
+function decorations (source: string, texts: string[], properties: Record<string, string>) {
+  return [...new Set(texts)].flatMap(text => occurrences(source, text).map(place => ({ ...place, properties })))
+}
+
 // The `Code` component has no prop for the decorations of Shiki, so a transformer adds
-// them before Shiki reads the code. Shiki puts each range in a `span.marked`. It stops
-// the build when two ranges cross, thus a range that starts in an earlier one is left out.
+// them before Shiki reads the code. Shiki puts each range in a `span` with the properties
+// of the range. It stops the build when two ranges cross, thus a range that starts in an
+// earlier one is left out.
+//
+// `dir="auto"` makes a text a unit with the direction of its first letter. Without it, a
+// Hebrew or Arabic comment that ends with a colon shows the colon before its first word.
 // https://shiki.style/guide/decorations#use-decorations-in-transformers
 const marker: Transformer = {
   name: 'marks',
   preprocess (source, options) {
-    const ranges = [...new Set(marks)]
-      .flatMap(text => occurrences(source, text))
-      .sort((a, b) => a.start - b.start)
+    const ranges = [
+      ...decorations(source, marks, { class: 'marked' }),
+      ...decorations(source, prose, { dir: 'auto' })
+    ].sort((a, b) => a.start - b.start)
     let free = 0
     options.decorations ||= []
-    for (const { start, end } of ranges) {
-      if (start < free) continue
-      options.decorations.push({ start, end, properties: { class: 'marked' } })
-      free = end
+    for (const range of ranges) {
+      if (range.start < free) continue
+      options.decorations.push(range)
+      free = range.end
     }
   }
 }

@@ -17,14 +17,14 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
 | `src/i18n/demo.ts` | The example of the page: one real string of this site and its entry in a `.strings` file |
 | `src/i18n/code.ts` | Code in a translated sentence: the HTML for a placeholder, left-to-right in each language |
-| `src/middleware.ts` | Translation loaders. Loads the table of the page. Sets `Astro.locals.locale` and `langDir` |
+| `src/middleware.ts` | Translation loaders: each checks the placeholders of its translations. Loads the table of the page. Sets `Astro.locals.locale` and `langDir` |
 | `src/env.d.ts` | Types of `Astro.locals` |
 | `src/pages/index.astro` | `/`: redirect to the locale of the browser |
 | `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page: head, header, `<main id="content">`, footer |
 | `src/styles/_tokens.scss` | Colors (four grey surfaces, text greys, gold), fonts, the type scale, the space scale, radii |
-| `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the focus ring, rows with a label, code in a sentence |
+| `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the focus ring, rows with a label, code in a sentence, the line breaks of a short text |
 | `src/styles/global.scss` | The page background, base type, links, `.button`, the sections and their bands |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
 | `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu |
@@ -39,7 +39,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/components/GetStarted.astro` | `#get-started`: the two parts, four numbered steps, the button to the documentation |
 | `src/components/UsedBy.astro` | `#used-by`: one plate with a logo for each project that uses Strings |
 | `src/components/CommandField.astro` | A shell command in a field, with the copy key |
-| `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai). Can mark a text in gold |
+| `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai). Can mark a text in gold, and give a text of the page language its direction |
 | `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
 | `src/data/links.ts` | External URLs: the repositories, the README, the extractor downloads, the foundation, a translation file on GitHub, the projects that use Strings |
 | `src/data/examples.ts` | The file types and the sample code of the examples section |
@@ -84,6 +84,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Show code with `src/components/CodePanel.astro`. Do not add a second highlighter or theme.
 - The tabs of the examples are radio buttons and CSS `:has()`. Keep `$file-types` in `src/components/Examples.astro` the same as `fileTypes` in `src/data/examples.ts`.
 - Put code in a translated sentence with `code()` from `src/i18n/code.ts`, as a placeholder. Style it with the `sentence-code` mixin.
+- A translation must have each placeholder of its English text. The loaders in `src/middleware.ts` stop the build if one is missing.
+- Do not put direction marks or other invisible characters in a translation. Correct the direction in the markup: the `dir` attribute, or the `prose` prop of `CodePanel.astro`.
+- Give a short text with balanced lines the `balanced` mixin, not `text-wrap: balance`. The mixin has the line break rule of Japanese.
 - The extractor (v2.3.2 for Linux) stops with exit code 139 and no message when a TypeScript expression has 8 or more levels of nesting. In `.astro` markup, each element in an expression is one more level. Divide the expression into steps, and keep a loop in a loop flat (see `src/components/Compare.astro`).
 - Localization uses `@okturtles/strings`. Do not use the `i18n` routing option of Astro.
 - A new locale needs its flag import in `src/components/Flag.astro`. The build stops if it is missing.

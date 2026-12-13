@@ -44,7 +44,7 @@ const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFil
   <ol role="list">
     <li>
       <p class="flow__step">{L('You write the text where it is shown.')}</p>
-      <CodePanel wrap file={sourceFile} lang="astro" code={sourceLines} marks={[demoKey]} />
+      <CodePanel wrap file={sourceFile} lang="astro" code={sourceLines} marks={[demoKey]} prose={[shorter]} />
     </li>
     <li>
       <p class="flow__step">{L('The extractor puts it in a text file. A translator fills in the right side.')}</p>
@@ -158,7 +158,7 @@ const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFil
     grid-template-columns: $space-5 minmax(0, 1fr);
     font-weight: 600;
     line-height: 1.4;
-    text-wrap: balance;
+    @include balanced;
 
     &::before {
       content: counter(step);
@@ -203,7 +203,7 @@ const fileLink = { ...LTags('a'), a_: `<a href="${stringsFileUrl(demo.stringsFil
     color: $text-faint;
     font-size: $size-fine;
     text-align: center;
-    text-wrap: balance;
+    @include balanced;
 
     // The link is in fine print, so it is not as light as a link in body text. It comes
     // from the translation, thus it has no scope attribute of this file.

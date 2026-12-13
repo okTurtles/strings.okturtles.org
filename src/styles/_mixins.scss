@@ -22,6 +22,24 @@
   }
 }
 
+// The line breaks of a short text: a headline, a label. Japanese has no spaces between
+// its words, so the browser breaks a line at each letter, also in a word. With this rule
+// a line breaks between two phrases. Long text keeps the usual rule: its lines have one
+// length. Only Chrome knows `auto-phrase`. Other browsers keep their rule.
+@mixin phrase-lines {
+  &:lang(ja) {
+    word-break: auto-phrase;
+    // A phrase that is longer than the line breaks.
+    overflow-wrap: break-word;
+  }
+}
+
+// A short text with lines of almost the same length: a headline, a lead, a note.
+@mixin balanced {
+  text-wrap: balance;
+  @include phrase-lines;
+}
+
 // A panel: a surface above the page. A large picture of the product is on a panel.
 @mixin panel {
   border: 1px solid $line;

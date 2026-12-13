@@ -119,6 +119,9 @@ const date = `<time datetime="${checkedOn}">${dateFormat.format(new Date(checked
     text-align: start;
     // A long word (German) breaks. If not, it is below the marks of the next column.
     overflow-wrap: break-word;
+    // No single word on the last line, as in a paragraph.
+    text-wrap: pretty;
+    @include phrase-lines;
 
     // A narrow column: a long word breaks at a syllable, where the language has rules
     // for that.

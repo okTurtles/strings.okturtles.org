@@ -19,16 +19,20 @@ const facts = [L('No keys to invent.'), L('No build plugin.'), L('Less than 1 KB
 const lead = L('Write your UI text right where it shows up. Translate it later in simple text files.')
 const sentenceParts = new Intl.Segmenter(Astro.locals.locale, { granularity: 'sentence' }).segment(lead)
 const sentences = Array.from(sentenceParts, part => part.segment.trim())
+
+// The space after a sentence. A full stop of Chinese or Japanese has its own space: its
+// glyph is as wide as a letter, and the mark is at the start of the glyph.
+const gapAfter = (sentence: string) => /[。！？]$/.test(sentence) ? '' : ' '
 ---
 
 <section class="hero">
   <h1>{L('The Best Localization For JavaScript')}</h1>
-  <p class="lead hero__sentences">{sentences.map(sentence => <><span>{sentence}</span>{' '}</>)}</p>
+  <p class="lead hero__sentences">{sentences.map(sentence => <><span>{sentence}</span>{gapAfter(sentence)}</>)}</p>
   <div class="hero__actions">
     <a class="button button--main" href="#get-started">{L('Get started')}</a>
     <CommandField class="hero__install" command={installCommand} />
   </div>
-  <p class="hero__facts hero__sentences">{facts.map(fact => <><span>{fact}</span>{' '}</>)}</p>
+  <p class="hero__facts hero__sentences">{facts.map(fact => <><span>{fact}</span>{gapAfter(fact)}</>)}</p>
   <FlowDemo />
 </section>
 
@@ -96,6 +100,6 @@ const sentences = Array.from(sentenceParts, part => part.segment.trim())
     margin-block-start: $space-4;
     color: $text-faint;
     font-size: $size-small;
-    text-wrap: balance;
+    @include balanced;
   }
 </style>

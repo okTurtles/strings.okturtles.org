@@ -15,10 +15,13 @@ export function getStaticPaths () {
 
 const L = useTranslation(Astro.locals.locale)
 const headline = L('The Best Localization For JavaScript')
+// A browser tab and a search result give a title the direction of its first letter. Thus
+// a right-to-left title starts with the translated text, not with the Latin name.
+const title = Astro.locals.langDir === 'rtl' ? `${headline} – Strings` : `Strings – ${headline}`
 ---
 
 <Base
-  title={`Strings – ${headline}`}
+  title={title}
   description={L('Write your UI text right where it shows up. Translate it later in simple text files.')}
 >
   <Hero />
