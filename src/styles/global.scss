@@ -127,7 +127,11 @@ dd {
 // in light text. It becomes gold below the pointer.
 a {
   color: $text;
-  text-decoration: underline rgba($text, 0.35) 1px;
+  // Longhands: Safari before 26.2 drops a `text-decoration` shorthand that has a color or a
+  // thickness, and then draws the underline in the full text color.
+  text-decoration-line: underline;
+  text-decoration-color: rgba($text, 0.35);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 
   // A touch screen keeps the hover state after a tap.
