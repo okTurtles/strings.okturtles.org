@@ -3,8 +3,8 @@
 // the code with the Monokai theme, so the page sends no highlighter to the browser.
 //
 // The extractor reads each `<i18n>` element in the markup of an `.astro` file, also in an
-// attribute. Thus make the `code` text in the frontmatter of the parent, or import it from
-// a file outside `src/`.
+// attribute. Thus keep the `code` text out of the markup: put it in a string in the
+// frontmatter of the parent, or in a `.ts` file (see `src/data/examples.ts`).
 //
 // A parent can set the size of the code with the custom property `--code-size`.
 import { Code } from 'astro:components'

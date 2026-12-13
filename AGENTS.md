@@ -59,7 +59,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `npm run build` | Build the site to `dist/` |
 | `npm run check` | Check the types: `astro check` for `.astro` files, `vue-tsc` for `.vue` files |
 | `npm run preview` | Serve the built site |
-| `strings.linux src/` (macOS: `./strings.mac src/`) | Extract the strings and update `strings/` |
+| `./strings.linux src/` (macOS: `./strings.mac src/`) | Extract the strings and update `strings/` |
 
 ## Development
 
@@ -76,13 +76,13 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Mark each user-visible string with `L('...')` or `<I18n>...</I18n>` from `@okturtles/strings`. Do not mark text that is the same in all languages (brand names, package names).
 - In `.astro` files, get the translate function with `const L = useTranslation(Astro.locals.locale)`. The `L` export of the library gives English only on this site.
 - Take colors, fonts, sizes, spaces, and surfaces from `src/styles/_tokens.scss` and `src/styles/_mixins.scss`. The page is dark and has two color families: neutral grey and gold. Do not add a third. A flag and the logo of another project keep their colors.
-- Gold is the one accent. It shows the main button of a screen, the focus, the Strings column of the table, and a marked text in code. Do not use it for decoration.
+- Gold is the one accent. It shows the emblem, the main button of a screen, the focus ring, the text selection, the Strings column of the table, a marked text in code, the check mark of the current language, and the underline of a link below the pointer. Do not use it for decoration.
 - No text is smaller than `$size-fine`. Each margin, padding, and gap is a `$space-*` step.
 - Do not put comments in the SVG files of `src/assets/`. The visitor downloads them as they are.
 - The logo of a project in `src/assets/` must be clear on a dark surface. Use the light version of the logo, not a white plate.
 - The sections of the page are bands in turn, and the footer has the color of the page. Keep the count of the sections even, or change the footer.
 - Run the extractor after each change of user-visible text, and commit `strings/`. Do not edit the `.json` files.
-- The extractor reads each `<i18n>` and `<I18n>` element in the markup of an `.astro` file, also in an attribute. Make sample code in the frontmatter, or import it from a file outside `src/`.
+- The extractor reads each `<i18n>` and `<I18n>` element in the markup of an `.astro` file, also in an attribute. Keep sample code out of the markup: put it in a string in the frontmatter or in a `.ts` file (see `src/data/examples.ts`).
 - `strings/french.strings` has the translation of "Logout" for the demo on `/en/`. `src/i18n/demo.ts` stops the build if the entry is missing.
 - Show code with `src/components/CodePanel.astro`. Do not add a second highlighter or theme.
 - The tabs of the examples are radio buttons and CSS `:has()`. Keep `$file-types` in `src/components/Examples.astro` the same as `fileTypes` in `src/data/examples.ts`.
