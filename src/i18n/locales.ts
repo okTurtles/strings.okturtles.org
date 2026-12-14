@@ -10,6 +10,12 @@ export interface Locale {
   flag: string
   dir: 'ltr' | 'rtl'
   /**
+   * The `og:locale` of the page: `language_TERRITORY`, from the locale list of Facebook,
+   * the author of Open Graph (thus `ar_AR` for Arabic). The territory is that of the text,
+   * not of the flag: the English text has US spelling.
+   */
+  ogLocale: string
+  /**
    * Base name of `strings/<stringsFile>.strings` and `strings/<stringsFile>.json`.
    * The source language has none.
    */
@@ -17,7 +23,7 @@ export interface Locale {
 }
 
 /** The language of the source text. `/` falls back to it. */
-export const defaultLocale: Locale = { code: 'en', name: 'English', flag: 'gb', dir: 'ltr' }
+export const defaultLocale: Locale = { code: 'en', name: 'English', flag: 'gb', dir: 'ltr', ogLocale: 'en_US' }
 
 // To add a language: add it here, import its flag in `src/components/Flag.astro`, add a
 // language in Latin or Cyrillic letters to the `latin-or-cyrillic` mixin in
@@ -25,17 +31,17 @@ export const defaultLocale: Locale = { code: 'en', name: 'English', flag: 'gb', 
 // extractor.
 export const locales: readonly Locale[] = [
   defaultLocale,
-  { code: 'ko', name: '한국어', flag: 'kr', dir: 'ltr', stringsFile: 'korean' },
-  { code: 'fr', name: 'Français', flag: 'fr', dir: 'ltr', stringsFile: 'french' },
-  { code: 'zh', name: '中文', flag: 'cn', dir: 'ltr', stringsFile: 'chinese' },
-  { code: 'de', name: 'Deutsch', flag: 'de', dir: 'ltr', stringsFile: 'german' },
-  { code: 'ja', name: '日本語', flag: 'jp', dir: 'ltr', stringsFile: 'japanese' },
-  { code: 'ru', name: 'Русский', flag: 'ru', dir: 'ltr', stringsFile: 'russian' },
-  { code: 'es', name: 'Español', flag: 'es', dir: 'ltr', stringsFile: 'spanish' },
-  { code: 'pt', name: 'Português', flag: 'pt', dir: 'ltr', stringsFile: 'portuguese' },
-  { code: 'pt-BR', name: 'Português (BR)', flag: 'br', dir: 'ltr', stringsFile: 'br-portuguese' },
-  { code: 'he', name: 'עברית', flag: 'il', dir: 'rtl', stringsFile: 'hebrew' },
-  { code: 'ar', name: 'العربية', flag: 'sa', dir: 'rtl', stringsFile: 'arabic' }
+  { code: 'ko', name: '한국어', flag: 'kr', dir: 'ltr', ogLocale: 'ko_KR', stringsFile: 'korean' },
+  { code: 'fr', name: 'Français', flag: 'fr', dir: 'ltr', ogLocale: 'fr_FR', stringsFile: 'french' },
+  { code: 'zh', name: '中文', flag: 'cn', dir: 'ltr', ogLocale: 'zh_CN', stringsFile: 'chinese' },
+  { code: 'de', name: 'Deutsch', flag: 'de', dir: 'ltr', ogLocale: 'de_DE', stringsFile: 'german' },
+  { code: 'ja', name: '日本語', flag: 'jp', dir: 'ltr', ogLocale: 'ja_JP', stringsFile: 'japanese' },
+  { code: 'ru', name: 'Русский', flag: 'ru', dir: 'ltr', ogLocale: 'ru_RU', stringsFile: 'russian' },
+  { code: 'es', name: 'Español', flag: 'es', dir: 'ltr', ogLocale: 'es_ES', stringsFile: 'spanish' },
+  { code: 'pt', name: 'Português', flag: 'pt', dir: 'ltr', ogLocale: 'pt_PT', stringsFile: 'portuguese' },
+  { code: 'pt-BR', name: 'Português (BR)', flag: 'br', dir: 'ltr', ogLocale: 'pt_BR', stringsFile: 'br-portuguese' },
+  { code: 'he', name: 'עברית', flag: 'il', dir: 'rtl', ogLocale: 'he_IL', stringsFile: 'hebrew' },
+  { code: 'ar', name: 'العربية', flag: 'sa', dir: 'rtl', ogLocale: 'ar_AR', stringsFile: 'arabic' }
 ]
 
 export function localePath (code: string): string {

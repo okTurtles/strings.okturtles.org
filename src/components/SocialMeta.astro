@@ -16,6 +16,7 @@
 // square.
 
 import { siteUrl } from '@/data/site'
+import { getLocale } from '@/i18n/locales'
 
 interface Props {
   title: string
@@ -28,9 +29,11 @@ interface Props {
 const { title, description, path } = Astro.props
 const pageUrl = siteUrl(path)
 const imageUrl = siteUrl('/social.png')
+const { ogLocale } = getLocale(Astro.locals.locale)
 ---
 
 <meta property="og:type" content="website" />
+<meta property="og:locale" content={ogLocale} />
 <meta property="og:title" content={title} />
 {description && <meta property="og:description" content={description} />}
 <meta property="og:url" content={pageUrl} />
