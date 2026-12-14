@@ -32,6 +32,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the row of a menu, the focus ring, rows with a label, the title of a numbered step, code in a sentence, the line breaks of a short text |
 | `src/styles/global.scss` | The page background, base type, links, `.button`, the sections and their bands |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
+| `src/components/GitHubMark.astro` | The GitHub mark before the label of each link to GitHub (header, footer) |
 | `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu |
 | `src/components/LanguageSwitcher.vue` | Island for the language menu: keyboard use, close on outside press |
 | `src/components/Flag.astro` | The flag of a locale: a small raster copy of a `flag-icons` SVG |
@@ -51,7 +52,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/data/commands.ts` | The shell commands that the page shows: install, extract |
 | `src/data/stringsGrammar.ts` | The syntax of a `.strings` file for the highlighter |
 | `src/data/comparison.ts` | The data of the comparison table: a copy of the table in the README of the library |
-| `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the logos of the projects that use Strings |
+| `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the GitHub mark (`github.svg`), the logos of the projects that use Strings |
 | `public/` | Raster copies of the emblem for the site icon. `social.png`: the image of a shared link |
 
 ## Commands

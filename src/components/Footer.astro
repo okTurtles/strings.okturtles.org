@@ -1,5 +1,6 @@
 ---
 import { useTranslation } from '@okturtles/strings/astro'
+import GitHubMark from '@/components/GitHubMark.astro'
 import Mark from '@/components/Mark.astro'
 import { extractorRepo, foundationSite, libraryRepo, siteRepo, stringsFileUrl } from '@/data/links'
 import { linkArgs } from '@/i18n/link'
@@ -19,11 +20,11 @@ const licenses = [
   <div class="footer__top">
     <Mark />
     <ul>
-      <li><a href={libraryRepo}>{L('Library on GitHub')}</a></li>
-      <li><a href={extractorRepo}>{L('Extractor on GitHub')}</a></li>
-      <li><a href={siteRepo}>{L('Source of this website')}</a></li>
+      <li><a href={libraryRepo}><GitHubMark />{L('Library on GitHub')}</a></li>
+      <li><a href={extractorRepo}><GitHubMark />{L('Extractor on GitHub')}</a></li>
+      <li><a href={siteRepo}><GitHubMark />{L('Source of this website')}</a></li>
       {/* The source language has no file to translate. */}
-      {stringsFile && <li><a href={stringsFileUrl(stringsFile)}>{L('Improve this translation')}</a></li>}
+      {stringsFile && <li><a href={stringsFileUrl(stringsFile)}><GitHubMark />{L('Improve this translation')}</a></li>}
     </ul>
   </div>
   <p>{licenses.map(sentence => <><Fragment set:html={sentence} />{gapAfter(sentence)}</>)}</p>
@@ -54,8 +55,9 @@ const licenses = [
     }
   }
 
-  // The links are as the links of the header: soft, and without an underline. On a phone
-  // they are a column: a row there breaks after two links of the three or four.
+  // The links are as the links of the header: soft, and without an underline. Each link
+  // opens GitHub, so each has the GitHub mark. On a phone they are a column: a row there
+  // breaks after two links of the three or four.
   ul {
     display: flex;
     flex-wrap: wrap;
@@ -71,7 +73,9 @@ const licenses = [
     }
 
     a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: $space-2;
       padding-block: $space-1;
       color: $text-soft;
       font-weight: 500;
