@@ -93,7 +93,12 @@ const sections = [
 
   // The outline of the hint makes it look like a thing to press, so a press on it opens
   // the language menu. The keyboard and a screen reader use the button next to it.
-  document.querySelector('.bar__hint')?.addEventListener('click', () => {
+  // The island closes the menu on a `pointerdown` outside of it, and the hint is outside
+  // of it. Without `stopPropagation()`, a press on the hint closes the open menu and then
+  // opens it again on `click`, so the menu blinks.
+  const hint = document.querySelector('.bar__hint')
+  hint?.addEventListener('pointerdown', event => event.stopPropagation())
+  hint?.addEventListener('click', () => {
     const languageMenu = document.querySelector<HTMLDetailsElement>('.switcher')
     if (languageMenu) languageMenu.open = true
   })
