@@ -1,4 +1,7 @@
 {
+  "Long form": "Long form",
+  "Short form": "Short form",
+  "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.": "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.",
   "Copied": "コピーしました",
   "Copy": "コピー",
   "Checked on {date}": "{date}に確認",
@@ -23,9 +26,7 @@
   "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element.": "{tag} 属性は {i18n} が生成する要素を指定するので、テキストにラッパー要素は不要です。その他の属性は、その要素に付きます。",
   "Examples": "使用例",
   "Logout": "ログアウト",
-  "Or shorter:": "または、より短く：",
   "The extractor puts it in a text file. A translator fills in the right side.": "抽出ツールがそれをテキストファイルに書き出します。翻訳者が右側を埋めます。",
-  "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.": "このページは Strings を使っています。ステップ 2 に表示しているのは、{a_}このページの翻訳ファイル{_a}の行です。",
   "You write the text where it is shown.": "テキストは、表示される場所に書きます。",
   "Your users see the translation.": "ユーザーには翻訳が表示されます。",
   "Extractor on GitHub": "抽出ツール（GitHub）",

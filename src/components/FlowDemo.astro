@@ -1,12 +1,12 @@
 ---
-// The example of the hero: one string of this site, in three steps. Step 1 is the source
-// line, in the two forms that the library accepts: the text in an element of the page,
-// and `<I18n>` as that element (the `tag` attribute). Step 2 is the entry that the
-// extractor wrote for the string in the file of one language. Step 3 is a button with
-// the translation.
+// The example of the hero: one string of this site, in three steps. Step 1 is a sample
+// Vue template with the two forms that the library accepts: the long form puts the text
+// in an element of the page, and the short form makes `<i18n>` that element (the `tag`
+// attribute). Step 2 is the entry of the string in the file of one language. Step 3 is a
+// button with the translation.
 //
-// Steps 2 and 3 are not copies. The `<I18n>` element of step 3 is the real use of the
-// string, so the comment line in step 2 has the path of this file.
+// The translation in steps 2 and 3 is not a copy. The `<I18n>` element of step 3 is the
+// real use of the string, and step 2 shows its line from the translation file.
 //
 // On a wide screen the three steps are one large panel: the picture of the product on
 // the first screen. Each step has its example in a well of the panel. On a narrow screen
@@ -15,27 +15,23 @@
 import I18n, { useTranslation } from '@okturtles/strings/astro'
 import CodePanel from '@/components/CodePanel.astro'
 import { stringsFileUrl } from '@/data/links'
-import { demoKey, getDemo } from '@/i18n/demo'
+import { demoKey, demoSourceFile, getDemo } from '@/i18n/demo'
 import { linkArgs } from '@/i18n/link'
 
 const L = useTranslation(Astro.locals.locale)
 const demo = await getDemo(Astro.locals.locale)
 const { locale } = demo
 
-// The path of this file, as the extractor writes it: without `src/`.
-const sourceFile = 'components/FlowDemo.astro'
-if (!demo.comment.includes(sourceFile)) {
-  throw new Error(`The entry of "${demoKey}" does not name ${sourceFile}: ${demo.comment}`)
-}
-
 // The extractor reads each `<I18n>` element in the markup below, also in an attribute. It
-// does not read a text in the frontmatter, so the sample is here. A comment line of the
-// sample divides the two forms.
-const shorter = L('Or shorter:')
+// does not read a text in a template literal of the frontmatter, so the sample is here. A
+// comment line of the sample names each form. A Vue template writes `<i18n>` in lowercase.
+const longForm = L('Long form')
+const shortForm = L('Short form')
 const sourceLines = [
-  `<button><I18n>${demoKey}</I18n></button>`,
-  `<!-- ${shorter} -->`,
-  `<I18n tag="button">${demoKey}</I18n>`
+  `<!-- ${longForm} -->`,
+  `<button><i18n>${demoKey}</i18n></button>`,
+  `<!-- ${shortForm} -->`,
+  `<i18n tag="button">${demoKey}</i18n>`
 ].join('\n')
 const fileLink = linkArgs(stringsFileUrl(demo.stringsFile))
 ---
@@ -45,11 +41,11 @@ const fileLink = linkArgs(stringsFileUrl(demo.stringsFile))
   <ol role="list">
     <li>
       <p class="flow__step">{L('You write the text where it is shown.')}</p>
-      <CodePanel wrap file={sourceFile} lang="astro" code={sourceLines} marks={[demoKey]} prose={[shorter]} />
+      <CodePanel wrap file={demoSourceFile} lang="vue-html" code={sourceLines} marks={[demoKey]} prose={[longForm, shortForm]} />
     </li>
     <li>
       <p class="flow__step">{L('The extractor puts it in a text file. A translator fills in the right side.')}</p>
-      <CodePanel wrap file={`strings/${demo.stringsFile}.strings`} lang="strings" code={`${demo.comment}\n${demo.pair}`} marks={[demoKey, demo.translation]} />
+      <CodePanel wrap file={`strings/${demo.stringsFile}.strings`} lang="strings" code={demo.entry} marks={[demoKey, demo.translation]} />
     </li>
     <li>
       <p class="flow__step">{L('Your users see the translation.')}</p>
@@ -61,7 +57,7 @@ const fileLink = linkArgs(stringsFileUrl(demo.stringsFile))
       </figure>
     </li>
   </ol>
-  <I18n tag="p" class="flow__note" is:raw args={fileLink}>This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.</I18n>
+  <I18n tag="p" class="flow__note" is:raw args={fileLink}>This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.</I18n>
 </div>
 
 <style lang="scss">

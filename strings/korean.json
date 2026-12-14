@@ -1,4 +1,7 @@
 {
+  "Long form": "Long form",
+  "Short form": "Short form",
+  "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.": "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.",
   "Copied": "복사됨",
   "Copy": "복사",
   "Checked on {date}": "{date} 기준",
@@ -23,9 +26,7 @@
   "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element.": "{tag} 속성은 {i18n} 요소가 만드는 요소를 지정하므로, 텍스트에 래퍼 요소가 필요 없습니다. 다른 속성은 그 요소에 적용됩니다.",
   "Examples": "예제",
   "Logout": "로그아웃",
-  "Or shorter:": "또는 더 짧게:",
   "The extractor puts it in a text file. A translator fills in the right side.": "추출기가 이를 텍스트 파일에 넣습니다. 번역가가 오른쪽을 채웁니다.",
-  "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.": "이 페이지는 Strings를 사용합니다. 2단계에는 {a_}이 페이지의 번역 파일{_a}에 있는 줄이 표시됩니다.",
   "You write the text where it is shown.": "텍스트는 표시되는 자리에 작성합니다.",
   "Your users see the translation.": "사용자는 번역문을 봅니다.",
   "Extractor on GitHub": "GitHub에서 추출기 보기",

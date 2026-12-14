@@ -1,14 +1,14 @@
 ---
 // The "Why Strings" section. First it shows one button in two ways: with a usual i18n
-// library, and with Strings. The displays of the two ways have one look. The Strings way
-// has the gold mark of the hero, and it has fewer displays: that half is shorter,
-// because it has less to show. Then the section lists the claims. Each claim is a fact
-// from the README of the library, the README of the extractor, or the report that the
-// extractor prints.
+// library, and with Strings. The Strings way has the short form of the hero: `<i18n>` is
+// the button. The displays of the two ways have one look. The Strings way has the gold
+// mark of the hero, and it has fewer displays: that half is shorter, because it has less
+// to show. Then the section lists the claims. Each claim is a fact from the README of the
+// library, the README of the extractor, or the report that the extractor prints.
 import { useTranslation } from '@okturtles/strings/astro'
 import CodePanel from '@/components/CodePanel.astro'
 import { code } from '@/i18n/code'
-import { demoKey, getDemo } from '@/i18n/demo'
+import { demoKey, demoSourceFile, getDemo } from '@/i18n/demo'
 
 const L = useTranslation(Astro.locals.locale)
 const demo = await getDemo(Astro.locals.locale)
@@ -16,14 +16,12 @@ const demo = await getDemo(Astro.locals.locale)
 // The extractor reads each `<i18n>` element in the markup below, also in an attribute. It
 // reads `L('...')` calls in the frontmatter, but not text in a quoted string or a template
 // literal there, so the sample texts are here.
-const templateFile = 'components/NavBar.vue'
 const usualTemplate = "<button>{{ t('nav.logout') }}</button>"
 // The Vue grammars of the highlighter do not read the expression in `{{ }}`. The Angular
 // grammar reads the same form, so the function and its key get the colors of the theme.
 const usualTemplateLang = 'angular-html'
 const usualTable = (text: string) => JSON.stringify({ nav: { logout: text } }, null, 2)
-const stringsTemplate = `<button><i18n>${demoKey}</i18n></button>`
-const stringsEntry = `/* ${templateFile} */\n${demo.pair}`
+const stringsTemplate = `<i18n tag="button">${demoKey}</i18n>`
 
 const callWithText = code("L('...')")
 const call = code('L()')
@@ -78,7 +76,7 @@ const claims = [
     <div class="way way--usual">
       <h3>{L('The usual way')}</h3>
       <p>{L('You invent a key and put the text in a file for each language. Every string lives in two places, and your templates show keys instead of words.')}</p>
-      <CodePanel file={templateFile} lang={usualTemplateLang} code={usualTemplate} />
+      <CodePanel file={demoSourceFile} lang={usualTemplateLang} code={usualTemplate} />
       <div class="way__tables">
         <CodePanel file="locales/en.json" lang="json" code={usualTable(demoKey)} />
         <CodePanel file={`locales/${demo.locale.code}.json`} lang="json" code={usualTable(demo.translation)} />
@@ -87,8 +85,8 @@ const claims = [
     <div class="way way--strings">
       <h3>{L('With Strings')}</h3>
       <p>{L('You write the text where it normally goes. The extractor writes one line for each language, and the translator fills in the right side.')}</p>
-      <CodePanel file={templateFile} lang="vue-html" code={stringsTemplate} marks={[demoKey]} />
-      <CodePanel file={`strings/${demo.stringsFile}.strings`} lang="strings" code={stringsEntry} marks={[demoKey, demo.translation]} />
+      <CodePanel file={demoSourceFile} lang="vue-html" code={stringsTemplate} marks={[demoKey]} />
+      <CodePanel file={`strings/${demo.stringsFile}.strings`} lang="strings" code={demo.entry} marks={[demoKey, demo.translation]} />
     </div>
   </div>
 

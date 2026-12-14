@@ -16,7 +16,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `astro.config.mjs` | Site URL, Vue integration, the `@` alias for Sass, raster copies of SVG images |
 | `tsconfig.json` | Strict TypeScript, the `@/*` alias for module imports |
 | `src/i18n/locales.ts` | The one list of locales, and the match of a browser language to a locale |
-| `src/i18n/demo.ts` | The example of the page: one real string of this site and its entry in a `.strings` file |
+| `src/i18n/demo.ts` | The example of the page: one real string of this site, the name of its sample file, and its line in a `.strings` file |
 | `src/i18n/code.ts` | Code in a translated sentence: the HTML for a placeholder, left-to-right in each language |
 | `src/i18n/link.ts` | A link in a translated sentence: `linkArgs()` gives its two placeholders (`{a_}`, `{_a}`) |
 | `src/i18n/sentences.ts` | Sentences side by side: the space after a sentence (none after a Chinese or Japanese full stop) |

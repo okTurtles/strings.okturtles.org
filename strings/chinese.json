@@ -1,4 +1,7 @@
 {
+  "Long form": "Long form",
+  "Short form": "Short form",
+  "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.": "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.",
   "Copied": "已复制",
   "Copy": "复制",
   "Checked on {date}": "核对日期：{date}",
@@ -23,9 +26,7 @@
   "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element.": "{tag} 指定 {i18n} 生成的元素，因此文案无需包裹元素。其他属性会加在该元素上。",
   "Examples": "示例",
   "Logout": "退出登录",
-  "Or shorter:": "或者简写为：",
   "The extractor puts it in a text file. A translator fills in the right side.": "提取器把文案写入文本文件。译者填写右侧。",
-  "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.": "本页使用 Strings。第 2 步显示的是{a_}本页翻译文件{_a}里的几行。",
   "You write the text where it is shown.": "文案在哪里显示，你就写在哪里。",
   "Your users see the translation.": "你的用户看到的是译文。",
   "Extractor on GitHub": "GitHub 上的提取器",

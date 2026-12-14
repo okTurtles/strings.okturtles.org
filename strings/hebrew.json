@@ -1,4 +1,7 @@
 {
+  "Long form": "Long form",
+  "Short form": "Short form",
+  "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.": "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.",
   "Copied": "הועתק",
   "Copy": "העתקה",
   "Checked on {date}": "נבדק ב-{date}",
@@ -23,9 +26,7 @@
   "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element.": "המאפיין {tag} קובע איזה אלמנט {i18n} יוצר, כך שהטקסט לא צריך אלמנט עוטף. מאפיינים אחרים עוברים לאותו אלמנט.",
   "Examples": "דוגמאות",
   "Logout": "התנתקות",
-  "Or shorter:": "או בצורה קצרה יותר:",
   "The extractor puts it in a text file. A translator fills in the right side.": "כלי החילוץ כותב אותו לקובץ טקסט. מתרגם ממלא את הצד הימני.",
-  "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.": "הדף הזה משתמש ב-Strings. בשלב 2 מוצגות שורות מתוך {a_}קובץ התרגום שלו{_a}.",
   "You write the text where it is shown.": "אתם כותבים את הטקסט במקום שבו הוא מוצג.",
   "Your users see the translation.": "המשתמשים שלכם רואים את התרגום.",
   "Extractor on GitHub": "כלי החילוץ ב-GitHub",

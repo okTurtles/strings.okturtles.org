@@ -1,4 +1,7 @@
 {
+  "Long form": "Long form",
+  "Short form": "Short form",
+  "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.": "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.",
   "Copied": "Скопировано",
   "Copy": "Копировать",
   "Checked on {date}": "Проверено {date}",
@@ -23,9 +26,7 @@
   "{tag} sets the element that {i18n} makes, so the text needs no wrapper element. Other attributes go on that element.": "Атрибут {tag} задаёт, каким элементом станет {i18n}, поэтому элемент-обёртка для текста не нужен. Остальные атрибуты передаются этому элементу.",
   "Examples": "Примеры",
   "Logout": "Выйти",
-  "Or shorter:": "Или короче:",
   "The extractor puts it in a text file. A translator fills in the right side.": "Экстрактор записывает его в текстовый файл. Переводчик заполняет правую часть.",
-  "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.": "Эта страница использует Strings. На шаге 2 показаны строки из {a_}её файла перевода{_a}.",
   "You write the text where it is shown.": "Вы пишете текст там, где он отображается.",
   "Your users see the translation.": "Ваши пользователи видят перевод.",
   "Extractor on GitHub": "Экстрактор на GitHub",

@@ -105,6 +105,9 @@
 /* components/FlowDemo.astro */
 "Logout" = "Logout";
 
+/* components/FlowDemo.astro */
+"Long form" = "Long form";
+
 /* components/GetStarted.astro */
 "Mark your text" = "Mark your text";
 
@@ -165,9 +168,6 @@
 /* components/Examples.astro */
 "One text in a different language" = "One text in a different language";
 
-/* components/FlowDemo.astro */
-"Or shorter:" = "Or shorter:";
-
 /* components/UsedBy.astro */
 "Projects that use Strings" = "Projects that use Strings";
 
@@ -185,6 +185,9 @@
 
 /* components/Why.astro */
 "Safe to ship before it is complete" = "Safe to ship before it is complete";
+
+/* components/FlowDemo.astro */
+"Short form" = "Short form";
 
 /* components/Header.astro */
 "Skip to content" = "Skip to content";
@@ -220,7 +223,7 @@
 "The {a_}library{_a} has the MIT license." = "The {a_}library{_a} has the MIT license.";
 
 /* components/FlowDemo.astro */
-"This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}." = "This page uses Strings. Step 2 shows lines from {a_}its translation file{_a}.";
+"This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}." = "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.";
 
 /* components/Compare.astro */
 "Total" = "Total";
