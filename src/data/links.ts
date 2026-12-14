@@ -8,6 +8,10 @@ export const foundationSite = 'https://okturtles.org/'
 export const libraryReadme = `${libraryRepo}#readme`
 /** The page with the binaries of the extractor. */
 export const extractorReleases = `${extractorRepo}/releases`
+/** The Markdown file of the README of a repository on GitHub. `HEAD` is the default branch. */
+const readmeMarkdown = (repo: string) => `${repo.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/HEAD/README.md`
+export const libraryReadmeMarkdown = readmeMarkdown(libraryRepo)
+export const extractorReadmeMarkdown = readmeMarkdown(extractorRepo)
 /** The pull requests of this site. A new project for the list of projects comes here. */
 export const sitePulls = `${siteRepo}/pulls`
 

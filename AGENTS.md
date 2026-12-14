@@ -24,6 +24,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/env.d.ts` | Types of `Astro.locals` |
 | `src/pages/index.astro` | `/`: redirect to the locale of the browser |
 | `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
+| `src/pages/llms.txt.ts` | `/llms.txt`: a guide that tells LLMs how to use Strings. English only. Each fact comes from the README of the library or of the extractor |
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page: head, header, `<main id="content">`, footer |
 | `src/components/AlternateLinks.astro` | The `hreflang` links of the locale pages and of `/`, in the head of each page |
@@ -47,9 +48,9 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/components/CommandField.astro` | A shell command in a field, with the copy key |
 | `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai). Can mark a text in gold, and give a text of the page language its direction |
 | `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
-| `src/data/links.ts` | External URLs: the repositories, the README, the extractor downloads, the foundation, a translation file on GitHub, the projects that use Strings |
+| `src/data/links.ts` | External URLs: the repositories, the READMEs (also as Markdown), the extractor downloads, the foundation, a translation file on GitHub, the projects that use Strings |
 | `src/data/examples.ts` | The file types and the sample code of the examples section |
-| `src/data/commands.ts` | The shell commands that the page shows: install, extract |
+| `src/data/commands.ts` | The shell commands that the page and `/llms.txt` show: install, extract |
 | `src/data/stringsGrammar.ts` | The syntax of a `.strings` file for the highlighter |
 | `src/data/comparison.ts` | The data of the comparison table: a copy of the table in the README of the library |
 | `src/assets/` | Images that the build processes: the emblem (`mark.svg`), the GitHub mark (`github.svg`), the logos of the projects that use Strings |

@@ -39,7 +39,7 @@ Before you send a change, run `npm run check` and `npm run build`. The two must 
 
 | Path | Contents |
 | :--- | :--- |
-| `src/pages/` | `/` sends the visitor to the page in the language of the browser. `/<locale>/` is the page. |
+| `src/pages/` | `/` sends the visitor to the page in the language of the browser. `/<locale>/` is the page. `/llms.txt` is a guide to Strings for LLMs (English only). |
 | `src/components/` | The parts of the page. The two Vue files are the interactive parts: the language menu and the copy key. |
 | `src/data/` | The external addresses, the sample code, the shell commands, and the data of the comparison table |
 | `src/i18n/locales.ts` | The list of the languages |

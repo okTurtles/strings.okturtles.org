@@ -1,4 +1,4 @@
-// The shell commands that the page shows.
+// The shell commands that the page and `/llms.txt` show.
 
 export const installCommand = 'npm install @okturtles/strings'
 
