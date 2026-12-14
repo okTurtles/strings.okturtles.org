@@ -24,7 +24,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/env.d.ts` | Types of `Astro.locals` |
 | `src/pages/index.astro` | `/`: redirect to the locale of the browser |
 | `src/pages/[locale]/index.astro` | `/<locale>/`: the page, one for each locale |
-| `src/pages/llms.txt.ts` | `/llms.txt`: a guide that tells LLMs how to use Strings. English only. Each fact comes from the README of the library or of the extractor |
+| `src/pages/llms.txt.ts` | `/llms.txt`: a guide that tells LLMs how to use Strings. English only |
 | `strings/` | Extractor output. Translate in `<language>.strings`. The site loads `<language>.json` |
 | `src/layouts/Base.astro` | The HTML document shell of each page: head, header, `<main id="content">`, footer |
 | `src/components/AlternateLinks.astro` | The `hreflang` links of the locale pages and of `/`, in the head of each page |
@@ -33,7 +33,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/styles/_mixins.scss` | The page column, surfaces (panel, display, sheet), the row of a menu, the focus ring, rows with a label, the title of a numbered step, code in a sentence, the line breaks of a short text |
 | `src/styles/global.scss` | The page background, base type, links, `.button`, the sections and their bands |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
-| `src/components/GitHubMark.astro` | The GitHub mark before the label of each link to GitHub (header, footer) |
+| `src/components/GitHubMark.astro` | The GitHub mark before the label of a GitHub link in the link lists of the header and the footer |
 | `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu, and the "Try me!" hint that points at it |
 | `src/components/LanguageSwitcher.vue` | Island for the language menu: keyboard use, close on outside press |
 | `src/components/Flag.astro` | The flag of a locale: a small raster copy of a `flag-icons` SVG |
