@@ -55,7 +55,7 @@ The extractor reads the source code. It does not run it. A text that does not ob
 - Call \`L\` by that exact name, with a string literal as the first argument. \`L(message)\`, \`\`L(\`...\`)\`\`, and \`this.L('...')\` are not extracted. A translate function from \`useTranslation()\` or \`useL()\` must also have the name \`L\`.
 - In \`.js\` files and in Vue \`<script>\` blocks without \`lang="ts"\`, do not put \`L('...')\` in a script that has a top-level \`await\`. The extractor cannot parse that script. It parses TypeScript correctly.
 - In Vue templates, write the lowercase \`<i18n>\`, and keep one root element. The extractor cannot parse a template with more than one root element.
-- In \`.astro\` files, import the component with the name \`I18n\`. Add \`is:raw\` when the text has \`{placeholders}\`, so that Astro does not evaluate them.
+- In \`.astro\` files, import the component with the name \`I18n\`.
 - The \`text\` prop of the components is not extracted. Put the text between the tags.
 - In the scripts of Vue 2 components, import \`L\` from \`@okturtles/strings\`. Do not call \`this.L()\`.
 
@@ -190,6 +190,7 @@ const L = useTranslation(Astro.locals.locale)
 \`\`\`
 
 - Declare \`locale\` in \`App.Locals\` in \`src/env.d.ts\`.
+- Give \`<I18n>\` the attribute \`is:raw\` when its text has \`{placeholders}\`. Without it, Astro evaluates the placeholders as expressions, and the render fails. The extractor still extracts the text and prints a warning.
 - \`<I18n>\` props: \`tag\` (default \`'span'\`), \`text\`, \`args\`, \`locale\`, \`class\`. The language comes from the \`locale\` prop, then \`Astro.locals.locale\`, then \`Astro.currentLocale\`, then the language of \`L\`. The component does not load tables: load them first.
 - The middleware and \`<I18n>\` must share one copy of the library. If the build fails with \`Unknown file extension ".astro"\`, add \`vite: { resolve: { noExternal: ['@okturtles/strings'] } }\` to \`astro.config.mjs\`.
 - For Vue islands, use the \`appEntrypoint\` of \`@astrojs/vue\`: find the language of the page, then \`await loadTranslationTable(locale)\` and \`app.use(StringsPlugin, { L: useTranslation(locale) })\`.
