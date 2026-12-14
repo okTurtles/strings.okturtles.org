@@ -48,6 +48,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/components/CommandField.astro` | A shell command in a field, with the copy key |
 | `src/components/CodePanel.astro` | A code display with a file name. Highlights at build time (Monokai). Can mark a text in gold, and give a text of the page language its direction |
 | `src/components/CopyButton.vue` | Island for a key that copies text to the clipboard |
+| `src/data/site.ts` | `siteUrl()`: the absolute URL of a path of this site, for the canonical link, the `hreflang` links, and the Open Graph tags |
 | `src/data/links.ts` | External URLs: the repositories, the READMEs (also as Markdown), the extractor downloads, the foundation, a translation file on GitHub, the projects that use Strings |
 | `src/data/examples.ts` | The file types and the sample code of the examples section |
 | `src/data/commands.ts` | The shell commands that the page and `/llms.txt` show: install, extract |

@@ -3,9 +3,8 @@
 // languages. Google ignores the links unless each page of the set has them, so the head of
 // `/` has them too.
 // https://developers.google.com/search/docs/specialty/international/localized-versions
+import { siteUrl } from '@/data/site'
 import { locales, localePath } from '@/i18n/locales'
-
-const siteUrl = (path: string) => new URL(path, Astro.site).href
 ---
 
 {locales.map(({ code }) => <link rel="alternate" hreflang={code} href={siteUrl(localePath(code))} />)}
