@@ -6,20 +6,8 @@
 /* MISSING TRANSLATION - components/Examples.astro */
 "Variables" = "Variables";
 
-/* MISSING TRANSLATION - components/FlowDemo.astro */
-"Long form" = "Long form";
-
-/* MISSING TRANSLATION - components/FlowDemo.astro */
-"Short form" = "Short form";
-
-/* MISSING TRANSLATION - components/FlowDemo.astro */
-"This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}." = "This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}.";
-
 /* MISSING TRANSLATION - components/Header.astro */
 "Menu" = "Menu";
-
-/* MISSING TRANSLATION - components/Header.astro */
-"Try me!" = "Try me!";
 
 /* components/CommandField.astro */
 "Copied" = "Copié";
@@ -88,7 +76,16 @@
 "Logout" = "Déconnexion";
 
 /* components/FlowDemo.astro */
+"Long form" = "Forme longue";
+
+/* components/FlowDemo.astro */
+"Short form" = "Forme courte";
+
+/* components/FlowDemo.astro */
 "The extractor puts it in a text file. A translator fills in the right side." = "L’extracteur le place dans un fichier texte. Un traducteur remplit la partie droite.";
+
+/* components/FlowDemo.astro */
+"This page uses Strings. The translation in step 2 comes from {a_}its translation file{_a}." = "Cette page utilise Strings. La traduction de l’étape 2 provient du {a_}fichier de traduction de la page{_a}.";
 
 /* components/FlowDemo.astro */
 "You write the text where it is shown." = "Vous écrivez le texte là où il s’affiche.";
@@ -155,6 +152,9 @@
 
 /* components/Header.astro */
 "Skip to content" = "Aller au contenu";
+
+/* components/Header.astro */
+"Try me!" = "Essayez !";
 
 /* components/Header.astro */
 "Why" = "Pourquoi";
