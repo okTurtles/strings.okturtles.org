@@ -15,6 +15,9 @@
 /* MISSING TRANSLATION - components/Header.astro */
 "Menu" = "Menu";
 
+/* MISSING TRANSLATION - components/Header.astro */
+"Try me!" = "Try me!";
+
 /* components/CommandField.astro */
 "Copied" = "Copiado";
 

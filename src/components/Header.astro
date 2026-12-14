@@ -36,27 +36,37 @@ const sections = [
         <li><a class="bar__github" href={libraryRepo}><GitHubMark />GitHub</a></li>
       </ul>
     </nav>
-    {/* The island gets the menu as HTML through its slots. With props, each page would
-        have the list of languages two times. */}
-    <LanguageSwitcher client:idle>
-      <Fragment slot="current">
-        <span class="visually-hidden">{L('Language')}</span>
-        <Flag country={current.flag} loading="eager" />
-        <span class="bar__language">{current.name}</span>
-      </Fragment>
-      <ul class="languages">
-        {locales.map(({ code, name, flag, dir }) => (
-          <li>
-            <a href={localePath(code)} hreflang={code} lang={code} aria-current={code === current.code ? 'true' : undefined}>
-              <Flag country={flag} />
-              {/* Each name has the direction of its language. If not, a right-to-left
-                  page shows "Português (BR)" as "(Português (BR". */}
-              <span dir={dir}>{name}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </LanguageSwitcher>
+    <div class="bar__switcher">
+      {/* The hint is not read aloud: it only points at the language button, and the
+          button has its own name. */}
+      <span class="bar__hint" aria-hidden="true">
+        <span class="bar__hint-box">{L('Try me!')}</span>
+        <svg width="16" height="10" viewBox="0 0 16 10">
+          <path d="M1 5h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      {/* The island gets the menu as HTML through its slots. With props, each page would
+          have the list of languages two times. */}
+      <LanguageSwitcher client:idle>
+        <Fragment slot="current">
+          <span class="visually-hidden">{L('Language')}</span>
+          <Flag country={current.flag} loading="eager" />
+          <span class="bar__language">{current.name}</span>
+        </Fragment>
+        <ul class="languages">
+          {locales.map(({ code, name, flag, dir }) => (
+            <li>
+              <a href={localePath(code)} hreflang={code} lang={code} aria-current={code === current.code ? 'true' : undefined}>
+                <Flag country={flag} />
+                {/* Each name has the direction of its language. If not, a right-to-left
+                    page shows "Português (BR)" as "(Português (BR". */}
+                <span dir={dir}>{name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </LanguageSwitcher>
+    </div>
     {/* A narrow screen shows this button, and the links are its menu. The button is after
         the language menu, so the Tab key has the order that the visitor sees. The browser
         puts the links of an open popover after their button in that order. */}
@@ -80,6 +90,13 @@ const sections = [
     // Keep the width the same as `$menu` in the styles below.
     matchMedia('(min-width: 960px)').addEventListener('change', close)
   }
+
+  // The outline of the hint makes it look like a thing to press, so a press on it opens
+  // the language menu. The keyboard and a screen reader use the button next to it.
+  document.querySelector('.bar__hint')?.addEventListener('click', () => {
+    const languageMenu = document.querySelector<HTMLDetailsElement>('.switcher')
+    if (languageMenu) languageMenu.open = true
+  })
 </script>
 
 <style lang="scss">
@@ -89,6 +106,10 @@ const sections = [
   // Below this width, one row has no room for the links with long labels (German,
   // Russian). Keep it the same as the width in the script above.
   $menu: 959px;
+  // From `$menu` up to this width, the row of the links has no room for the hint in each
+  // language. Measured with the English hint and Noto Sans: Russian needs 1050 px, and
+  // Portuguese (BR) 1009 px. The rest is for a font that is a little wider.
+  $hint-hidden: 1079px;
   $bar-height: 64px;
   $bar-height-narrow: 56px;
 
@@ -186,6 +207,50 @@ const sections = [
       align-items: center;
       gap: $space-2;
     }
+  }
+
+  // The hint and the language menu. The arrow of the hint ends near the face of the
+  // button, not one gap of the row away from it.
+  .bar__switcher {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  // A call to the visitor, so its text is the brightest of the bar, and an outline is
+  // around it. It is grey: gold has fixed meanings. The text has the normal weight, and
+  // it has no hover state, so it does not look like one of the links.
+  .bar__hint {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: $text;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+
+    // The arrow points at the button, which is on its left on a right-to-left page.
+    svg:dir(rtl) {
+      transform: scaleX(-1);
+    }
+
+    // A phone has no room for the hint next to the mark, the language button, and the
+    // menu button.
+    @media (max-width: $phone) {
+      display: none;
+    }
+
+    @media (min-width: $menu + 1) and (max-width: $hint-hidden) {
+      display: none;
+    }
+  }
+
+  // The outline is a mark, not text, thus `$mute`. Its corners are the corners of the
+  // face of the language button.
+  .bar__hint-box {
+    padding: $space-1 $space-3;
+    border: 1px solid $mute;
+    border-radius: $radius-small;
   }
 
   .bar__menu {

@@ -33,7 +33,7 @@ It is a static Astro site. Vue 3 is for interactive islands only. Styles are SCS
 | `src/styles/global.scss` | The page background, base type, links, `.button`, the sections and their bands |
 | `src/components/Mark.astro` | The Strings mark: the emblem and the name |
 | `src/components/GitHubMark.astro` | The GitHub mark before the label of each link to GitHub (header, footer) |
-| `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu |
+| `src/components/Header.astro` | The header bar: the mark, the section links (a menu on a narrow screen), the language menu, and the "Try me!" hint that points at it |
 | `src/components/LanguageSwitcher.vue` | Island for the language menu: keyboard use, close on outside press |
 | `src/components/Flag.astro` | The flag of a locale: a small raster copy of a `flag-icons` SVG |
 | `src/components/Footer.astro` | The footer: the mark, links to the source and to the translation file, licenses |

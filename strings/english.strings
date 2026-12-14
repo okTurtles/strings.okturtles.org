@@ -240,6 +240,9 @@
 /* components/Why.astro */
 "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it." = "Translators edit plain text files, for example on GitHub. Each entry shows the source file that uses it.";
 
+/* components/Header.astro */
+"Try me!" = "Try me!";
+
 /* components/Examples.astro */
 "Values by position" = "Values by position";
 
