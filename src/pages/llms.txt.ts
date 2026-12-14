@@ -7,6 +7,7 @@
 import type { APIRoute } from 'astro'
 import { extractorCommands, installCommand } from '@/data/commands'
 import { extractorReadmeMarkdown, extractorReleases, libraryReadmeMarkdown, siteRepo } from '@/data/links'
+import { locales } from '@/i18n/locales'
 
 const guide = `# Strings
 
@@ -204,7 +205,7 @@ const L = useTranslation(Astro.locals.locale)
 
 ## Examples
 
-- [Source of strings.okturtles.org](${siteRepo}): an Astro site in 12 languages that uses Strings. \`src/middleware.ts\` registers the loaders and loads the table of each page. \`strings/\` has the translation files.
+- [Source of strings.okturtles.org](${siteRepo}): an Astro site in ${locales.length} languages that uses Strings. \`src/middleware.ts\` registers the loaders and loads the table of each page. \`strings/\` has the translation files.
 `
 
 export const GET: APIRoute = () => new Response(guide, {
