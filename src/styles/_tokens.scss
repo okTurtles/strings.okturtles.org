@@ -70,8 +70,7 @@ $section-space: clamp(#{$space-8}, 9vw, #{$space-10});
 
 $column: 1200px;
 $gutter: clamp(20px, 5vw, 40px);
-// The widest phone. Up to this width the main button and a command field have the full
-// width of the column, and a command is smaller.
+// The widest phone. Up to this width each component that has a phone layout uses it.
 $phone: 559px;
 
 // A `.button` and a command field have this height, so the two can be one row.
