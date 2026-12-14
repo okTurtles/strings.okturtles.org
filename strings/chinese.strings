@@ -295,7 +295,7 @@
 "Zero runtime dependencies" = "零运行时依赖";
 
 /* pages/[locale]/index.astro */
-"The Best Localization For JavaScript" = "最好的 JavaScript 本地化方案";
+"The Best Localization for JavaScript" = "最好的 JavaScript 本地化方案";
 
 /* pages/[locale]/index.astro */
 "Write your UI text right where it shows up. Translate it later in simple text files." = "界面文案在哪里显示，就直接写在哪里。之后在简单的文本文件里翻译。";

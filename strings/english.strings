@@ -202,7 +202,7 @@
 "Strings is free software from the {a_}okTurtles Foundation{_a}." = "Strings is free software from the {a_}okTurtles Foundation{_a}.";
 
 /* pages/[locale]/index.astro */
-"The Best Localization For JavaScript" = "The Best Localization For JavaScript";
+"The Best Localization for JavaScript" = "The Best Localization for JavaScript";
 
 /* components/FlowDemo.astro */
 "The extractor puts it in a text file. A translator fills in the right side." = "The extractor puts it in a text file. A translator fills in the right side.";

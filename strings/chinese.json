@@ -97,6 +97,6 @@
   "Translation files show where each string is used": "翻译文件标明每个字符串的使用位置",
   "Write UI text where it is shown": "界面文案写在显示的位置",
   "Zero runtime dependencies": "零运行时依赖",
-  "The Best Localization For JavaScript": "最好的 JavaScript 本地化方案",
+  "The Best Localization for JavaScript": "最好的 JavaScript 本地化方案",
   "Write your UI text right where it shows up. Translate it later in simple text files.": "界面文案在哪里显示，就直接写在哪里。之后在简单的文本文件里翻译。"
 }

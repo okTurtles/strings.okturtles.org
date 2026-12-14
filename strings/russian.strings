@@ -295,7 +295,7 @@
 "Zero runtime dependencies" = "Без runtime-зависимостей";
 
 /* pages/[locale]/index.astro */
-"The Best Localization For JavaScript" = "Лучшая локализация для JavaScript";
+"The Best Localization for JavaScript" = "Лучшая локализация для JavaScript";
 
 /* pages/[locale]/index.astro */
 "Write your UI text right where it shows up. Translate it later in simple text files." = "Пишите текст интерфейса прямо там, где он отображается. Переводите его позже в простых текстовых файлах.";

@@ -66,7 +66,7 @@
   "Source of this website": "Source of this website",
   "Strings has two parts: a {lib_}library{_lib} for your app, and an {ext_}extractor{_ext} for your source code.": "Strings has two parts: a {lib_}library{_lib} for your app, and an {ext_}extractor{_ext} for your source code.",
   "Strings is free software from the {a_}okTurtles Foundation{_a}.": "Strings is free software from the {a_}okTurtles Foundation{_a}.",
-  "The Best Localization For JavaScript": "The Best Localization For JavaScript",
+  "The Best Localization for JavaScript": "The Best Localization for JavaScript",
   "The extractor puts it in a text file. A translator fills in the right side.": "The extractor puts it in a text file. A translator fills in the right side.",
   "The library is less than 1 KB minified and gzipped. It has zero runtime dependencies.": "The library is less than 1 KB minified and gzipped. It has zero runtime dependencies.",
   "The text stays where it is shown. You only mark it with {L} or {i18n}.": "The text stays where it is shown. You only mark it with {L} or {i18n}.",

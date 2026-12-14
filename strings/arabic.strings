@@ -295,7 +295,7 @@
 "Zero runtime dependencies" = "بلا اعتماديات في وقت التشغيل";
 
 /* pages/[locale]/index.astro */
-"The Best Localization For JavaScript" = "أفضل توطين في JavaScript";
+"The Best Localization for JavaScript" = "أفضل توطين في JavaScript";
 
 /* pages/[locale]/index.astro */
 "Write your UI text right where it shows up. Translate it later in simple text files." = "اكتب نصوص واجهتك حيث تظهر تماماً. ترجمها لاحقاً في ملفات نصية بسيطة.";

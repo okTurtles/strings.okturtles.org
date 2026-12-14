@@ -295,7 +295,7 @@
 "Zero runtime dependencies" = "런타임 의존성 없음";
 
 /* pages/[locale]/index.astro */
-"The Best Localization For JavaScript" = "최고의 JavaScript 현지화";
+"The Best Localization for JavaScript" = "최고의 JavaScript 현지화";
 
 /* pages/[locale]/index.astro */
 "Write your UI text right where it shows up. Translate it later in simple text files." = "UI 텍스트는 표시되는 바로 그 자리에 작성합니다. 번역은 나중에 간단한 텍스트 파일에서 합니다.";

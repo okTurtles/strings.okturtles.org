@@ -97,6 +97,6 @@
   "Translation files show where each string is used": "Fichier source indiqué pour chaque chaîne",
   "Write UI text where it is shown": "Texte de l’interface écrit là où il s’affiche",
   "Zero runtime dependencies": "Aucune dépendance à l’exécution",
-  "The Best Localization For JavaScript": "La meilleure localisation pour JavaScript",
+  "The Best Localization for JavaScript": "La meilleure localisation pour JavaScript",
   "Write your UI text right where it shows up. Translate it later in simple text files.": "Écrivez les textes de votre interface directement là où ils s’affichent. Traduisez-les plus tard dans de simples fichiers texte."
 }

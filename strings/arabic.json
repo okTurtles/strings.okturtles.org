@@ -97,6 +97,6 @@
   "Translation files show where each string is used": "ملفات ترجمة تبيّن موضع استخدام كل سلسلة نصية",
   "Write UI text where it is shown": "كتابة نصوص الواجهة حيث تظهر",
   "Zero runtime dependencies": "بلا اعتماديات في وقت التشغيل",
-  "The Best Localization For JavaScript": "أفضل توطين في JavaScript",
+  "The Best Localization for JavaScript": "أفضل توطين في JavaScript",
   "Write your UI text right where it shows up. Translate it later in simple text files.": "اكتب نصوص واجهتك حيث تظهر تماماً. ترجمها لاحقاً في ملفات نصية بسيطة."
 }
